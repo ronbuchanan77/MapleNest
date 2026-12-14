@@ -1,0 +1,143 @@
+{
+  "format": "MapleNest plan",
+  "formatVersion": 1,
+  "plan": {
+    "accounts": [
+      {
+        "balance": 600000,
+        "byHand": true,
+        "expectedReturn": 0.055,
+        "name": "Alex RRSP",
+        "owner": "Alex",
+        "type": "RRSP",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 350000,
+        "byHand": true,
+        "expectedReturn": 0.055,
+        "name": "Sam RRSP",
+        "owner": "Sam",
+        "type": "RRSP",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 115000,
+        "byHand": true,
+        "expectedReturn": 0.05,
+        "name": "Alex TFSA",
+        "owner": "Alex",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 90000,
+        "byHand": true,
+        "expectedReturn": 0.05,
+        "name": "Sam TFSA",
+        "owner": "Sam",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 200000,
+        "byHand": true,
+        "expectedReturn": 0.045,
+        "name": "Joint investments",
+        "owner": "Alex",
+        "type": "Non-registered",
+        "usesDefaultReturn": false
+      }
+    ],
+    "contributionRoom": [
+      {
+        "marginalRate": 0.4341,
+        "newRRSPRoomPerYear": 20000,
+        "rrspDeductionLimit": 15000,
+        "spouse": "Alex",
+        "tfsaRoom": 7000
+      },
+      {
+        "marginalRate": 0.3148,
+        "newRRSPRoomPerYear": 14000,
+        "rrspDeductionLimit": 10000,
+        "spouse": "Sam",
+        "tfsaRoom": 7000
+      }
+    ],
+    "home": {
+      "growthRate": 0.03,
+      "value": 850000
+    },
+    "inflationRate": 0.021,
+    "mortgage": {
+      "balance": 140000,
+      "monthlyPayment": 1800,
+      "rate": 0.042
+    },
+    "optimizationGoal": "leastLifetimeTax",
+    "recurringContributions": [
+      {
+        "amount": 40000,
+        "frequency": "yearly",
+        "name": "Household savings",
+        "spouse": "Alex",
+        "yearlyIncrease": 0.02
+      }
+    ],
+    "spendingPhases": [
+      {
+        "fromAge": 59,
+        "name": "Go-go",
+        "toAge": 70,
+        "yearlyTarget": 95000
+      },
+      {
+        "fromAge": 71,
+        "name": "Slow-go",
+        "toAge": 82,
+        "yearlyTarget": 80000
+      },
+      {
+        "fromAge": 83,
+        "name": "No-go",
+        "toAge": 95,
+        "yearlyTarget": 65000
+      }
+    ],
+    "spouses": [
+      {
+        "birthDate": "1972-03-15",
+        "birthYear": 1972,
+        "cppEstimate": 11000,
+        "cppStartAge": 70,
+        "name": "Alex",
+        "oasResidenceYears": 40,
+        "oasStartAge": 70,
+        "planEndAge": 95,
+        "retirementDate": "2031-04-01"
+      },
+      {
+        "birthDate": "1974-12-01",
+        "birthYear": 1974,
+        "cppEstimate": 7500,
+        "cppStartAge": 65,
+        "name": "Sam",
+        "oasResidenceYears": 40,
+        "oasStartAge": 65,
+        "planEndAge": 92,
+        "retirementDate": "2031-01-01"
+      }
+    ],
+    "startYear": 2026,
+    "withdrawalOverrides": [
+      {
+        "phase": "Slow-go",
+        "shares": {
+          "registered": 0.7,
+          "tfsa": 0.3
+        }
+      }
+    ]
+  }
+}

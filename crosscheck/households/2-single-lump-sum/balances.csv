@@ -1,0 +1,153 @@
+year,account,owner,account_type,balance,balance_today_dollars
+2026,Riley RRSP,Riley,RRSP,310000.00,310000.00
+2026,Riley TFSA,Riley,TFSA,95000.00,95000.00
+2026,Riley cash,Riley,Non-registered,70000.00,70000.00
+2026,TOTAL,,,475000.00,475000.00
+2027,Riley RRSP,Riley,RRSP,340500.00,333823.53
+2027,Riley TFSA,Riley,TFSA,99275.00,97328.43
+2027,Riley cash,Riley,Non-registered,72800.00,71372.55
+2027,TOTAL,,,512575.00,502524.51
+2028,Riley RRSP,Riley,RRSP,386525.00,371515.76
+2028,Riley TFSA,Riley,TFSA,125242.38,120379.06
+2028,Riley cash,Riley,Non-registered,160212.00,153990.77
+2028,TOTAL,,,671979.38,645885.60
+2029,Riley RRSP,Riley,RRSP,419601.25,395399.63
+2029,Riley TFSA,Riley,TFSA,130878.28,123329.53
+2029,Riley cash,Riley,Non-registered,152647.91,143843.53
+2029,TOTAL,,,703127.44,662572.69
+2030,Riley RRSP,Riley,RRSP,440581.31,407029.03
+2030,Riley TFSA,Riley,TFSA,136767.80,126352.31
+2030,Riley cash,Riley,Non-registered,82983.57,76663.99
+2030,TOTAL,,,660332.69,610045.34
+2031,Riley RRSP,Riley,RRSP,426495.03,386289.69
+2031,Riley TFSA,Riley,TFSA,142922.36,129449.18
+2031,Riley cash,Riley,Non-registered,0.00,0.00
+2031,TOTAL,,,569417.39,515738.87
+2032,Riley RRSP,Riley,RRSP,349061.30,309956.44
+2032,Riley TFSA,Riley,TFSA,149353.86,132621.96
+2032,Riley cash,Riley,Non-registered,0.00,0.00
+2032,TOTAL,,,498415.16,442578.40
+2033,Riley RRSP,Riley,RRSP,266545.32,232043.74
+2033,Riley TFSA,Riley,TFSA,156074.79,135872.49
+2033,Riley cash,Riley,Non-registered,0.00,0.00
+2033,TOTAL,,,422620.11,367916.24
+2034,Riley RRSP,Riley,RRSP,177926.39,151858.46
+2034,Riley TFSA,Riley,TFSA,163098.15,139202.70
+2034,Riley cash,Riley,Non-registered,0.00,0.00
+2034,TOTAL,,,341024.54,291061.17
+2035,Riley RRSP,Riley,RRSP,82859.82,69333.39
+2035,Riley TFSA,Riley,TFSA,170437.57,142614.53
+2035,Riley cash,Riley,Non-registered,0.00,0.00
+2035,TOTAL,,,253297.39,211947.92
+2036,Riley RRSP,Riley,RRSP,0.00,0.00
+2036,Riley TFSA,Riley,TFSA,165272.13,135580.71
+2036,Riley cash,Riley,Non-registered,0.00,0.00
+2036,TOTAL,,,165272.13,135580.71
+2037,Riley RRSP,Riley,RRSP,0.00,0.00
+2037,Riley TFSA,Riley,TFSA,85673.18,68903.77
+2037,Riley cash,Riley,Non-registered,0.00,0.00
+2037,TOTAL,,,85673.18,68903.77
+2038,Riley RRSP,Riley,RRSP,0.00,0.00
+2038,Riley TFSA,Riley,TFSA,4092.73,3227.09
+2038,Riley cash,Riley,Non-registered,0.00,0.00
+2038,TOTAL,,,4092.73,3227.09
+2039,Riley RRSP,Riley,RRSP,0.00,0.00
+2039,Riley TFSA,Riley,TFSA,0.00,0.00
+2039,Riley cash,Riley,Non-registered,0.00,0.00
+2039,TOTAL,,,0.00,0.00
+2040,Riley RRSP,Riley,RRIF,0.00,0.00
+2040,Riley TFSA,Riley,TFSA,0.00,0.00
+2040,Riley cash,Riley,Non-registered,0.00,0.00
+2040,TOTAL,,,0.00,0.00
+2041,Riley RRSP,Riley,RRIF,0.00,0.00
+2041,Riley TFSA,Riley,TFSA,0.00,0.00
+2041,Riley cash,Riley,Non-registered,0.00,0.00
+2041,TOTAL,,,0.00,0.00
+2042,Riley RRSP,Riley,RRIF,0.00,0.00
+2042,Riley TFSA,Riley,TFSA,0.00,0.00
+2042,Riley cash,Riley,Non-registered,0.00,0.00
+2042,TOTAL,,,0.00,0.00
+2043,Riley RRSP,Riley,RRIF,0.00,0.00
+2043,Riley TFSA,Riley,TFSA,0.00,0.00
+2043,Riley cash,Riley,Non-registered,0.00,0.00
+2043,TOTAL,,,0.00,0.00
+2044,Riley RRSP,Riley,RRIF,0.00,0.00
+2044,Riley TFSA,Riley,TFSA,0.00,0.00
+2044,Riley cash,Riley,Non-registered,0.00,0.00
+2044,TOTAL,,,0.00,0.00
+2045,Riley RRSP,Riley,RRIF,0.00,0.00
+2045,Riley TFSA,Riley,TFSA,0.00,0.00
+2045,Riley cash,Riley,Non-registered,0.00,0.00
+2045,TOTAL,,,0.00,0.00
+2046,Riley RRSP,Riley,RRIF,0.00,0.00
+2046,Riley TFSA,Riley,TFSA,0.00,0.00
+2046,Riley cash,Riley,Non-registered,0.00,0.00
+2046,TOTAL,,,0.00,0.00
+2047,Riley RRSP,Riley,RRIF,0.00,0.00
+2047,Riley TFSA,Riley,TFSA,0.00,0.00
+2047,Riley cash,Riley,Non-registered,0.00,0.00
+2047,TOTAL,,,0.00,0.00
+2048,Riley RRSP,Riley,RRIF,0.00,0.00
+2048,Riley TFSA,Riley,TFSA,0.00,0.00
+2048,Riley cash,Riley,Non-registered,0.00,0.00
+2048,TOTAL,,,0.00,0.00
+2049,Riley RRSP,Riley,RRIF,0.00,0.00
+2049,Riley TFSA,Riley,TFSA,0.00,0.00
+2049,Riley cash,Riley,Non-registered,0.00,0.00
+2049,TOTAL,,,0.00,0.00
+2050,Riley RRSP,Riley,RRIF,0.00,0.00
+2050,Riley TFSA,Riley,TFSA,0.00,0.00
+2050,Riley cash,Riley,Non-registered,0.00,0.00
+2050,TOTAL,,,0.00,0.00
+2051,Riley RRSP,Riley,RRIF,0.00,0.00
+2051,Riley TFSA,Riley,TFSA,0.00,0.00
+2051,Riley cash,Riley,Non-registered,0.00,0.00
+2051,TOTAL,,,0.00,0.00
+2052,Riley RRSP,Riley,RRIF,0.00,0.00
+2052,Riley TFSA,Riley,TFSA,0.00,0.00
+2052,Riley cash,Riley,Non-registered,0.00,0.00
+2052,TOTAL,,,0.00,0.00
+2053,Riley RRSP,Riley,RRIF,0.00,0.00
+2053,Riley TFSA,Riley,TFSA,0.00,0.00
+2053,Riley cash,Riley,Non-registered,0.00,0.00
+2053,TOTAL,,,0.00,0.00
+2054,Riley RRSP,Riley,RRIF,0.00,0.00
+2054,Riley TFSA,Riley,TFSA,0.00,0.00
+2054,Riley cash,Riley,Non-registered,0.00,0.00
+2054,TOTAL,,,0.00,0.00
+2055,Riley RRSP,Riley,RRIF,0.00,0.00
+2055,Riley TFSA,Riley,TFSA,0.00,0.00
+2055,Riley cash,Riley,Non-registered,0.00,0.00
+2055,TOTAL,,,0.00,0.00
+2056,Riley RRSP,Riley,RRIF,0.00,0.00
+2056,Riley TFSA,Riley,TFSA,0.00,0.00
+2056,Riley cash,Riley,Non-registered,0.00,0.00
+2056,TOTAL,,,0.00,0.00
+2057,Riley RRSP,Riley,RRIF,0.00,0.00
+2057,Riley TFSA,Riley,TFSA,0.00,0.00
+2057,Riley cash,Riley,Non-registered,0.00,0.00
+2057,TOTAL,,,0.00,0.00
+2058,Riley RRSP,Riley,RRIF,0.00,0.00
+2058,Riley TFSA,Riley,TFSA,0.00,0.00
+2058,Riley cash,Riley,Non-registered,0.00,0.00
+2058,TOTAL,,,0.00,0.00
+2059,Riley RRSP,Riley,RRIF,0.00,0.00
+2059,Riley TFSA,Riley,TFSA,0.00,0.00
+2059,Riley cash,Riley,Non-registered,0.00,0.00
+2059,TOTAL,,,0.00,0.00
+2060,Riley RRSP,Riley,RRIF,0.00,0.00
+2060,Riley TFSA,Riley,TFSA,0.00,0.00
+2060,Riley cash,Riley,Non-registered,0.00,0.00
+2060,TOTAL,,,0.00,0.00
+2061,Riley RRSP,Riley,RRIF,0.00,0.00
+2061,Riley TFSA,Riley,TFSA,0.00,0.00
+2061,Riley cash,Riley,Non-registered,0.00,0.00
+2061,TOTAL,,,0.00,0.00
+2062,Riley RRSP,Riley,RRIF,0.00,0.00
+2062,Riley TFSA,Riley,TFSA,0.00,0.00
+2062,Riley cash,Riley,Non-registered,0.00,0.00
+2062,TOTAL,,,0.00,0.00
+2063,Riley RRSP,Riley,RRIF,0.00,0.00
+2063,Riley TFSA,Riley,TFSA,0.00,0.00
+2063,Riley cash,Riley,Non-registered,0.00,0.00
+2063,TOTAL,,,0.00,0.00

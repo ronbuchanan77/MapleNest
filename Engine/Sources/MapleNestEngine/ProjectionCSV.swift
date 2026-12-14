@@ -41,13 +41,13 @@ extension Projection {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    private static func money(_ amount: Double) -> String {
+    static func money(_ amount: Double) -> String {
         let rounded = (amount * 100).rounded() / 100
         return String(format: "%.2f", rounded == 0 ? 0 : rounded)
     }
 
     /// Quotes a field that holds a comma, quote or line break.
-    private static func field(_ text: String) -> String {
+    static func field(_ text: String) -> String {
         guard text.contains(where: { $0 == "," || $0 == "\"" || $0.isNewline }) else { return text }
         return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }

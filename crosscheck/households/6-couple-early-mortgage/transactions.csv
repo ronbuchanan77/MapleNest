@@ -1,0 +1,395 @@
+year,date,account,owner,account_type,type,amount,affects_balance,label
+2027,2027-01-01,Alex RRSP,Alex,RRSP,contribution,35000.00,yes,Household savings
+2027,2027-01-01,Sam RRSP,Sam,RRSP,contribution,5800.00,yes,Household savings
+2028,2028-01-01,Alex RRSP,Alex,RRSP,contribution,20000.00,yes,Household savings
+2028,2028-01-01,Sam RRSP,Sam,RRSP,contribution,21616.00,yes,Household savings
+2028,2028-01-01,Sam RRSP,Sam,RRSP,tax_refund,10584.00,yes,Tax refund reinvested
+2028,2028-01-01,Alex TFSA,Alex,TFSA,tax_refund,4609.50,yes,Tax refund reinvested
+2028,2028-01-01,Sam TFSA,Sam,TFSA,tax_refund,1825.84,yes,Tax refund reinvested
+2029,2029-01-01,Alex RRSP,Alex,RRSP,contribution,20000.00,yes,Household savings
+2029,2029-01-01,Sam RRSP,Sam,RRSP,contribution,14000.00,yes,Household savings
+2029,2029-01-01,Alex TFSA,Alex,TFSA,contribution,8448.32,yes,Household savings
+2029,2029-01-01,Alex TFSA,Alex,TFSA,tax_refund,8682.00,yes,Tax refund reinvested
+2029,2029-01-01,Sam TFSA,Sam,TFSA,tax_refund,10136.56,yes,Tax refund reinvested
+2030,2030-01-01,Alex RRSP,Alex,RRSP,contribution,20000.00,yes,Household savings
+2030,2030-01-01,Sam RRSP,Sam,RRSP,contribution,14000.00,yes,Household savings
+2030,2030-01-01,Alex TFSA,Alex,TFSA,contribution,9297.29,yes,Household savings
+2030,2030-01-01,Alex TFSA,Alex,TFSA,tax_refund,5462.89,yes,Tax refund reinvested
+2030,2030-01-01,Sam TFSA,Sam,TFSA,tax_refund,3219.11,yes,Tax refund reinvested
+2030,2030-01-01,Sam TFSA,Sam,TFSA,tax_refund,4407.20,yes,Tax refund reinvested
+2031,2031-01-01,Alex RRSP,Alex,RRSP,contribution,11040.81,yes,Household savings
+2031,2031-01-01,Alex RRSP,Alex,RRSP,tax_refund,8682.00,yes,Tax refund reinvested
+2031,2031-01-01,Alex RRSP,Alex,RRSP,tax_refund,277.19,yes,Tax refund reinvested
+2031,2031-01-01,Sam TFSA,Sam,TFSA,tax_refund,4130.01,yes,Tax refund reinvested
+2031,2031-12-31,Alex RRSP,Alex,RRSP,withdrawal,-64931.48,yes,Withdrawal
+2031,2031-12-31,Sam RRSP,Sam,RRSP,withdrawal,-64931.48,yes,Withdrawal
+2031,2031-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8000.00,yes,Surplus saved
+2031,2031-12-31,Sam TFSA,Sam,TFSA,surplus_saved,6817.06,yes,Surplus saved
+2031,2031-12-31,,Alex,,federal_tax,-6534.91,no,Federal tax
+2031,2031-12-31,,Alex,,ontario_tax,-3361.97,no,Ontario tax
+2031,2031-12-31,,Sam,,federal_tax,-6534.91,no,Federal tax
+2031,2031-12-31,,Sam,,ontario_tax,-3361.97,no,Ontario tax
+2031,2031-12-31,,,,spending,-79052.13,no,Spending
+2031,2031-12-31,,,,mortgage,-16200.00,no,Mortgage
+2032,2032-01-01,Alex TFSA,Alex,TFSA,tax_refund,8000.00,yes,Tax refund reinvested
+2032,2032-01-01,Sam TFSA,Sam,TFSA,tax_refund,682.00,yes,Tax refund reinvested
+2032,2032-12-31,Alex RRSP,Alex,RRSP,withdrawal,-66295.04,yes,Withdrawal
+2032,2032-12-31,Sam RRSP,Sam,RRSP,withdrawal,-66295.04,yes,Withdrawal
+2032,2032-12-31,Joint investments,Alex,Non-registered,withdrawal,-17409.51,yes,Withdrawal
+2032,2032-12-31,,Alex,,federal_tax,-7086.33,no,Federal tax
+2032,2032-12-31,,Alex,,ontario_tax,-3604.84,no,Ontario tax
+2032,2032-12-31,,Sam,,federal_tax,-6672.14,no,Federal tax
+2032,2032-12-31,,Sam,,ontario_tax,-3419.98,no,Ontario tax
+2032,2032-12-31,,,,spending,-107616.30,no,Spending
+2032,2032-12-31,,,,mortgage,-21600.00,no,Mortgage
+2033,2033-12-31,Alex RRSP,Alex,RRSP,withdrawal,-67687.24,yes,Withdrawal
+2033,2033-12-31,Sam RRSP,Sam,RRSP,withdrawal,-67687.24,yes,Withdrawal
+2033,2033-12-31,Joint investments,Alex,Non-registered,withdrawal,-17367.42,yes,Withdrawal
+2033,2033-12-31,,Alex,,federal_tax,-7284.31,no,Federal tax
+2033,2033-12-31,,Alex,,ontario_tax,-3689.89,no,Ontario tax
+2033,2033-12-31,,Sam,,federal_tax,-6812.26,no,Federal tax
+2033,2033-12-31,,Sam,,ontario_tax,-3479.20,no,Ontario tax
+2033,2033-12-31,,,,spending,-109876.24,no,Spending
+2033,2033-12-31,,,,mortgage,-21600.00,no,Mortgage
+2034,2034-12-31,Alex RRSP,Alex,RRSP,withdrawal,-69108.67,yes,Withdrawal
+2034,2034-12-31,Sam RRSP,Sam,RRSP,withdrawal,-69108.67,yes,Withdrawal
+2034,2034-12-31,Joint investments,Alex,Non-registered,withdrawal,-7541.11,yes,Withdrawal
+2034,2034-12-31,,Alex,,federal_tax,-7184.74,no,Federal tax
+2034,2034-12-31,,Alex,,ontario_tax,-3642.06,no,Ontario tax
+2034,2034-12-31,,Sam,,federal_tax,-6955.32,no,Federal tax
+2034,2034-12-31,,Sam,,ontario_tax,-3539.66,no,Ontario tax
+2034,2034-12-31,,,,spending,-112183.64,no,Spending
+2034,2034-12-31,,,,mortgage,-12253.03,no,Mortgage
+2035,2035-12-31,Alex RRSP,Alex,RRSP,withdrawal,-70559.95,yes,Withdrawal
+2035,2035-12-31,Sam RRSP,Sam,RRSP,withdrawal,-70559.95,yes,Withdrawal
+2035,2035-12-31,Alex TFSA,Alex,TFSA,surplus_saved,5174.86,yes,Surplus saved
+2035,2035-12-31,,Alex,,federal_tax,-7101.38,no,Federal tax
+2035,2035-12-31,,Alex,,ontario_tax,-3601.39,no,Ontario tax
+2035,2035-12-31,,Sam,,federal_tax,-7101.38,no,Federal tax
+2035,2035-12-31,,Sam,,ontario_tax,-3601.39,no,Ontario tax
+2035,2035-12-31,,,,spending,-114539.50,no,Spending
+2036,2036-12-31,Alex RRSP,Alex,RRSP,withdrawal,-72041.71,yes,Withdrawal
+2036,2036-12-31,Sam RRSP,Sam,RRSP,withdrawal,-72041.71,yes,Withdrawal
+2036,2036-12-31,Alex TFSA,Alex,TFSA,surplus_saved,5287.88,yes,Surplus saved
+2036,2036-12-31,,Alex,,federal_tax,-7250.51,no,Federal tax
+2036,2036-12-31,,Alex,,ontario_tax,-3674.85,no,Ontario tax
+2036,2036-12-31,,Sam,,federal_tax,-7250.51,no,Federal tax
+2036,2036-12-31,,Sam,,ontario_tax,-3674.85,no,Ontario tax
+2036,2036-12-31,,,,spending,-116944.83,no,Spending
+2037,2037-12-31,Alex RRSP,Alex,RRSP,withdrawal,-73554.58,yes,Withdrawal
+2037,2037-12-31,Sam RRSP,Sam,RRSP,withdrawal,-73554.58,yes,Withdrawal
+2037,2037-12-31,Alex TFSA,Alex,TFSA,surplus_saved,6741.34,yes,Surplus saved
+2037,2037-12-31,,Alex,,federal_tax,-6101.66,no,Federal tax
+2037,2037-12-31,,Alex,,ontario_tax,-3583.95,no,Ontario tax
+2037,2037-12-31,,Sam,,federal_tax,-7402.77,no,Federal tax
+2037,2037-12-31,,Sam,,ontario_tax,-3878.77,no,Ontario tax
+2037,2037-12-31,,,,spending,-119400.67,no,Spending
+2038,2038-12-31,Alex RRSP,Alex,RRSP,withdrawal,-75099.23,yes,Withdrawal
+2038,2038-12-31,Sam RRSP,Sam,RRSP,withdrawal,-75099.23,yes,Withdrawal
+2038,2038-12-31,Alex TFSA,Alex,TFSA,surplus_saved,6914.41,yes,Surplus saved
+2038,2038-12-31,,Alex,,federal_tax,-6229.80,no,Federal tax
+2038,2038-12-31,,Alex,,ontario_tax,-3643.46,no,Ontario tax
+2038,2038-12-31,,Sam,,federal_tax,-7558.22,no,Federal tax
+2038,2038-12-31,,Sam,,ontario_tax,-3944.48,no,Ontario tax
+2038,2038-12-31,,,,spending,-121908.09,no,Spending
+2039,2039-12-31,Alex RRSP,Alex,RRSP,withdrawal,-76676.31,yes,Withdrawal
+2039,2039-12-31,Sam RRSP,Sam,RRSP,withdrawal,-76676.31,yes,Withdrawal
+2039,2039-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8754.77,yes,Surplus saved
+2039,2039-12-31,,Alex,,federal_tax,-6360.63,no,Federal tax
+2039,2039-12-31,,Alex,,ontario_tax,-3704.22,no,Ontario tax
+2039,2039-12-31,,Sam,,federal_tax,-6360.63,no,Federal tax
+2039,2039-12-31,,Sam,,ontario_tax,-3704.22,no,Ontario tax
+2039,2039-12-31,,,,spending,-124468.16,no,Spending
+2040,2040-12-31,Alex RRSP,Alex,RRSP,withdrawal,-78286.52,yes,Withdrawal
+2040,2040-12-31,Sam RRSP,Sam,RRSP,withdrawal,-29684.47,yes,Withdrawal
+2040,2040-12-31,Joint investments,Alex,Non-registered,withdrawal,-12413.23,yes,Withdrawal
+2040,2040-12-31,,Sam,,cpp,10032.79,no,CPP
+2040,2040-12-31,,Sam,,oas,12240.00,no,OAS
+2040,2040-12-31,,Alex,,federal_tax,-7139.48,no,Federal tax
+2040,2040-12-31,,Alex,,ontario_tax,-4049.14,no,Ontario tax
+2040,2040-12-31,,Sam,,federal_tax,-2468.44,no,Federal tax
+2040,2040-12-31,,Sam,,ontario_tax,-1917.95,no,Ontario tax
+2040,2040-12-31,,,,spending,-127081.99,no,Spending
+2041,2041-12-31,Alex RRSP,Alex,RRSP,withdrawal,-79930.53,yes,Withdrawal
+2041,2041-12-31,Joint investments,Alex,Non-registered,withdrawal,-40918.46,yes,Withdrawal
+2041,2041-12-31,,Sam,,cpp,10243.48,no,CPP
+2041,2041-12-31,,Sam,,oas,12497.04,no,OAS
+2041,2041-12-31,,Alex,,federal_tax,-8865.16,no,Federal tax
+2041,2041-12-31,,Alex,,ontario_tax,-4809.21,no,Ontario tax
+2041,2041-12-31,,Sam,,ontario_tax,-164.43,no,Ontario tax
+2041,2041-12-31,,,,spending,-129750.71,no,Spending
+2042,2042-12-31,Alex RRSP,Alex,RRSP,withdrawal,-52258.09,yes,Withdrawal
+2042,2042-12-31,Joint investments,Alex,Non-registered,withdrawal,-41952.66,yes,Withdrawal
+2042,2042-12-31,,Alex,,cpp,16336.32,no,CPP
+2042,2042-12-31,,Alex,,oas,13014.67,no,OAS
+2042,2042-12-31,,Sam,,cpp,10458.59,no,CPP
+2042,2042-12-31,,Sam,,oas,12759.48,no,OAS
+2042,2042-12-31,,Alex,,federal_tax,-9166.36,no,Federal tax
+2042,2042-12-31,,Alex,,ontario_tax,-4944.89,no,Ontario tax
+2042,2042-12-31,,Sam,,ontario_tax,-193.08,no,Ontario tax
+2042,2042-12-31,,,,spending,-132475.47,no,Spending
+2043,2043-12-31,Alex RRSP,Alex,RRSP,withdrawal,-46966.11,yes,Withdrawal
+2043,2043-12-31,Alex TFSA,Alex,TFSA,withdrawal,-15537.59,yes,Withdrawal
+2043,2043-12-31,,Alex,,cpp,22239.17,no,CPP
+2043,2043-12-31,,Alex,,oas,17717.30,no,OAS
+2043,2043-12-31,,Sam,,cpp,10678.22,no,CPP
+2043,2043-12-31,,Sam,,oas,13027.43,no,OAS
+2043,2043-12-31,,Alex,,federal_tax,-7725.52,no,Federal tax
+2043,2043-12-31,,Alex,,ontario_tax,-4316.95,no,Ontario tax
+2043,2043-12-31,,Sam,,ontario_tax,-222.34,no,Ontario tax
+2043,2043-12-31,,,,spending,-113901.02,no,Spending
+2044,2044-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-25204.59,yes,RRIF or LIF minimum
+2044,2044-12-31,Alex RRSP,Alex,RRIF,withdrawal,-26069.03,yes,Withdrawal
+2044,2044-12-31,Alex TFSA,Alex,TFSA,withdrawal,-9047.07,yes,Withdrawal
+2044,2044-12-31,,Alex,,cpp,22706.20,no,CPP
+2044,2044-12-31,,Alex,,oas,18089.37,no,OAS
+2044,2044-12-31,,Sam,,cpp,10902.46,no,CPP
+2044,2044-12-31,,Sam,,oas,13301.00,no,OAS
+2044,2044-12-31,,Alex,,federal_tax,-4670.89,no,Federal tax
+2044,2044-12-31,,Alex,,ontario_tax,-2710.06,no,Ontario tax
+2044,2044-12-31,,Sam,,federal_tax,-697.39,no,Federal tax
+2044,2044-12-31,,Sam,,ontario_tax,-948.45,no,Ontario tax
+2044,2044-12-31,,,,spending,-116292.94,no,Spending
+2045,2045-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-24426.41,yes,RRIF or LIF minimum
+2045,2045-12-31,Alex RRSP,Alex,RRIF,withdrawal,-27489.09,yes,Withdrawal
+2045,2045-12-31,Alex TFSA,Alex,TFSA,withdrawal,-9589.87,yes,Withdrawal
+2045,2045-12-31,,Alex,,cpp,23183.03,no,CPP
+2045,2045-12-31,,Alex,,oas,18469.24,no,OAS
+2045,2045-12-31,,Sam,,cpp,11131.41,no,CPP
+2045,2045-12-31,,Sam,,oas,13580.33,no,OAS
+2045,2045-12-31,,Alex,,federal_tax,-4532.28,no,Federal tax
+2045,2045-12-31,,Alex,,ontario_tax,-2666.87,no,Ontario tax
+2045,2045-12-31,,Sam,,federal_tax,-867.97,no,Federal tax
+2045,2045-12-31,,Sam,,ontario_tax,-1067.17,no,Ontario tax
+2045,2045-12-31,,,,spending,-118735.09,no,Spending
+2046,2046-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-23519.32,yes,RRIF or LIF minimum
+2046,2046-12-31,Alex RRSP,Alex,RRIF,withdrawal,-29000.74,yes,Withdrawal
+2046,2046-12-31,Alex TFSA,Alex,TFSA,withdrawal,-10173.62,yes,Withdrawal
+2046,2046-12-31,,Alex,,cpp,23669.87,no,CPP
+2046,2046-12-31,,Alex,,oas,18857.10,no,OAS
+2046,2046-12-31,,Sam,,cpp,11365.17,no,CPP
+2046,2046-12-31,,Sam,,oas,13865.51,no,OAS
+2046,2046-12-31,,Alex,,federal_tax,-5559.96,no,Federal tax
+2046,2046-12-31,,Alex,,ontario_tax,-3194.52,no,Ontario tax
+2046,2046-12-31,,Sam,,federal_tax,-18.32,no,Federal tax
+2046,2046-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2046,2046-12-31,,,,spending,-121228.53,no,Spending
+2047,2047-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-22463.17,yes,RRIF or LIF minimum
+2047,2047-12-31,Alex RRSP,Alex,RRIF,withdrawal,-29614.23,yes,Withdrawal
+2047,2047-12-31,Alex TFSA,Alex,TFSA,withdrawal,-10453.07,yes,Withdrawal
+2047,2047-12-31,,Alex,,cpp,24166.94,no,CPP
+2047,2047-12-31,,Alex,,oas,20697.08,no,OAS
+2047,2047-12-31,,Sam,,cpp,11603.84,no,CPP
+2047,2047-12-31,,Sam,,oas,14156.69,no,OAS
+2047,2047-12-31,,Alex,,federal_tax,-5665.29,no,Federal tax
+2047,2047-12-31,,Alex,,ontario_tax,-3239.61,no,Ontario tax
+2047,2047-12-31,,Sam,,federal_tax,-25.41,no,Federal tax
+2047,2047-12-31,,Sam,,ontario_tax,-450.38,no,Ontario tax
+2047,2047-12-31,,,,spending,-123774.33,no,Spending
+2048,2048-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-21294.69,yes,RRIF or LIF minimum
+2048,2048-12-31,Alex RRSP,Alex,RRIF,withdrawal,-30956.83,yes,Withdrawal
+2048,2048-12-31,Alex TFSA,Alex,TFSA,withdrawal,-10993.37,yes,Withdrawal
+2048,2048-12-31,,Alex,,cpp,24674.44,no,CPP
+2048,2048-12-31,,Alex,,oas,21623.15,no,OAS
+2048,2048-12-31,,Sam,,cpp,11847.52,no,CPP
+2048,2048-12-31,,Sam,,oas,14453.98,no,OAS
+2048,2048-12-31,,Alex,,federal_tax,-5721.87,no,Federal tax
+2048,2048-12-31,,Alex,,ontario_tax,-3267.26,no,Ontario tax
+2048,2048-12-31,,Sam,,federal_tax,-31.27,no,Federal tax
+2048,2048-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2048,2048-12-31,,,,spending,-126373.59,no,Spending
+2049,2049-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-19958.87,yes,RRIF or LIF minimum
+2049,2049-12-31,Alex RRSP,Alex,RRIF,withdrawal,-32761.32,yes,Withdrawal
+2049,2049-12-31,Alex TFSA,Alex,TFSA,withdrawal,-11701.84,yes,Withdrawal
+2049,2049-12-31,,Alex,,cpp,25192.61,no,CPP
+2049,2049-12-31,,Alex,,oas,22077.24,no,OAS
+2049,2049-12-31,,Sam,,cpp,12096.32,no,CPP
+2049,2049-12-31,,Sam,,oas,14757.51,no,OAS
+2049,2049-12-31,,Alex,,federal_tax,-5745.42,no,Federal tax
+2049,2049-12-31,,Alex,,ontario_tax,-3283.16,no,Ontario tax
+2049,2049-12-31,,Sam,,federal_tax,-38.92,no,Federal tax
+2049,2049-12-31,,Sam,,ontario_tax,-450.78,no,Ontario tax
+2049,2049-12-31,,,,spending,-129027.43,no,Spending
+2050,2050-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-18472.80,yes,RRIF or LIF minimum
+2050,2050-12-31,Alex RRSP,Alex,RRIF,withdrawal,-33721.79,yes,Withdrawal
+2050,2050-12-31,Alex TFSA,Alex,TFSA,withdrawal,-12032.35,yes,Withdrawal
+2050,2050-12-31,,Alex,,cpp,25721.65,no,CPP
+2050,2050-12-31,,Alex,,oas,22540.86,no,OAS
+2050,2050-12-31,,Sam,,cpp,12350.34,no,CPP
+2050,2050-12-31,,Sam,,oas,16574.16,no,OAS
+2050,2050-12-31,,Alex,,federal_tax,-5852.92,no,Federal tax
+2050,2050-12-31,,Alex,,ontario_tax,-3329.49,no,Ontario tax
+2050,2050-12-31,,Sam,,federal_tax,-44.53,no,Federal tax
+2050,2050-12-31,,Sam,,ontario_tax,-450.01,no,Ontario tax
+2050,2050-12-31,,,,spending,-131737.01,no,Spending
+2051,2051-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-16769.37,yes,RRIF or LIF minimum
+2051,2051-12-31,Alex RRSP,Alex,RRIF,withdrawal,-35789.01,yes,Withdrawal
+2051,2051-12-31,Alex TFSA,Alex,TFSA,withdrawal,-12843.56,yes,Withdrawal
+2051,2051-12-31,,Alex,,cpp,26261.81,no,CPP
+2051,2051-12-31,,Alex,,oas,23014.22,no,OAS
+2051,2051-12-31,,Sam,,cpp,12609.70,no,CPP
+2051,2051-12-31,,Sam,,oas,16922.22,no,OAS
+2051,2051-12-31,,Alex,,federal_tax,-5864.04,no,Federal tax
+2051,2051-12-31,,Alex,,ontario_tax,-3341.21,no,Ontario tax
+2051,2051-12-31,,Sam,,federal_tax,-51.14,no,Federal tax
+2051,2051-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2051,2051-12-31,,,,spending,-134503.49,no,Spending
+2052,2052-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-14845.32,yes,RRIF or LIF minimum
+2052,2052-12-31,Alex RRSP,Alex,RRIF,withdrawal,-38022.18,yes,Withdrawal
+2052,2052-12-31,Alex TFSA,Alex,TFSA,withdrawal,-13720.31,yes,Withdrawal
+2052,2052-12-31,,Alex,,cpp,26813.30,no,CPP
+2052,2052-12-31,,Alex,,oas,23497.52,no,OAS
+2052,2052-12-31,,Sam,,cpp,12874.51,no,CPP
+2052,2052-12-31,,Sam,,oas,17277.59,no,OAS
+2052,2052-12-31,,Alex,,federal_tax,-5864.54,no,Federal tax
+2052,2052-12-31,,Alex,,ontario_tax,-3349.26,no,Ontario tax
+2052,2052-12-31,,Sam,,federal_tax,-58.62,no,Federal tax
+2052,2052-12-31,,Sam,,ontario_tax,-450.24,no,Ontario tax
+2052,2052-12-31,,,,spending,-137328.06,no,Spending
+2053,2053-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-12627.50,yes,RRIF or LIF minimum
+2053,2053-12-31,Alex RRSP,Alex,RRIF,withdrawal,-40473.90,yes,Withdrawal
+2053,2053-12-31,Alex TFSA,Alex,TFSA,withdrawal,-14679.37,yes,Withdrawal
+2053,2053-12-31,,Alex,,cpp,27376.38,no,CPP
+2053,2053-12-31,,Alex,,oas,23990.97,no,OAS
+2053,2053-12-31,,Sam,,cpp,13144.87,no,CPP
+2053,2053-12-31,,Sam,,oas,17640.42,no,OAS
+2053,2053-12-31,,Alex,,federal_tax,-5852.19,no,Federal tax
+2053,2053-12-31,,Alex,,ontario_tax,-3352.85,no,Ontario tax
+2053,2053-12-31,,Sam,,federal_tax,-65.98,no,Federal tax
+2053,2053-12-31,,Sam,,ontario_tax,-450.43,no,Ontario tax
+2053,2053-12-31,,,,spending,-140211.95,no,Spending
+2054,2054-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-10070.31,yes,RRIF or LIF minimum
+2054,2054-12-31,Alex RRSP,Alex,RRIF,withdrawal,-43239.58,yes,Withdrawal
+2054,2054-12-31,Alex TFSA,Alex,TFSA,withdrawal,-15716.62,yes,Withdrawal
+2054,2054-12-31,,Alex,,cpp,27951.29,no,CPP
+2054,2054-12-31,,Alex,,oas,24494.78,no,OAS
+2054,2054-12-31,,Sam,,cpp,13420.91,no,CPP
+2054,2054-12-31,,Sam,,oas,18010.86,no,OAS
+2054,2054-12-31,,Alex,,federal_tax,-5905.94,no,Federal tax
+2054,2054-12-31,,Alex,,ontario_tax,-3380.45,no,Ontario tax
+2054,2054-12-31,,Sam,,federal_tax,-11.56,no,Federal tax
+2054,2054-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2054,2054-12-31,,,,spending,-143156.40,no,Spending
+2055,2055-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-7140.08,yes,RRIF or LIF minimum
+2055,2055-12-31,Alex RRSP,Alex,RRIF,withdrawal,-46235.97,yes,Withdrawal
+2055,2055-12-31,Alex TFSA,Alex,TFSA,surplus_saved,10434.72,yes,Surplus saved
+2055,2055-12-31,,Alex,,cpp,28538.26,no,CPP
+2055,2055-12-31,,Alex,,oas,25009.17,no,OAS
+2055,2055-12-31,,Sam,,cpp,13702.75,no,CPP
+2055,2055-12-31,,Sam,,oas,18389.09,no,OAS
+2055,2055-12-31,,Alex,,federal_tax,-5793.08,no,Federal tax
+2055,2055-12-31,,Alex,,ontario_tax,-3348.12,no,Ontario tax
+2055,2055-12-31,,Sam,,federal_tax,-81.32,no,Federal tax
+2055,2055-12-31,,Sam,,ontario_tax,-600.92,no,Ontario tax
+2055,2055-12-31,,,,spending,-118757.18,no,Spending
+2056,2056-12-31,Alex RRSP,Alex,RRIF,minimum_withdrawal,-3754.32,yes,RRIF or LIF minimum
+2056,2056-12-31,Alex RRSP,Alex,RRIF,withdrawal,-47618.08,yes,Withdrawal
+2056,2056-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8230.41,yes,Surplus saved
+2056,2056-12-31,,Alex,,cpp,29137.57,no,CPP
+2056,2056-12-31,,Alex,,oas,25534.36,no,OAS
+2056,2056-12-31,,Sam,,cpp,13990.51,no,CPP
+2056,2056-12-31,,Sam,,oas,18775.26,no,OAS
+2056,2056-12-31,,Alex,,federal_tax,-5417.71,no,Federal tax
+2056,2056-12-31,,Alex,,ontario_tax,-3221.27,no,Ontario tax
+2056,2056-12-31,,Sam,,federal_tax,-88.77,no,Federal tax
+2056,2056-12-31,,Sam,,ontario_tax,-600.84,no,Ontario tax
+2056,2056-12-31,,,,spending,-121251.08,no,Spending
+2057,2057-12-31,Joint investments,Alex,Non-registered,withdrawal,-40207.14,yes,Withdrawal
+2057,2057-12-31,,Alex,,cpp,29749.46,no,CPP
+2057,2057-12-31,,Alex,,oas,26070.58,no,OAS
+2057,2057-12-31,,Sam,,cpp,14284.31,no,CPP
+2057,2057-12-31,,Sam,,oas,19169.54,no,OAS
+2057,2057-12-31,,Alex,,federal_tax,-3068.20,no,Federal tax
+2057,2057-12-31,,Alex,,ontario_tax,-2315.47,no,Ontario tax
+2057,2057-12-31,,Sam,,ontario_tax,-300.00,no,Ontario tax
+2057,2057-12-31,,,,spending,-123797.35,no,Spending
+2058,2058-12-31,Joint investments,Alex,Non-registered,withdrawal,-41230.21,yes,Withdrawal
+2058,2058-12-31,,Alex,,cpp,30374.19,no,CPP
+2058,2058-12-31,,Alex,,oas,26618.06,no,OAS
+2058,2058-12-31,,Sam,,cpp,14584.28,no,CPP
+2058,2058-12-31,,Sam,,oas,19572.10,no,OAS
+2058,2058-12-31,,Alex,,federal_tax,-3173.70,no,Federal tax
+2058,2058-12-31,,Alex,,ontario_tax,-2508.05,no,Ontario tax
+2058,2058-12-31,,Sam,,ontario_tax,-300.00,no,Ontario tax
+2058,2058-12-31,,,,spending,-126397.10,no,Spending
+2059,2059-12-31,Joint investments,Alex,Non-registered,withdrawal,-42126.89,yes,Withdrawal
+2059,2059-12-31,,Alex,,cpp,31012.05,no,CPP
+2059,2059-12-31,,Alex,,oas,27177.04,no,OAS
+2059,2059-12-31,,Sam,,cpp,14890.55,no,CPP
+2059,2059-12-31,,Sam,,oas,19983.12,no,OAS
+2059,2059-12-31,,Alex,,federal_tax,-3273.03,no,Federal tax
+2059,2059-12-31,,Alex,,ontario_tax,-2565.19,no,Ontario tax
+2059,2059-12-31,,Sam,,ontario_tax,-300.00,no,Ontario tax
+2059,2059-12-31,,,,spending,-129051.44,no,Spending
+2060,2060-12-31,Joint investments,Alex,Non-registered,withdrawal,-43032.32,yes,Withdrawal
+2060,2060-12-31,,Alex,,cpp,31663.31,no,CPP
+2060,2060-12-31,,Alex,,oas,27747.76,no,OAS
+2060,2060-12-31,,Sam,,cpp,15203.25,no,CPP
+2060,2060-12-31,,Sam,,oas,20402.76,no,OAS
+2060,2060-12-31,,Alex,,federal_tax,-3373.22,no,Federal tax
+2060,2060-12-31,,Alex,,ontario_tax,-2614.66,no,Ontario tax
+2060,2060-12-31,,Sam,,ontario_tax,-300.00,no,Ontario tax
+2060,2060-12-31,,,,spending,-131761.52,no,Spending
+2061,2061-12-31,Joint investments,Alex,Non-registered,withdrawal,-43978.72,yes,Withdrawal
+2061,2061-12-31,,Alex,,cpp,32328.24,no,CPP
+2061,2061-12-31,,Alex,,oas,28330.46,no,OAS
+2061,2061-12-31,,Sam,,cpp,15522.52,no,CPP
+2061,2061-12-31,,Sam,,oas,20831.22,no,OAS
+2061,2061-12-31,,Alex,,federal_tax,-3476.06,no,Federal tax
+2061,2061-12-31,,Alex,,ontario_tax,-2665.36,no,Ontario tax
+2061,2061-12-31,,Sam,,ontario_tax,-321.22,no,Ontario tax
+2061,2061-12-31,,,,spending,-134528.51,no,Spending
+2062,2062-12-31,Joint investments,Alex,Non-registered,withdrawal,-44970.18,yes,Withdrawal
+2062,2062-12-31,,Alex,,cpp,33007.13,no,CPP
+2062,2062-12-31,,Alex,,oas,28925.40,no,OAS
+2062,2062-12-31,,Sam,,cpp,15848.49,no,CPP
+2062,2062-12-31,,Sam,,oas,21268.68,no,OAS
+2062,2062-12-31,,Alex,,federal_tax,-3581.84,no,Federal tax
+2062,2062-12-31,,Alex,,ontario_tax,-2717.41,no,Ontario tax
+2062,2062-12-31,,Sam,,ontario_tax,-367.03,no,Ontario tax
+2062,2062-12-31,,,,spending,-137353.61,no,Spending
+2063,2063-12-31,Joint investments,Alex,Non-registered,withdrawal,-45981.61,yes,Withdrawal
+2063,2063-12-31,,Alex,,cpp,33700.28,no,CPP
+2063,2063-12-31,,Alex,,oas,29532.84,no,OAS
+2063,2063-12-31,,Sam,,cpp,16181.31,no,CPP
+2063,2063-12-31,,Sam,,oas,21715.32,no,OAS
+2063,2063-12-31,,Alex,,federal_tax,-3689.21,no,Federal tax
+2063,2063-12-31,,Alex,,ontario_tax,-2770.32,no,Ontario tax
+2063,2063-12-31,,Sam,,ontario_tax,-413.80,no,Ontario tax
+2063,2063-12-31,,,,spending,-140238.03,no,Spending
+2064,2064-12-31,Joint investments,Alex,Non-registered,withdrawal,-47000.93,yes,Withdrawal
+2064,2064-12-31,,Alex,,cpp,34407.98,no,CPP
+2064,2064-12-31,,Alex,,oas,30153.02,no,OAS
+2064,2064-12-31,,Sam,,cpp,16521.12,no,CPP
+2064,2064-12-31,,Sam,,oas,22171.34,no,OAS
+2064,2064-12-31,,Alex,,federal_tax,-3797.50,no,Federal tax
+2064,2064-12-31,,Alex,,ontario_tax,-2823.86,no,Ontario tax
+2064,2064-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2064,2064-12-31,,,,spending,-143183.03,no,Spending
+2065,2065-12-31,Joint investments,Alex,Non-registered,withdrawal,-48000.70,yes,Withdrawal
+2065,2065-12-31,,Alex,,cpp,35130.55,no,CPP
+2065,2065-12-31,,Alex,,oas,30786.24,no,OAS
+2065,2065-12-31,,Sam,,cpp,16868.06,no,CPP
+2065,2065-12-31,,Sam,,oas,22636.94,no,OAS
+2065,2065-12-31,,Alex,,federal_tax,-3905.14,no,Federal tax
+2065,2065-12-31,,Alex,,ontario_tax,-2877.48,no,Ontario tax
+2065,2065-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2065,2065-12-31,,,,spending,-146189.88,no,Spending
+2066,2066-12-31,Joint investments,Alex,Non-registered,withdrawal,-49020.56,yes,Withdrawal
+2066,2066-12-31,,Alex,,cpp,35868.29,no,CPP
+2066,2066-12-31,,Alex,,oas,31432.75,no,OAS
+2066,2066-12-31,,Sam,,cpp,17222.29,no,CPP
+2066,2066-12-31,,Sam,,oas,23112.32,no,OAS
+2066,2066-12-31,,Alex,,federal_tax,-4014.37,no,Federal tax
+2066,2066-12-31,,Alex,,ontario_tax,-2931.97,no,Ontario tax
+2066,2066-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2066,2066-12-31,,,,spending,-149259.86,no,Spending
+2067,2067-12-31,Joint investments,Alex,Non-registered,withdrawal,-50060.96,yes,Withdrawal
+2067,2067-12-31,,Alex,,cpp,36621.53,no,CPP
+2067,2067-12-31,,Alex,,oas,32092.84,no,OAS
+2067,2067-12-31,,Sam,,cpp,17583.96,no,CPP
+2067,2067-12-31,,Sam,,oas,23597.67,no,OAS
+2067,2067-12-31,,Alex,,federal_tax,-4125.26,no,Federal tax
+2067,2067-12-31,,Alex,,ontario_tax,-2987.38,no,Ontario tax
+2067,2067-12-31,,Sam,,ontario_tax,-450.00,no,Ontario tax
+2067,2067-12-31,,,,spending,-152394.32,no,Spending

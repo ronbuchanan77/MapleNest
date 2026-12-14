@@ -560,6 +560,29 @@ final class Workspace {
         }
     }
 
+    /// Asks for a folder, then writes the plan on screen's cross-check files (config.json,
+    /// transactions.csv, balances.csv) into a folder named after it, for an outside tool to
+    /// recompute (docs/cross-check.md). Always nominal dollars, whatever the view shows.
+    func exportCrossCheckFiles() {
+        let panel = NSOpenPanel()
+        panel.title = "Export Cross-check Files"
+        panel.message = "MapleNest writes config.json, transactions.csv and balances.csv into a new folder here."
+        panel.prompt = "Export"
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let name = selectedPlanName.replacingOccurrences(of: "/", with: "-")
+        do {
+            try crossCheckFiles(plan, rules: .rules2026, goal: plan.optimizationGoal, scenario: selectedPlanName)
+                .write(to: url.appendingPathComponent("\(name) cross-check"))
+        } catch {
+            let alert = NSAlert(error: error)
+            alert.messageText = "The cross-check files could not be exported."
+            alert.runModal()
+        }
+    }
+
     /// A binding to one Spending Phase that stays safe while a removed row is still on screen.
     func spendingPhase(at index: Int) -> Binding<SpendingPhase>? {
         guard plan.spendingPhases.indices.contains(index) else { return nil }

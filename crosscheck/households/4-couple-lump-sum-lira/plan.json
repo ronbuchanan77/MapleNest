@@ -1,0 +1,169 @@
+{
+  "format": "MapleNest plan",
+  "formatVersion": 1,
+  "plan": {
+    "accounts": [
+      {
+        "balance": 420000,
+        "byHand": true,
+        "expectedReturn": 0.05,
+        "name": "Alex RRSP",
+        "owner": "Alex",
+        "type": "RRSP",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 90000,
+        "byHand": true,
+        "expectedReturn": 0.05,
+        "name": "Sam spousal RRSP",
+        "owner": "Sam",
+        "type": "Spousal RRSP",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 160000,
+        "byHand": true,
+        "expectedReturn": 0.05,
+        "name": "Sam LIRA",
+        "owner": "Sam",
+        "type": "LIRA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 105000,
+        "byHand": true,
+        "expectedReturn": 0.045,
+        "name": "Alex TFSA",
+        "owner": "Alex",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 98000,
+        "byHand": true,
+        "expectedReturn": 0.045,
+        "name": "Sam TFSA",
+        "owner": "Sam",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 150000,
+        "byHand": true,
+        "costBase": 100000,
+        "expectedReturn": 0.045,
+        "name": "Joint investments",
+        "owner": "Alex",
+        "type": "Non-registered",
+        "usesDefaultReturn": false
+      }
+    ],
+    "contributionRoom": [
+      {
+        "marginalRate": 0.4341,
+        "newRRSPRoomPerYear": 20000,
+        "rrspDeductionLimit": 20000,
+        "spouse": "Alex",
+        "tfsaRoom": 7000
+      },
+      {
+        "newRRSPRoomPerYear": 8000,
+        "rrspDeductionLimit": 6000,
+        "spouse": "Sam",
+        "tfsaRoom": 7000
+      }
+    ],
+    "home": {
+      "downsizing": {
+        "age": 78,
+        "amountReleased": 350000
+      },
+      "growthRate": 0.03,
+      "value": 1100000
+    },
+    "inflationRate": 0.02,
+    "legacyTarget": 400000,
+    "oneTimeEvents": [
+      {
+        "amount": 250000,
+        "date": "2033-05-01",
+        "direction": "in",
+        "name": "Inheritance"
+      },
+      {
+        "amount": 60000,
+        "date": "2031-04-15",
+        "direction": "out",
+        "name": "Renovation"
+      },
+      {
+        "account": "Sam TFSA",
+        "amount": 7000,
+        "date": "2027-02-01",
+        "direction": "in",
+        "name": "Bonus to TFSA"
+      }
+    ],
+    "optimizationGoal": "leastLifetimeTax",
+    "recurringContributions": [
+      {
+        "amount": 2000,
+        "frequency": "monthly",
+        "name": "Household savings",
+        "spouse": "Alex",
+        "yearlyIncrease": 0
+      }
+    ],
+    "spendingPhases": [
+      {
+        "fromAge": 63,
+        "name": "Go-go",
+        "toAge": 72,
+        "yearlyTarget": 100000
+      },
+      {
+        "fromAge": 73,
+        "name": "Slow-go",
+        "toAge": 82,
+        "yearlyTarget": 85000
+      },
+      {
+        "fromAge": 83,
+        "name": "No-go",
+        "toAge": 98,
+        "yearlyTarget": 70000
+      }
+    ],
+    "spouses": [
+      {
+        "birthDate": "1967-09-05",
+        "birthYear": 1967,
+        "cppEstimate": 14000,
+        "cppStartAge": 67,
+        "name": "Alex",
+        "oasResidenceYears": 40,
+        "oasStartAge": 67,
+        "planEndAge": 95,
+        "retirementDate": "2030-10-01"
+      },
+      {
+        "birthDate": "1970-01-20",
+        "birthYear": 1970,
+        "cppEstimate": 8000,
+        "cppStartAge": 65,
+        "name": "Sam",
+        "oasResidenceYears": 35,
+        "oasStartAge": 65,
+        "planEndAge": 95,
+        "retirementDate": "2032-01-01",
+        "workplacePension": {
+          "indexed": true,
+          "startAge": 62,
+          "yearlyAmount": 18000
+        }
+      }
+    ],
+    "startYear": 2026
+  }
+}
