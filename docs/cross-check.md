@@ -121,7 +121,11 @@ your figure differs from transactions.csv by more than $1 or 0.5%, with both fig
   Compare with the year's contribution rows added together, plus any unplaced row (the account
   split is the planner's choice; check the total).
 - One-time Events: each lands in its date's year for its amount (in = positive, out = negative).
-- RRIF and LIF minimums: the rules' RRIF minimum factor for the owner's age on 1 January (age at
+- Start of retirement income: before the first Spouse's retirement year (the year of the first
+  Spouse's retirementDate) there must be no withdrawal, minimum_withdrawal, cpp, oas,
+  workplace_pension or tax rows at all, even if the other Spouse retired earlier. One-time Events
+  (an inheritance) are never taxed.
+- RRIF and LIF minimums (from that year on): the rules' RRIF minimum factor for the owner's age on 1 January (age at
   the end of the year minus 1) times the account's 1 January balance (last year's balance, before
   growth). A LIF has no minimum in the year it opens.
 - CPP and OAS: from cppEstimate, cppStartAge, oasStartAge and oasResidenceYears with the rules'

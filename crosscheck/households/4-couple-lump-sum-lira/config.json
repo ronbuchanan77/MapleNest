@@ -50,6 +50,7 @@
     "Every later year: balance = last year's balance × (1 + the Account's expectedReturn) + the sum of that year's account rows for the Account.",
     "Account rows are signed for the Account: positive is money in, negative is money out. Money lands after the year's growth, so it earns nothing in the year it lands, whatever its date.",
     "Household rows (affects_balance no) are signed for the Household: CPP, OAS and workplace pension are money in (positive); tax, spending, Spending Goals and Mortgage payments are money out (negative). They explain where withdrawals went but never move a balance.",
+    "Nothing is withdrawn and no CPP, OAS, workplace pension or tax is counted before the first Spouse's (the Reference Spouse's) retirement year, the first year of spending, even for a Spouse who retired earlier: the planner models no work income, so it models no tax before then. One-time Events are never taxed. Non-registered gains are taxed only when withdrawn.",
     "An RRSP becomes a RRIF, and a LIRA a LIF, at the start of the year shown in balances.csv's account_type; the conversion moves no money.",
     "Spending targets, CPP, OAS and indexed pensions are in today's dollars in the plan and grow by inflationRate each year after startYear. Tax rules are indexed the same way from taxRulesYear.",
     "balance_today_dollars = balance / (1 + inflationRate)^(year - startYear)."

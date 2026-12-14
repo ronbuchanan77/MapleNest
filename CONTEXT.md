@@ -42,7 +42,7 @@ _Avoid_: Limit, headroom
 A Spouse's optional combined federal and Ontario tax rate on their last dollar of income while working. Used only to reinvest RRSP and FHSA refunds.
 
 **Retirement Date**:
-The date a Spouse stops contributing and the plan may start drawing on their Accounts. Recurring Contributions tied to them stop in the month it falls in. Entered as an age in years and months, from which the date is derived.
+The date a Spouse stops contributing. Recurring Contributions tied to them stop in the month it falls in. The plan draws on a Spouse's Accounts only once they have reached their Retirement Date and spending has started (the First Spending Year). Entered as an age in years and months, from which the date is derived.
 
 **Spending Phase**:
 A named range of the Reference Spouse's ages (such as go-go, slow-go, no-go), both ages included, each age being the one they reach during that year (so a phase from a retirement in May, before a September birthday, starts at the age they turn later that year), with a yearly after-tax spending target in today's dollars. A plan has any number of them; a retirement age covered by none (a gap) or by more than one (an overlap) is flagged. Spending starts at the Reference Spouse's Retirement Date.
@@ -63,6 +63,9 @@ _Avoid_: Property, real estate
 **Mortgage**:
 The debt against the Home, with a balance, rate and monthly payment. It reduces net worth, and its payments from the Reference Spouse's Retirement Date on are money out the plan funds until it is paid off.
 _Avoid_: Loan, debt
+
+**First Spending Year**:
+The year of the Reference Spouse's Retirement Date, when the first Spending Phase starts. Before it the plan only saves: no withdrawals (not even an RRSP meltdown for a Spouse who retired earlier), no CPP, OAS or Workplace Pension, and no tax, because MapleNest never models Work Income. One-time Events are never taxed, and neither is growth inside a Non-registered Account before it is withdrawn.
 
 **Reference Spouse**:
 The Spouse whose age defines Spending Phases (Alex).

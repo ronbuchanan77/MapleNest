@@ -92,6 +92,11 @@ public struct Plan: Sendable, Equatable, Codable {
 
     public var referenceSpouse: Spouse { spouses[0] }
 
+    /// The First Spending Year: the Reference Spouse's retirement year, when spending starts. Before
+    /// it the Projection only saves, with no withdrawals, benefits or tax, even for a Spouse who retired
+    /// earlier, because MapleNest never models work income (ADR 0003).
+    public var firstSpendingYear: Int { spouses.isEmpty ? startYear : referenceSpouse.retirementDate.year }
+
     public func spouse(named name: String) -> Spouse? { spouses.first { $0.name == name } }
 
     /// Renames a Spouse everywhere the plan refers to them by name. False, changing nothing, if there
