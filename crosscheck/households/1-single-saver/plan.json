@@ -1,0 +1,68 @@
+{
+  "format": "MapleNest plan",
+  "formatVersion": 1,
+  "plan": {
+    "accounts": [
+      {
+        "balance": 85000,
+        "byHand": true,
+        "expectedReturn": 0.06,
+        "name": "Jordan RRSP",
+        "owner": "Jordan",
+        "type": "RRSP",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 40000,
+        "byHand": true,
+        "expectedReturn": 0.055,
+        "name": "Jordan TFSA",
+        "owner": "Jordan",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      }
+    ],
+    "contributionRoom": [
+      {
+        "marginalRate": 0.3148,
+        "newRRSPRoomPerYear": 14000,
+        "rrspDeductionLimit": 30000,
+        "spouse": "Jordan",
+        "tfsaRoom": 20000
+      }
+    ],
+    "inflationRate": 0.021,
+    "optimizationGoal": "largestEstate",
+    "recurringContributions": [
+      {
+        "amount": 1200,
+        "frequency": "monthly",
+        "name": "Jordan's savings",
+        "spouse": "Jordan",
+        "yearlyIncrease": 0.02
+      }
+    ],
+    "spendingPhases": [
+      {
+        "fromAge": 65,
+        "name": "Retired",
+        "toAge": 92,
+        "yearlyTarget": 55000
+      }
+    ],
+    "spouses": [
+      {
+        "birthDate": "1985-04-15",
+        "birthYear": 1985,
+        "cppEstimate": 11000,
+        "cppStartAge": 65,
+        "name": "Jordan",
+        "oasResidenceYears": 40,
+        "oasStartAge": 65,
+        "planEndAge": 92,
+        "retirementDate": "2050-05-01"
+      }
+    ],
+    "startYear": 2026
+  }
+}

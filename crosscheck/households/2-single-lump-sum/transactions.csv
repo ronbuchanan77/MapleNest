@@ -1,0 +1,180 @@
+year,date,account,owner,account_type,type,amount,affects_balance,label
+2027,2027-01-01,Riley RRSP,Riley,RRSP,contribution,15000.00,yes,Riley's savings
+2028,2028-01-01,Riley RRSP,Riley,RRSP,contribution,15000.00,yes,Riley's savings
+2028,2028-03-15,Riley RRSP,Riley,RRSP,one_time_event_in,14000.00,yes,Inheritance
+2028,2028-03-15,Riley TFSA,Riley,TFSA,one_time_event_in,21500.00,yes,Inheritance
+2028,2028-03-15,Riley cash,Riley,Non-registered,one_time_event_in,84500.00,yes,Inheritance
+2029,2029-01-01,Riley RRSP,Riley,RRSP,contribution,13750.00,yes,Riley's savings
+2029,2029-12-31,Riley cash,Riley,Non-registered,withdrawal,-13972.57,yes,Withdrawal
+2029,2029-12-31,,,,spending,-5482.91,no,Spending
+2029,2029-12-31,,,,spending_goal,-8489.66,no,Spending Goals
+2030,2030-12-31,Riley cash,Riley,Non-registered,withdrawal,-75770.25,yes,Withdrawal
+2030,2030-12-31,,,,spending,-67110.79,no,Spending
+2030,2030-12-31,,,,spending_goal,-8659.46,no,Spending Goals
+2031,2031-06-01,Riley cash,Riley,Non-registered,one_time_event_out,-40000.00,yes,New car
+2031,2031-12-31,Riley cash,Riley,Non-registered,withdrawal,-46302.92,yes,Withdrawal
+2031,2031-12-31,Riley RRSP,Riley,RRSP,withdrawal,-36115.35,yes,Withdrawal
+2031,2031-12-31,,Riley,,federal_tax,-3299.39,no,Federal tax
+2031,2031-12-31,,Riley,,ontario_tax,-1833.22,no,Ontario tax
+2031,2031-12-31,,,,spending,-68453.01,no,Spending
+2031,2031-12-31,,,,spending_goal,-8832.65,no,Spending Goals
+2032,2032-12-31,Riley RRSP,Riley,RRSP,withdrawal,-98758.49,yes,Withdrawal
+2032,2032-12-31,,Riley,,federal_tax,-13367.71,no,Federal tax
+2032,2032-12-31,,Riley,,ontario_tax,-6559.41,no,Ontario tax
+2032,2032-12-31,,,,spending,-69822.07,no,Spending
+2032,2032-12-31,,,,spending_goal,-9009.30,no,Spending Goals
+2033,2033-12-31,Riley RRSP,Riley,RRSP,withdrawal,-99969.04,yes,Withdrawal
+2033,2033-12-31,,Riley,,federal_tax,-12976.82,no,Federal tax
+2033,2033-12-31,,Riley,,ontario_tax,-6584.22,no,Ontario tax
+2033,2033-12-31,,,,spending,-71218.51,no,Spending
+2033,2033-12-31,,,,spending_goal,-9189.49,no,Spending Goals
+2034,2034-12-31,Riley RRSP,Riley,RRSP,withdrawal,-101946.19,yes,Withdrawal
+2034,2034-12-31,,Riley,,federal_tax,-13231.33,no,Federal tax
+2034,2034-12-31,,Riley,,ontario_tax,-6698.71,no,Ontario tax
+2034,2034-12-31,,,,spending,-72642.88,no,Spending
+2034,2034-12-31,,,,spending_goal,-9373.28,no,Spending Goals
+2035,2035-12-31,Riley RRSP,Riley,RRSP,withdrawal,-103962.89,yes,Withdrawal
+2035,2035-12-31,,Riley,,federal_tax,-13490.94,no,Federal tax
+2035,2035-12-31,,Riley,,ontario_tax,-6815.48,no,Ontario tax
+2035,2035-12-31,,,,spending,-74095.74,no,Spending
+2035,2035-12-31,,,,spending_goal,-9560.74,no,Spending Goals
+2036,2036-12-31,Riley RRSP,Riley,RRSP,withdrawal,-87002.81,yes,Withdrawal
+2036,2036-12-31,Riley TFSA,Riley,TFSA,withdrawal,-12835.13,yes,Withdrawal
+2036,2036-12-31,,Riley,,federal_tax,-9457.86,no,Federal tax
+2036,2036-12-31,,Riley,,ontario_tax,-5050.46,no,Ontario tax
+2036,2036-12-31,,,,spending,-75577.65,no,Spending
+2036,2036-12-31,,,,spending_goal,-9751.96,no,Spending Goals
+2037,2037-12-31,Riley TFSA,Riley,TFSA,withdrawal,-87036.20,yes,Withdrawal
+2037,2037-12-31,,,,spending,-77089.21,no,Spending
+2037,2037-12-31,,,,spending_goal,-9946.99,no,Spending Goals
+2038,2038-12-31,Riley TFSA,Riley,TFSA,withdrawal,-85435.74,yes,Withdrawal
+2038,2038-12-31,,Riley,,cpp,2026.02,no,CPP
+2038,2038-12-31,,Riley,,oas,1315.17,no,OAS
+2038,2038-12-31,,,,spending,-78630.99,no,Spending
+2038,2038-12-31,,,,spending_goal,-10145.93,no,Spending Goals
+2039,2039-12-31,Riley TFSA,Riley,TFSA,withdrawal,-4276.90,yes,Withdrawal
+2039,2039-12-31,,Riley,,cpp,24798.44,no,CPP
+2039,2039-12-31,,Riley,,oas,16097.64,no,OAS
+2039,2039-12-31,,Riley,,federal_tax,-1078.30,no,Federal tax
+2039,2039-12-31,,Riley,,ontario_tax,-1252.41,no,Ontario tax
+2039,2039-12-31,,,,spending,-42842.27,no,Spending
+2040,2040-12-31,,Riley,,cpp,25294.41,no,CPP
+2040,2040-12-31,,Riley,,oas,16419.59,no,OAS
+2040,2040-12-31,,Riley,,federal_tax,-1099.86,no,Federal tax
+2040,2040-12-31,,Riley,,ontario_tax,-1268.46,no,Ontario tax
+2040,2040-12-31,,,,spending,-39345.68,no,Spending
+2041,2041-12-31,,Riley,,cpp,25800.30,no,CPP
+2041,2041-12-31,,Riley,,oas,16747.99,no,OAS
+2041,2041-12-31,,Riley,,federal_tax,-1121.86,no,Federal tax
+2041,2041-12-31,,Riley,,ontario_tax,-1284.83,no,Ontario tax
+2041,2041-12-31,,,,spending,-40141.59,no,Spending
+2042,2042-12-31,,Riley,,cpp,26316.30,no,CPP
+2042,2042-12-31,,Riley,,oas,17082.95,no,OAS
+2042,2042-12-31,,Riley,,federal_tax,-1144.30,no,Federal tax
+2042,2042-12-31,,Riley,,ontario_tax,-1301.53,no,Ontario tax
+2042,2042-12-31,,,,spending,-40953.42,no,Spending
+2043,2043-12-31,,Riley,,cpp,26842.63,no,CPP
+2043,2043-12-31,,Riley,,oas,17569.81,no,OAS
+2043,2043-12-31,,Riley,,federal_tax,-1187.51,no,Federal tax
+2043,2043-12-31,,Riley,,ontario_tax,-1325.89,no,Ontario tax
+2043,2043-12-31,,,,spending,-41899.03,no,Spending
+2044,2044-12-31,,Riley,,cpp,27379.48,no,CPP
+2044,2044-12-31,,Riley,,oas,19550.41,no,OAS
+2044,2044-12-31,,Riley,,federal_tax,-1439.35,no,Federal tax
+2044,2044-12-31,,Riley,,ontario_tax,-1425.68,no,Ontario tax
+2044,2044-12-31,,,,spending,-44064.85,no,Spending
+2045,2045-12-31,,Riley,,cpp,27927.07,no,CPP
+2045,2045-12-31,,Riley,,oas,19941.41,no,OAS
+2045,2045-12-31,,Riley,,federal_tax,-1468.14,no,Federal tax
+2045,2045-12-31,,Riley,,ontario_tax,-1445.20,no,Ontario tax
+2045,2045-12-31,,,,spending,-44955.15,no,Spending
+2046,2046-12-31,,Riley,,cpp,28485.61,no,CPP
+2046,2046-12-31,,Riley,,oas,20340.24,no,OAS
+2046,2046-12-31,,Riley,,federal_tax,-1497.50,no,Federal tax
+2046,2046-12-31,,Riley,,ontario_tax,-1615.10,no,Ontario tax
+2046,2046-12-31,,,,spending,-45713.25,no,Spending
+2047,2047-12-31,,Riley,,cpp,29055.32,no,CPP
+2047,2047-12-31,,Riley,,oas,20747.05,no,OAS
+2047,2047-12-31,,Riley,,federal_tax,-1527.45,no,Federal tax
+2047,2047-12-31,,Riley,,ontario_tax,-1635.40,no,Ontario tax
+2047,2047-12-31,,,,spending,-46639.52,no,Spending
+2048,2048-12-31,,Riley,,cpp,29636.43,no,CPP
+2048,2048-12-31,,Riley,,oas,21161.99,no,OAS
+2048,2048-12-31,,Riley,,federal_tax,-1558.00,no,Federal tax
+2048,2048-12-31,,Riley,,ontario_tax,-1656.11,no,Ontario tax
+2048,2048-12-31,,,,spending,-47584.31,no,Spending
+2049,2049-12-31,,Riley,,cpp,30229.16,no,CPP
+2049,2049-12-31,,Riley,,oas,21585.23,no,OAS
+2049,2049-12-31,,Riley,,federal_tax,-1589.16,no,Federal tax
+2049,2049-12-31,,Riley,,ontario_tax,-1677.23,no,Ontario tax
+2049,2049-12-31,,,,spending,-48547.99,no,Spending
+2050,2050-12-31,,Riley,,cpp,30833.74,no,CPP
+2050,2050-12-31,,Riley,,oas,22016.93,no,OAS
+2050,2050-12-31,,Riley,,federal_tax,-1620.94,no,Federal tax
+2050,2050-12-31,,Riley,,ontario_tax,-1698.78,no,Ontario tax
+2050,2050-12-31,,,,spending,-49530.95,no,Spending
+2051,2051-12-31,,Riley,,cpp,31450.42,no,CPP
+2051,2051-12-31,,Riley,,oas,22457.27,no,OAS
+2051,2051-12-31,,Riley,,federal_tax,-1653.36,no,Federal tax
+2051,2051-12-31,,Riley,,ontario_tax,-1720.75,no,Ontario tax
+2051,2051-12-31,,,,spending,-50533.57,no,Spending
+2052,2052-12-31,,Riley,,cpp,32079.43,no,CPP
+2052,2052-12-31,,Riley,,oas,22906.42,no,OAS
+2052,2052-12-31,,Riley,,federal_tax,-1686.43,no,Federal tax
+2052,2052-12-31,,Riley,,ontario_tax,-1743.17,no,Ontario tax
+2052,2052-12-31,,,,spending,-51556.24,no,Spending
+2053,2053-12-31,,Riley,,cpp,32721.01,no,CPP
+2053,2053-12-31,,Riley,,oas,23364.54,no,OAS
+2053,2053-12-31,,Riley,,federal_tax,-1720.16,no,Federal tax
+2053,2053-12-31,,Riley,,ontario_tax,-1766.03,no,Ontario tax
+2053,2053-12-31,,,,spending,-52599.37,no,Spending
+2054,2054-12-31,,Riley,,cpp,33375.43,no,CPP
+2054,2054-12-31,,Riley,,oas,23831.84,no,OAS
+2054,2054-12-31,,Riley,,federal_tax,-1754.56,no,Federal tax
+2054,2054-12-31,,Riley,,ontario_tax,-1789.35,no,Ontario tax
+2054,2054-12-31,,,,spending,-53663.36,no,Spending
+2055,2055-12-31,,Riley,,cpp,34042.94,no,CPP
+2055,2055-12-31,,Riley,,oas,24308.47,no,OAS
+2055,2055-12-31,,Riley,,federal_tax,-1789.65,no,Federal tax
+2055,2055-12-31,,Riley,,ontario_tax,-1813.14,no,Ontario tax
+2055,2055-12-31,,,,spending,-54748.62,no,Spending
+2056,2056-12-31,,Riley,,cpp,34723.80,no,CPP
+2056,2056-12-31,,Riley,,oas,24794.64,no,OAS
+2056,2056-12-31,,Riley,,federal_tax,-1825.45,no,Federal tax
+2056,2056-12-31,,Riley,,ontario_tax,-1837.40,no,Ontario tax
+2056,2056-12-31,,,,spending,-55855.59,no,Spending
+2057,2057-12-31,,Riley,,cpp,35418.28,no,CPP
+2057,2057-12-31,,Riley,,oas,25290.53,no,OAS
+2057,2057-12-31,,Riley,,federal_tax,-1861.96,no,Federal tax
+2057,2057-12-31,,Riley,,ontario_tax,-1862.15,no,Ontario tax
+2057,2057-12-31,,,,spending,-56984.71,no,Spending
+2058,2058-12-31,,Riley,,cpp,36126.64,no,CPP
+2058,2058-12-31,,Riley,,oas,25796.35,no,OAS
+2058,2058-12-31,,Riley,,federal_tax,-1899.19,no,Federal tax
+2058,2058-12-31,,Riley,,ontario_tax,-1887.39,no,Ontario tax
+2058,2058-12-31,,,,spending,-58136.40,no,Spending
+2059,2059-12-31,,Riley,,cpp,36849.18,no,CPP
+2059,2059-12-31,,Riley,,oas,26312.27,no,OAS
+2059,2059-12-31,,Riley,,federal_tax,-1937.18,no,Federal tax
+2059,2059-12-31,,Riley,,ontario_tax,-1913.14,no,Ontario tax
+2059,2059-12-31,,,,spending,-59311.13,no,Spending
+2060,2060-12-31,,Riley,,cpp,37586.16,no,CPP
+2060,2060-12-31,,Riley,,oas,26838.52,no,OAS
+2060,2060-12-31,,Riley,,federal_tax,-1975.92,no,Federal tax
+2060,2060-12-31,,Riley,,ontario_tax,-1939.40,no,Ontario tax
+2060,2060-12-31,,,,spending,-60509.35,no,Spending
+2061,2061-12-31,,Riley,,cpp,38337.88,no,CPP
+2061,2061-12-31,,Riley,,oas,27375.29,no,OAS
+2061,2061-12-31,,Riley,,federal_tax,-2015.44,no,Federal tax
+2061,2061-12-31,,Riley,,ontario_tax,-1966.19,no,Ontario tax
+2061,2061-12-31,,,,spending,-61731.54,no,Spending
+2062,2062-12-31,,Riley,,cpp,39104.64,no,CPP
+2062,2062-12-31,,Riley,,oas,27922.79,no,OAS
+2062,2062-12-31,,Riley,,federal_tax,-2055.75,no,Federal tax
+2062,2062-12-31,,Riley,,ontario_tax,-1993.52,no,Ontario tax
+2062,2062-12-31,,,,spending,-62978.17,no,Spending
+2063,2063-12-31,,Riley,,cpp,39886.73,no,CPP
+2063,2063-12-31,,Riley,,oas,28481.25,no,OAS
+2063,2063-12-31,,Riley,,federal_tax,-2096.86,no,Federal tax
+2063,2063-12-31,,Riley,,ontario_tax,-2021.39,no,Ontario tax
+2063,2063-12-31,,,,spending,-64249.73,no,Spending

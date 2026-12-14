@@ -9,6 +9,7 @@ let package = Package(
         .library(name: "MapleNestEngine", targets: ["MapleNestEngine"]),
         .library(name: "MapleNestStore", targets: ["MapleNestStore"]),
         .library(name: "MapleNestTracker", targets: ["MapleNestTracker"]),
+        .executable(name: "maplenest-crosscheck", targets: ["maplenest-crosscheck"]),
     ],
     dependencies: [
         // InvestmentTracker's own Core package, used to read its ledger read-only (ADR 0002).
@@ -20,6 +21,8 @@ let package = Package(
         // The plan file: one local SQLite file and the JSON export (ADR 0001). No network.
         .target(name: "MapleNestStore", dependencies: ["MapleNestEngine"]),
         .testTarget(name: "MapleNestStoreTests", dependencies: ["MapleNestStore"]),
+        // Writes the cross-check files for a plan JSON export, for an outside tool to recompute (docs/cross-check.md).
+        .executableTarget(name: "maplenest-crosscheck", dependencies: ["MapleNestEngine", "MapleNestStore"]),
         // Reads InvestmentTracker's ledger (never writes it) and maps its accounts into the plan (ADR 0002).
         .target(
             name: "MapleNestTracker",

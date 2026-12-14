@@ -93,6 +93,9 @@ public struct ProjectionYear: Sendable, Equatable, Identifiable {
     public var mortgageBalance: Double = 0
     /// Mortgage payments made during this year.
     public var mortgagePayments: Double = 0
+    /// Every movement of money into or out of an Account this year, signed for the Account. With
+    /// growth they are all a balance does: see `AccountFlow`.
+    public var accountFlows: [AccountFlow] = []
 
     public var id: Int { year }
     /// Every Account plus the Home, less the Mortgage.
@@ -109,6 +112,7 @@ public struct ProjectionYear: Sendable, Equatable, Identifiable {
             withdrawals[j].capitalGain *= factor
             withdrawals[j].minimum *= factor
         }
+        for j in accountFlows.indices { accountFlows[j].amount *= factor }
         spendingGoals *= factor
         target *= factor
         afterTaxIncome *= factor
@@ -116,6 +120,41 @@ public struct ProjectionYear: Sendable, Equatable, Identifiable {
         surplus *= factor
         cashFlow = cashFlow.scaled(by: factor)
     }
+}
+
+/// Money moving into (positive) or out of (negative) one Account in one year. Flows land after the
+/// year's growth, so they earn nothing in the year they land: the Snapshot year's balance is the
+/// Snapshot plus its flows, and every later balance is last year's grown at the Account's Expected
+/// Return plus that year's flows. Converting an RRSP to a RRIF or a LIRA to a LIF moves no money.
+public struct AccountFlow: Sendable, Equatable {
+    public enum Kind: String, Sendable, CaseIterable {
+        /// A Recurring Contribution placed by the Allocation.
+        case contribution
+        /// An RRSP or FHSA tax refund reinvested from a Marginal Rate.
+        case taxRefund
+        /// An incoming One-time Event (or the Home equity a downsizing releases).
+        case oneTimeEventIn
+        /// An outgoing One-time Event.
+        case oneTimeEventOut
+        /// The required minimum from a RRIF or LIF.
+        case minimumWithdrawal
+        /// Money the Withdrawal Strategy drew beyond any minimum.
+        case withdrawal
+        /// After-tax income above the year's target, saved back through the Allocation.
+        case surplusSaved
+    }
+
+    public var accountName: String
+    public var owner: String
+    /// The Account Type during this year, after any conversion at its start.
+    public var type: AccountType
+    public var kind: Kind
+    /// The Recurring Contribution or One-time Event behind the flow, or the kind of flow.
+    public var label: String
+    /// When the engine dates the money: 1 January for savings and refunds, the event's date for
+    /// One-time Events, 31 December for withdrawals and surplus.
+    public var date: CalendarDate
+    public var amount: Double
 }
 
 /// One Spouse's taxable income and the federal and Ontario tax on it, for one year.
@@ -220,14 +259,22 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
         var contributed = 0.0
         var unplaced = 0.0
         var flow = CashFlow()
+        var accountFlows: [AccountFlow] = []
+        func record(_ kind: AccountFlow.Kind, _ label: String, _ amount: Double, into i: Int, on date: CalendarDate) {
+            guard amount != 0 else { return }
+            accountFlows.append(AccountFlow(accountName: balances[i].accountName, owner: balances[i].owner,
+                                            type: balances[i].type, kind: kind, label: label, date: date, amount: amount))
+        }
         for i in balances.indices { balances[i].contributed = 0 }
-        func put(_ amount: Double, on date: CalendarDate, tiedTo spouse: String?, pinnedTo pinned: Int? = nil) {
+        func put(_ amount: Double, on date: CalendarDate, tiedTo spouse: String?, pinnedTo pinned: Int? = nil,
+                 as kind: AccountFlow.Kind, label: String) {
             flow.saved += amount
             let placed = allocation.place(amount, on: date, tiedTo: spouse, pinnedTo: pinned)
             for (i, part) in placed {
                 balances[i].deposit(part)
                 balances[i].contributed += part
                 attribution.record(part, into: plan.accounts[i], in: year, plan: plan)
+                record(kind, label, part, into: i, on: date)
             }
             let total = placed.reduce(0) { $0 + $1.amount }
             contributed += total
@@ -247,12 +294,14 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
                 let amount = SavingYears.amount(of: contribution, in: year, plan: plan)
                 guard amount > 0 else { continue }
                 flow.moneyIn.append(CashFlowItem(kind: .savings, label: contribution.name, amount: amount))
-                put(amount, on: CalendarDate(year, 1, 1), tiedTo: contribution.spouse)
+                put(amount, on: CalendarDate(year, 1, 1), tiedTo: contribution.spouse, as: .contribution,
+                    label: contribution.name)
             }
             for refund in refunds {
                 flow.moneyIn.append(CashFlowItem(kind: .taxRefund, label: "Tax refund reinvested", owner: refund.spouse,
                                                  amount: refund.amount))
-                put(refund.amount, on: CalendarDate(year, 1, 1), tiedTo: refund.spouse)
+                put(refund.amount, on: CalendarDate(year, 1, 1), tiedTo: refund.spouse, as: .taxRefund,
+                    label: "Tax refund reinvested")
             }
         }
         var eventsNet = 0.0
@@ -267,12 +316,13 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
             if event.direction == .moneyIn {
                 let before = contributed
                 flow.moneyIn.append(CashFlowItem(kind: .oneTimeEvent, label: event.name, amount: event.amount))
-                put(event.amount, on: event.date, tiedTo: nil, pinnedTo: pinned)
+                put(event.amount, on: event.date, tiedTo: nil, pinnedTo: pinned, as: .oneTimeEventIn, label: event.name)
                 // An incoming One-time Event counts as an event, not as saving.
                 eventsNet += contributed - before
                 contributed = before
             } else if let i = pinned ?? SavingYears.accountForMoneyOut(in: plan) {
                 balances[i].take(event.amount)
+                record(.oneTimeEventOut, event.name, -event.amount, into: i, on: event.date)
                 allocation.withdraw(event.amount, from: i)
                 eventsNet -= event.amount
                 // The money comes out of an Account: in as a withdrawal, out as the event.
@@ -289,7 +339,7 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
             years.append(ProjectionYear(year: year, ages: ages, balances: balances, taxes: taxes,
                                         contributions: contributed, oneTimeEvents: eventsNet, benefits: benefits,
                                         unplaced: unplaced, cashFlow: flow, homeValue: homeValue,
-                                        mortgageBalance: mortgageBalance))
+                                        mortgageBalance: mortgageBalance, accountFlows: accountFlows))
             continue
         }
         let income = RetirementIncome.year(year, plan: plan, rules: yearRules[year - plan.startYear],
@@ -299,13 +349,19 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
                                            },
                                            attribution: &attribution, spendingScale: spendingScale,
                                            mortgagePayments: mortgagePayments, strategy: strategy)
+        let yearEnd = CalendarDate(year, 12, 31)
         for draw in income.draws { allocation.withdraw(draw.amount, from: draw.account) }
+        for (w, draw) in zip(income.withdrawals, income.draws) {
+            record(.minimumWithdrawal, "RRIF or LIF minimum", -w.minimum, into: draw.account, on: yearEnd)
+            record(.withdrawal, "Withdrawal", -(w.amount - w.minimum), into: draw.account, on: yearEnd)
+        }
         if income.surplus > 0 {
             // Placed like money coming in, but shown as the surplus, not as saving.
-            let placed = allocation.place(income.surplus, on: CalendarDate(year, 12, 31), tiedTo: nil)
+            let placed = allocation.place(income.surplus, on: yearEnd, tiedTo: nil)
             for (i, part) in placed {
                 balances[i].deposit(part)
                 attribution.record(part, into: plan.accounts[i], in: year, plan: plan)
+                record(.surplusSaved, "Surplus saved", part, into: i, on: yearEnd)
             }
             unplaced += income.surplus - placed.reduce(0) { $0 + $1.amount }
             flow.saved += income.surplus
@@ -317,7 +373,7 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
             benefits: income.benefits, withdrawals: income.withdrawals, spendingPhase: income.spendingPhase,
             spendingGoals: income.spendingGoals, target: income.target, afterTaxIncome: income.afterTaxIncome,
             shortfall: income.shortfall, surplus: income.surplus, unplaced: unplaced, cashFlow: flow, homeValue: homeValue,
-            mortgageBalance: mortgageBalance, mortgagePayments: mortgagePayments.reduce(0, +)
+            mortgageBalance: mortgageBalance, mortgagePayments: mortgagePayments.reduce(0, +), accountFlows: accountFlows
         ))
     }
     return years

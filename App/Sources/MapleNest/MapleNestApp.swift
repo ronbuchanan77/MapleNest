@@ -27,6 +27,7 @@ struct MapleNestApp: App {
                 Button("Export Plan as JSON…") { workspace.exportJSON() }
                     .keyboardShortcut("e", modifiers: [.command, .shift])
                 Button("Export Projection as CSV…") { workspace.exportProjectionCSV() }
+                Button("Export Cross-check Files…") { workspace.exportCrossCheckFiles() }
                 Button("Export Plan-vs-Actual as CSV…") { workspace.exportPlanVsActualCSV() }
                     .disabled(workspace.planVsActual?.latest == nil)
                 Divider()

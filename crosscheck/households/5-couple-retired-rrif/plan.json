@@ -1,0 +1,128 @@
+{
+  "format": "MapleNest plan",
+  "formatVersion": 1,
+  "plan": {
+    "accounts": [
+      {
+        "balance": 380000,
+        "byHand": true,
+        "expectedReturn": 0.045,
+        "name": "Alex RRIF",
+        "owner": "Alex",
+        "type": "RRIF",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 210000,
+        "byHand": true,
+        "expectedReturn": 0.045,
+        "name": "Sam RRIF",
+        "owner": "Sam",
+        "type": "RRIF",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 95000,
+        "byHand": true,
+        "expectedReturn": 0.04,
+        "name": "Alex LIF",
+        "owner": "Alex",
+        "type": "LIF",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 110000,
+        "byHand": true,
+        "expectedReturn": 0.04,
+        "name": "Alex TFSA",
+        "owner": "Alex",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 100000,
+        "byHand": true,
+        "expectedReturn": 0.04,
+        "name": "Sam TFSA",
+        "owner": "Sam",
+        "type": "TFSA",
+        "usesDefaultReturn": false
+      },
+      {
+        "balance": 240000,
+        "byHand": true,
+        "costBase": 150000,
+        "expectedReturn": 0.04,
+        "name": "Joint investments",
+        "owner": "Alex",
+        "type": "Non-registered",
+        "usesDefaultReturn": false
+      }
+    ],
+    "contributionRoom": [
+      {
+        "spouse": "Alex",
+        "tfsaRoom": 7000
+      },
+      {
+        "spouse": "Sam",
+        "tfsaRoom": 7000
+      }
+    ],
+    "inflationRate": 0.022,
+    "optimizationGoal": "largestEstate",
+    "spendingGoals": [
+      {
+        "amount": 40000,
+        "everyYears": 8,
+        "fromAge": 76,
+        "name": "Car",
+        "toAge": 92
+      }
+    ],
+    "spendingPhases": [
+      {
+        "fromAge": 74,
+        "name": "Slow-go",
+        "toAge": 84,
+        "yearlyTarget": 85000
+      },
+      {
+        "fromAge": 85,
+        "name": "No-go",
+        "toAge": 98,
+        "yearlyTarget": 70000
+      }
+    ],
+    "spouses": [
+      {
+        "birthDate": "1952-05-01",
+        "birthYear": 1952,
+        "cppEstimate": 14000,
+        "cppStartAge": 65,
+        "name": "Alex",
+        "oasResidenceYears": 40,
+        "oasStartAge": 65,
+        "planEndAge": 95,
+        "retirementDate": "2017-05-01",
+        "workplacePension": {
+          "indexed": false,
+          "startAge": 60,
+          "yearlyAmount": 32000
+        }
+      },
+      {
+        "birthDate": "1955-10-01",
+        "birthYear": 1955,
+        "cppEstimate": 9000,
+        "cppStartAge": 65,
+        "name": "Sam",
+        "oasResidenceYears": 40,
+        "oasStartAge": 65,
+        "planEndAge": 95,
+        "retirementDate": "2020-10-01"
+      }
+    ],
+    "startYear": 2026
+  }
+}

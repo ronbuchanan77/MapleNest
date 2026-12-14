@@ -1,0 +1,359 @@
+year,date,account,owner,account_type,type,amount,affects_balance,label
+2027,2027-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-21546.00,yes,RRIF or LIF minimum
+2027,2027-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11088.00,yes,RRIF or LIF minimum
+2027,2027-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5386.50,yes,RRIF or LIF minimum
+2027,2027-12-31,Alex TFSA,Alex,TFSA,surplus_saved,12698.67,yes,Surplus saved
+2027,2027-12-31,,Alex,,cpp,14308.00,no,CPP
+2027,2027-12-31,,Alex,,oas,9896.79,no,OAS
+2027,2027-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2027,2027-12-31,,Sam,,cpp,9198.00,no,CPP
+2027,2027-12-31,,Sam,,oas,9351.30,no,OAS
+2027,2027-12-31,,Alex,,federal_tax,-4339.37,no,Federal tax
+2027,2027-12-31,,Alex,,ontario_tax,-2601.16,no,Ontario tax
+2027,2027-12-31,,Sam,,federal_tax,-3921.43,no,Federal tax
+2027,2027-12-31,,Sam,,ontario_tax,-2343.97,no,Ontario tax
+2027,2027-12-31,,,,spending,-86870.00,no,Spending
+2028,2028-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-21857.24,yes,RRIF or LIF minimum
+2028,2028-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11251.55,yes,RRIF or LIF minimum
+2028,2028-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5436.67,yes,RRIF or LIF minimum
+2028,2028-12-31,Joint investments,Alex,Non-registered,withdrawal,-30955.67,yes,Withdrawal
+2028,2028-12-31,,Alex,,cpp,14622.78,no,CPP
+2028,2028-12-31,,Alex,,oas,10512.73,no,OAS
+2028,2028-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2028,2028-12-31,,Sam,,cpp,9400.36,no,CPP
+2028,2028-12-31,,Sam,,oas,9557.03,no,OAS
+2028,2028-12-31,,Alex,,federal_tax,-4833.66,no,Federal tax
+2028,2028-12-31,,Alex,,ontario_tax,-2879.21,no,Ontario tax
+2028,2028-12-31,,Sam,,federal_tax,-4586.15,no,Federal tax
+2028,2028-12-31,,Sam,,ontario_tax,-2734.50,no,Ontario tax
+2028,2028-12-31,,,,spending,-88781.14,no,Spending
+2028,2028-12-31,,,,spending_goal,-41779.36,no,Spending Goals
+2029,2029-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-22161.68,yes,RRIF or LIF minimum
+2029,2029-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11418.72,yes,RRIF or LIF minimum
+2029,2029-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5484.46,yes,RRIF or LIF minimum
+2029,2029-12-31,Alex TFSA,Alex,TFSA,surplus_saved,12061.19,yes,Surplus saved
+2029,2029-12-31,,Alex,,cpp,14944.48,no,CPP
+2029,2029-12-31,,Alex,,oas,10744.01,no,OAS
+2029,2029-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2029,2029-12-31,,Sam,,cpp,9607.16,no,CPP
+2029,2029-12-31,,Sam,,oas,9767.28,no,OAS
+2029,2029-12-31,,Alex,,federal_tax,-4278.79,no,Federal tax
+2029,2029-12-31,,Alex,,ontario_tax,-2526.44,no,Ontario tax
+2029,2029-12-31,,Sam,,federal_tax,-4106.58,no,Federal tax
+2029,2029-12-31,,Sam,,ontario_tax,-2420.47,no,Ontario tax
+2029,2029-12-31,,,,spending,-90734.33,no,Spending
+2030,2030-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-22527.40,yes,RRIF or LIF minimum
+2030,2030-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11587.21,yes,RRIF or LIF minimum
+2030,2030-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5546.67,yes,RRIF or LIF minimum
+2030,2030-12-31,Alex TFSA,Alex,TFSA,surplus_saved,11740.14,yes,Surplus saved
+2030,2030-12-31,Sam TFSA,Sam,TFSA,surplus_saved,8.07,yes,Surplus saved
+2030,2030-12-31,,Alex,,cpp,15273.26,no,CPP
+2030,2030-12-31,,Alex,,oas,10980.38,no,OAS
+2030,2030-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2030,2030-12-31,,Sam,,cpp,9818.52,no,CPP
+2030,2030-12-31,,Sam,,oas,10148.53,no,OAS
+2030,2030-12-31,,Alex,,federal_tax,-4250.24,no,Federal tax
+2030,2030-12-31,,Alex,,ontario_tax,-2489.54,no,Ontario tax
+2030,2030-12-31,,Sam,,federal_tax,-4203.02,no,Federal tax
+2030,2030-12-31,,Sam,,ontario_tax,-2460.48,no,Ontario tax
+2030,2030-12-31,,,,spending,-92730.48,no,Spending
+2031,2031-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-22833.32,yes,RRIF or LIF minimum
+2031,2031-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11754.59,yes,RRIF or LIF minimum
+2031,2031-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5593.41,yes,RRIF or LIF minimum
+2031,2031-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8000.00,yes,Surplus saved
+2031,2031-12-31,Sam TFSA,Sam,TFSA,surplus_saved,3868.06,yes,Surplus saved
+2031,2031-12-31,,Alex,,cpp,15609.27,no,CPP
+2031,2031-12-31,,Alex,,oas,11221.95,no,OAS
+2031,2031-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2031,2031-12-31,,Sam,,cpp,10034.53,no,CPP
+2031,2031-12-31,,Sam,,oas,11221.95,no,OAS
+2031,2031-12-31,,Alex,,federal_tax,-4316.29,no,Federal tax
+2031,2031-12-31,,Alex,,ontario_tax,-2510.42,no,Ontario tax
+2031,2031-12-31,,Sam,,federal_tax,-4302.04,no,Federal tax
+2031,2031-12-31,,Sam,,ontario_tax,-2501.65,no,Ontario tax
+2031,2031-12-31,,,,spending,-94770.55,no,Spending
+2032,2032-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-23183.76,yes,RRIF or LIF minimum
+2032,2032-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-11918.32,yes,RRIF or LIF minimum
+2032,2032-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5650.32,yes,RRIF or LIF minimum
+2032,2032-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8000.00,yes,Surplus saved
+2032,2032-12-31,Sam TFSA,Sam,TFSA,surplus_saved,3353.20,yes,Surplus saved
+2032,2032-12-31,,Alex,,cpp,15952.67,no,CPP
+2032,2032-12-31,,Alex,,oas,11468.83,no,OAS
+2032,2032-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2032,2032-12-31,,Sam,,cpp,10255.29,no,CPP
+2032,2032-12-31,,Sam,,oas,11468.83,no,OAS
+2032,2032-12-31,,Alex,,federal_tax,-4400.00,no,Federal tax
+2032,2032-12-31,,Alex,,ontario_tax,-2542.27,no,Ontario tax
+2032,2032-12-31,,Sam,,federal_tax,-4256.53,no,Federal tax
+2032,2032-12-31,,Sam,,ontario_tax,-2490.52,no,Ontario tax
+2032,2032-12-31,,,,spending,-96855.50,no,Spending
+2033,2033-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-23529.56,yes,RRIF or LIF minimum
+2033,2033-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-12115.00,yes,RRIF or LIF minimum
+2033,2033-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5705.32,yes,RRIF or LIF minimum
+2033,2033-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8000.00,yes,Surplus saved
+2033,2033-12-31,Sam TFSA,Sam,TFSA,surplus_saved,2833.72,yes,Surplus saved
+2033,2033-12-31,,Alex,,cpp,16303.63,no,CPP
+2033,2033-12-31,,Alex,,oas,11721.15,no,OAS
+2033,2033-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2033,2033-12-31,,Sam,,cpp,10480.90,no,CPP
+2033,2033-12-31,,Sam,,oas,11721.15,no,OAS
+2033,2033-12-31,,Alex,,federal_tax,-4504.28,no,Federal tax
+2033,2033-12-31,,Alex,,ontario_tax,-2585.48,no,Ontario tax
+2033,2033-12-31,,Sam,,federal_tax,-4193.52,no,Federal tax
+2033,2033-12-31,,Sam,,ontario_tax,-2473.38,no,Ontario tax
+2033,2033-12-31,,,,spending,-98986.32,no,Spending
+2034,2034-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-23859.88,yes,RRIF or LIF minimum
+2034,2034-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-12279.52,yes,RRIF or LIF minimum
+2034,2034-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5755.80,yes,RRIF or LIF minimum
+2034,2034-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8500.00,yes,Surplus saved
+2034,2034-12-31,Sam TFSA,Sam,TFSA,surplus_saved,1751.82,yes,Surplus saved
+2034,2034-12-31,,Alex,,cpp,16662.31,no,CPP
+2034,2034-12-31,,Alex,,oas,11979.01,no,OAS
+2034,2034-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2034,2034-12-31,,Sam,,cpp,10711.48,no,CPP
+2034,2034-12-31,,Sam,,oas,11979.01,no,OAS
+2034,2034-12-31,,Alex,,federal_tax,-4608.48,no,Federal tax
+2034,2034-12-31,,Alex,,ontario_tax,-2628.78,no,Ontario tax
+2034,2034-12-31,,Sam,,federal_tax,-4120.98,no,Federal tax
+2034,2034-12-31,,Sam,,ontario_tax,-2452.93,no,Ontario tax
+2034,2034-12-31,,,,spending,-101164.02,no,Spending
+2035,2035-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-24229.23,yes,RRIF or LIF minimum
+2035,2035-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-12467.98,yes,RRIF or LIF minimum
+2035,2035-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5814.90,yes,RRIF or LIF minimum
+2035,2035-12-31,Alex TFSA,Alex,TFSA,surplus_saved,8500.00,yes,Surplus saved
+2035,2035-12-31,Sam TFSA,Sam,TFSA,surplus_saved,1203.65,yes,Surplus saved
+2035,2035-12-31,,Alex,,cpp,17028.88,no,CPP
+2035,2035-12-31,,Alex,,oas,12242.55,no,OAS
+2035,2035-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2035,2035-12-31,,Sam,,cpp,10947.14,no,CPP
+2035,2035-12-31,,Sam,,oas,12242.55,no,OAS
+2035,2035-12-31,,Alex,,federal_tax,-4717.86,no,Federal tax
+2035,2035-12-31,,Alex,,ontario_tax,-2674.07,no,Ontario tax
+2035,2035-12-31,,Sam,,federal_tax,-4053.55,no,Federal tax
+2035,2035-12-31,,Sam,,ontario_tax,-2434.45,no,Ontario tax
+2035,2035-12-31,,,,spending,-103389.63,no,Spending
+2036,2036-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-24583.64,yes,RRIF or LIF minimum
+2036,2036-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-12653.95,yes,RRIF or LIF minimum
+2036,2036-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5869.58,yes,RRIF or LIF minimum
+2036,2036-12-31,Joint investments,Alex,Non-registered,withdrawal,-43912.02,yes,Withdrawal
+2036,2036-12-31,,Alex,,cpp,17403.52,no,CPP
+2036,2036-12-31,,Alex,,oas,12511.88,no,OAS
+2036,2036-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2036,2036-12-31,,Sam,,cpp,11187.97,no,CPP
+2036,2036-12-31,,Sam,,oas,12511.88,no,OAS
+2036,2036-12-31,,Alex,,federal_tax,-5998.40,no,Federal tax
+2036,2036-12-31,,Alex,,ontario_tax,-3546.94,no,Ontario tax
+2036,2036-12-31,,Sam,,federal_tax,-4922.58,no,Federal tax
+2036,2036-12-31,,Sam,,ontario_tax,-2778.00,no,Ontario tax
+2036,2036-12-31,,,,spending,-105664.20,no,Spending
+2036,2036-12-31,,,,spending_goal,-49724.33,no,Spending Goals
+2037,2037-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-24936.40,yes,RRIF or LIF minimum
+2037,2037-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-12831.59,yes,RRIF or LIF minimum
+2037,2037-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5923.05,yes,RRIF or LIF minimum
+2037,2037-12-31,Alex TFSA,Alex,TFSA,surplus_saved,17500.00,yes,Surplus saved
+2037,2037-12-31,Sam TFSA,Sam,TFSA,surplus_saved,10052.84,yes,Surplus saved
+2037,2037-12-31,,Alex,,cpp,17786.39,no,CPP
+2037,2037-12-31,,Alex,,oas,12787.15,no,OAS
+2037,2037-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2037,2037-12-31,,Sam,,cpp,11434.11,no,CPP
+2037,2037-12-31,,Sam,,oas,12787.15,no,OAS
+2037,2037-12-31,,Alex,,federal_tax,-4939.95,no,Federal tax
+2037,2037-12-31,,Alex,,ontario_tax,-2766.25,no,Ontario tax
+2037,2037-12-31,,Sam,,federal_tax,-3902.71,no,Federal tax
+2037,2037-12-31,,Sam,,ontario_tax,-2392.11,no,Ontario tax
+2037,2037-12-31,,,,spending,-88931.97,no,Spending
+2038,2038-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-25323.23,yes,RRIF or LIF minimum
+2038,2038-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-13030.22,yes,RRIF or LIF minimum
+2038,2038-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5983.74,yes,RRIF or LIF minimum
+2038,2038-12-31,Alex TFSA,Alex,TFSA,surplus_saved,9000.00,yes,Surplus saved
+2038,2038-12-31,Sam TFSA,Sam,TFSA,surplus_saved,18377.28,yes,Surplus saved
+2038,2038-12-31,,Alex,,cpp,18177.69,no,CPP
+2038,2038-12-31,,Alex,,oas,13068.46,no,OAS
+2038,2038-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2038,2038-12-31,,Sam,,cpp,11685.66,no,CPP
+2038,2038-12-31,,Sam,,oas,13068.46,no,OAS
+2038,2038-12-31,,Alex,,federal_tax,-5053.60,no,Federal tax
+2038,2038-12-31,,Alex,,ontario_tax,-2813.48,no,Ontario tax
+2038,2038-12-31,,Sam,,federal_tax,-3831.86,no,Federal tax
+2038,2038-12-31,,Sam,,ontario_tax,-2372.78,no,Ontario tax
+2038,2038-12-31,,,,spending,-90888.47,no,Spending
+2039,2039-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-25678.83,yes,RRIF or LIF minimum
+2039,2039-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-13220.82,yes,RRIF or LIF minimum
+2039,2039-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6036.16,yes,RRIF or LIF minimum
+2039,2039-12-31,Alex TFSA,Alex,TFSA,surplus_saved,9500.00,yes,Surplus saved
+2039,2039-12-31,Sam TFSA,Sam,TFSA,surplus_saved,17649.63,yes,Surplus saved
+2039,2039-12-31,,Alex,,cpp,18577.60,no,CPP
+2039,2039-12-31,,Alex,,oas,13355.97,no,OAS
+2039,2039-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2039,2039-12-31,,Sam,,cpp,11942.74,no,CPP
+2039,2039-12-31,,Sam,,oas,13355.97,no,OAS
+2039,2039-12-31,,Alex,,federal_tax,-5171.65,no,Federal tax
+2039,2039-12-31,,Alex,,ontario_tax,-2862.43,no,Ontario tax
+2039,2039-12-31,,Sam,,federal_tax,-3747.60,no,Federal tax
+2039,2039-12-31,,Sam,,ontario_tax,-2348.76,no,Ontario tax
+2039,2039-12-31,,,,spending,-92888.02,no,Spending
+2040,2040-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-26053.60,yes,RRIF or LIF minimum
+2040,2040-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-13410.53,yes,RRIF or LIF minimum
+2040,2040-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6092.19,yes,RRIF or LIF minimum
+2040,2040-12-31,Alex TFSA,Alex,TFSA,surplus_saved,9500.00,yes,Surplus saved
+2040,2040-12-31,Sam TFSA,Sam,TFSA,surplus_saved,17423.80,yes,Surplus saved
+2040,2040-12-31,,Alex,,cpp,18986.31,no,CPP
+2040,2040-12-31,,Alex,,oas,13649.80,no,OAS
+2040,2040-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2040,2040-12-31,,Sam,,cpp,12205.49,no,CPP
+2040,2040-12-31,,Sam,,oas,13649.80,no,OAS
+2040,2040-12-31,,Alex,,federal_tax,-5116.33,no,Federal tax
+2040,2040-12-31,,Alex,,ontario_tax,-2848.99,no,Ontario tax
+2040,2040-12-31,,Sam,,federal_tax,-3838.86,no,Federal tax
+2040,2040-12-31,,Sam,,ontario_tax,-2388.19,no,Ontario tax
+2040,2040-12-31,,,,spending,-94931.55,no,Spending
+2041,2041-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-26447.53,yes,RRIF or LIF minimum
+2041,2041-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-13618.56,yes,RRIF or LIF minimum
+2041,2041-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6151.74,yes,RRIF or LIF minimum
+2041,2041-12-31,Alex TFSA,Alex,TFSA,surplus_saved,9500.00,yes,Surplus saved
+2041,2041-12-31,Sam TFSA,Sam,TFSA,surplus_saved,17214.34,yes,Surplus saved
+2041,2041-12-31,,Alex,,cpp,19404.01,no,CPP
+2041,2041-12-31,,Alex,,oas,13950.10,no,OAS
+2041,2041-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2041,2041-12-31,,Sam,,cpp,12474.01,no,CPP
+2041,2041-12-31,,Sam,,oas,13950.10,no,OAS
+2041,2041-12-31,,Alex,,federal_tax,-4980.48,no,Federal tax
+2041,2041-12-31,,Alex,,ontario_tax,-2806.64,no,Ontario tax
+2041,2041-12-31,,Sam,,federal_tax,-4015.84,no,Federal tax
+2041,2041-12-31,,Sam,,ontario_tax,-2458.68,no,Ontario tax
+2041,2041-12-31,,,,spending,-97020.05,no,Spending
+2042,2042-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-26842.48,yes,RRIF or LIF minimum
+2042,2042-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-13809.80,yes,RRIF or LIF minimum
+2042,2042-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6210.50,yes,RRIF or LIF minimum
+2042,2042-12-31,Alex TFSA,Alex,TFSA,surplus_saved,10000.00,yes,Surplus saved
+2042,2042-12-31,Sam TFSA,Sam,TFSA,surplus_saved,16475.99,yes,Surplus saved
+2042,2042-12-31,,Alex,,cpp,19830.90,no,CPP
+2042,2042-12-31,,Alex,,oas,14257.00,no,OAS
+2042,2042-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2042,2042-12-31,,Sam,,cpp,12748.43,no,CPP
+2042,2042-12-31,,Sam,,oas,14257.00,no,OAS
+2042,2042-12-31,,Alex,,federal_tax,-4841.95,no,Federal tax
+2042,2042-12-31,,Alex,,ontario_tax,-2763.47,no,Ontario tax
+2042,2042-12-31,,Sam,,federal_tax,-4191.40,no,Federal tax
+2042,2042-12-31,,Sam,,ontario_tax,-2528.81,no,Ontario tax
+2042,2042-12-31,,,,spending,-99154.49,no,Spending
+2043,2043-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-27224.46,yes,RRIF or LIF minimum
+2043,2043-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-14011.35,yes,RRIF or LIF minimum
+2043,2043-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6265.20,yes,RRIF or LIF minimum
+2043,2043-12-31,Alex TFSA,Alex,TFSA,surplus_saved,10000.00,yes,Surplus saved
+2043,2043-12-31,Sam TFSA,Sam,TFSA,surplus_saved,16216.05,yes,Surplus saved
+2043,2043-12-31,,Alex,,cpp,20267.18,no,CPP
+2043,2043-12-31,,Alex,,oas,14570.65,no,OAS
+2043,2043-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2043,2043-12-31,,Sam,,cpp,13028.90,no,CPP
+2043,2043-12-31,,Sam,,oas,14570.65,no,OAS
+2043,2043-12-31,,Alex,,federal_tax,-4699.15,no,Federal tax
+2043,2043-12-31,,Alex,,ontario_tax,-2718.91,no,Ontario tax
+2043,2043-12-31,,Sam,,federal_tax,-4368.67,no,Federal tax
+2043,2043-12-31,,Sam,,ontario_tax,-2599.70,no,Ontario tax
+2043,2043-12-31,,,,spending,-101335.89,no,Spending
+2044,2044-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-27614.89,yes,RRIF or LIF minimum
+2044,2044-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-14223.20,yes,RRIF or LIF minimum
+2044,2044-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6320.72,yes,RRIF or LIF minimum
+2044,2044-12-31,Joint investments,Alex,Non-registered,withdrawal,-36335.07,yes,Withdrawal
+2044,2044-12-31,,Alex,,cpp,20713.06,no,CPP
+2044,2044-12-31,,Alex,,oas,14891.21,no,OAS
+2044,2044-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2044,2044-12-31,,Sam,,cpp,13315.54,no,CPP
+2044,2044-12-31,,Sam,,oas,14891.21,no,OAS
+2044,2044-12-31,,Alex,,federal_tax,-6025.08,no,Federal tax
+2044,2044-12-31,,Alex,,ontario_tax,-3411.80,no,Ontario tax
+2044,2044-12-31,,Sam,,federal_tax,-5101.44,no,Federal tax
+2044,2044-12-31,,Sam,,ontario_tax,-3021.13,no,Ontario tax
+2044,2044-12-31,,,,spending,-103565.28,no,Spending
+2044,2044-12-31,,,,spending_goal,-59180.16,no,Spending Goals
+2045,2045-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-28015.91,yes,RRIF or LIF minimum
+2045,2045-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-14435.60,yes,RRIF or LIF minimum
+2045,2045-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6377.45,yes,RRIF or LIF minimum
+2045,2045-12-31,Alex TFSA,Alex,TFSA,surplus_saved,21000.00,yes,Surplus saved
+2045,2045-12-31,Sam TFSA,Sam,TFSA,surplus_saved,4536.00,yes,Surplus saved
+2045,2045-12-31,,Alex,,cpp,21168.74,no,CPP
+2045,2045-12-31,,Alex,,oas,15218.81,no,OAS
+2045,2045-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2045,2045-12-31,,Sam,,cpp,13608.48,no,CPP
+2045,2045-12-31,,Sam,,oas,15218.81,no,OAS
+2045,2045-12-31,,Alex,,federal_tax,-4405.65,no,Federal tax
+2045,2045-12-31,,Alex,,ontario_tax,-2627.40,no,Ontario tax
+2045,2045-12-31,,Sam,,federal_tax,-4734.89,no,Federal tax
+2045,2045-12-31,,Sam,,ontario_tax,-2896.16,no,Ontario tax
+2045,2045-12-31,,,,spending,-105843.71,no,Spending
+2046,2046-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-28436.70,yes,RRIF or LIF minimum
+2046,2046-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-14641.02,yes,RRIF or LIF minimum
+2046,2046-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6437.28,yes,RRIF or LIF minimum
+2046,2046-12-31,Alex TFSA,Alex,TFSA,surplus_saved,11000.00,yes,Surplus saved
+2046,2046-12-31,Sam TFSA,Sam,TFSA,surplus_saved,14254.99,yes,Surplus saved
+2046,2046-12-31,,Alex,,cpp,21634.45,no,CPP
+2046,2046-12-31,,Alex,,oas,15553.63,no,OAS
+2046,2046-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2046,2046-12-31,,Sam,,cpp,13907.86,no,CPP
+2046,2046-12-31,,Sam,,oas,15553.63,no,OAS
+2046,2046-12-31,,Alex,,federal_tax,-4253.24,no,Federal tax
+2046,2046-12-31,,Alex,,ontario_tax,-2587.10,no,Ontario tax
+2046,2046-12-31,,Sam,,federal_tax,-4924.86,no,Federal tax
+2046,2046-12-31,,Sam,,ontario_tax,-2972.11,no,Ontario tax
+2046,2046-12-31,,,,spending,-108172.27,no,Spending
+2047,2047-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-28828.73,yes,RRIF or LIF minimum
+2047,2047-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-14850.99,yes,RRIF or LIF minimum
+2047,2047-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-6489.01,yes,RRIF or LIF minimum
+2047,2047-12-31,Alex TFSA,Alex,TFSA,surplus_saved,11000.00,yes,Surplus saved
+2047,2047-12-31,Sam TFSA,Sam,TFSA,surplus_saved,13897.94,yes,Surplus saved
+2047,2047-12-31,,Alex,,cpp,22110.41,no,CPP
+2047,2047-12-31,,Alex,,oas,15895.81,no,OAS
+2047,2047-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2047,2047-12-31,,Sam,,cpp,14213.84,no,CPP
+2047,2047-12-31,,Sam,,oas,15895.81,no,OAS
+2047,2047-12-31,,Alex,,federal_tax,-4125.60,no,Federal tax
+2047,2047-12-31,,Alex,,ontario_tax,-2550.69,no,Ontario tax
+2047,2047-12-31,,Sam,,federal_tax,-5111.34,no,Federal tax
+2047,2047-12-31,,Sam,,ontario_tax,-3046.96,no,Ontario tax
+2047,2047-12-31,,,,spending,-110552.06,no,Spending
+2048,2048-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-26300.27,yes,RRIF or LIF minimum
+2048,2048-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-15066.66,yes,RRIF or LIF minimum
+2048,2048-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-5885.35,yes,RRIF or LIF minimum
+2048,2048-12-31,Alex TFSA,Alex,TFSA,surplus_saved,11500.00,yes,Surplus saved
+2048,2048-12-31,Sam TFSA,Sam,TFSA,surplus_saved,10228.61,yes,Surplus saved
+2048,2048-12-31,,Alex,,cpp,22596.84,no,CPP
+2048,2048-12-31,,Alex,,oas,16245.52,no,OAS
+2048,2048-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2048,2048-12-31,,Sam,,cpp,14526.54,no,CPP
+2048,2048-12-31,,Sam,,oas,16245.52,no,OAS
+2048,2048-12-31,,Alex,,federal_tax,-4001.76,no,Federal tax
+2048,2048-12-31,,Alex,,ontario_tax,-2514.16,no,Ontario tax
+2048,2048-12-31,,Sam,,federal_tax,-4723.24,no,Federal tax
+2048,2048-12-31,,Sam,,ontario_tax,-2914.71,no,Ontario tax
+2048,2048-12-31,,,,spending,-112984.21,no,Spending
+2049,2049-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-22223.73,yes,RRIF or LIF minimum
+2049,2049-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-15292.95,yes,RRIF or LIF minimum
+2049,2049-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-4943.69,yes,RRIF or LIF minimum
+2049,2049-12-31,Alex TFSA,Alex,TFSA,surplus_saved,11500.00,yes,Surplus saved
+2049,2049-12-31,Sam TFSA,Sam,TFSA,surplus_saved,5480.17,yes,Surplus saved
+2049,2049-12-31,,Alex,,cpp,23093.97,no,CPP
+2049,2049-12-31,,Alex,,oas,16602.92,no,OAS
+2049,2049-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2049,2049-12-31,,Sam,,cpp,14846.12,no,CPP
+2049,2049-12-31,,Sam,,oas,16602.92,no,OAS
+2049,2049-12-31,,Alex,,federal_tax,-4516.67,no,Federal tax
+2049,2049-12-31,,Alex,,ontario_tax,-2857.84,no,Ontario tax
+2049,2049-12-31,,Sam,,federal_tax,-3456.39,no,Federal tax
+2049,2049-12-31,,Sam,,ontario_tax,-2325.38,no,Ontario tax
+2049,2049-12-31,,,,spending,-115469.86,no,Spending
+2050,2050-12-31,Alex RRIF,Alex,RRIF,minimum_withdrawal,-18779.05,yes,RRIF or LIF minimum
+2050,2050-12-31,Sam RRIF,Sam,RRIF,minimum_withdrawal,-15503.78,yes,RRIF or LIF minimum
+2050,2050-12-31,Alex LIF,Alex,LIF,minimum_withdrawal,-4152.70,yes,RRIF or LIF minimum
+2050,2050-12-31,Alex TFSA,Alex,TFSA,surplus_saved,12000.00,yes,Surplus saved
+2050,2050-12-31,Sam TFSA,Sam,TFSA,surplus_saved,936.94,yes,Surplus saved
+2050,2050-12-31,,Alex,,cpp,23602.04,no,CPP
+2050,2050-12-31,,Alex,,oas,16968.18,no,OAS
+2050,2050-12-31,,Alex,,workplace_pension,32000.00,no,Workplace Pension
+2050,2050-12-31,,Sam,,cpp,15172.74,no,CPP
+2050,2050-12-31,,Sam,,oas,16968.18,no,OAS
+2050,2050-12-31,,Alex,,federal_tax,-3742.19,no,Federal tax
+2050,2050-12-31,,Alex,,ontario_tax,-2436.78,no,Ontario tax
+2050,2050-12-31,,Sam,,federal_tax,-3625.78,no,Federal tax
+2050,2050-12-31,,Sam,,ontario_tax,-2394.79,no,Ontario tax
+2050,2050-12-31,,,,spending,-118010.20,no,Spending
