@@ -21,6 +21,18 @@ extension Plan {
         retirementDate(of: link).map { person.age(in: $0.year) }
     }
 
+    /// Says when a linked age falls, to sit next to it. Ages are counted as the age reached during
+    /// each year, so an age from a retirement can be one more than `person`'s age on the day; the
+    /// caption then gives both. With `until`, the age is the year before the retirement's.
+    public func linkedAgeCaption(of person: Spouse, at link: RetirementLink?, until: Bool = false) -> String? {
+        guard let date = retirementDate(of: link) else { return nil }
+        if until { return "in \(date.year - 1), the year before" }
+        let onTheDay = person.age(on: date)
+        guard onTheDay != person.age(in: date.year) else { return "in \(date.year)" }
+        let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        return "in \(date.year) · \(onTheDay) on \(months[date.month - 1]) \(date.day)"
+    }
+
     /// Rewrites every linked value from the Retirement Dates. The plan calls this itself when the
     /// Spouses or a dated input change. Each list is only assigned when something differs, which
     /// stops the `didSet`s from calling back for ever.

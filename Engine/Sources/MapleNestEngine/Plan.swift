@@ -281,6 +281,12 @@ public struct Spouse: Sendable, Equatable, Codable {
     /// The age this Spouse reaches during `year`.
     public func age(in year: Int) -> Int { year - birthYear }
 
+    /// This Spouse's age on `date`: one less than `age(in:)` before that year's birthday.
+    public func age(on date: CalendarDate) -> Int {
+        let years = date.year - birthDate.year
+        return (date.month, date.day) < (birthDate.month, birthDate.day) ? years - 1 : years
+    }
+
     /// The year this Spouse reaches their Plan End Age.
     public var planEndYear: Int { birthYear + planEndAge }
 

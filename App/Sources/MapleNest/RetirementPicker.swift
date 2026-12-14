@@ -28,6 +28,8 @@ struct LinkedAgeField: View {
     @Binding var age: Int
     @Binding var link: RetirementLink?
     let range: ClosedRange<Int>
+    /// When a linked age falls, such as "in 2032 · 58 on May 1", shown under it.
+    var caption: String? = nil
 
     var body: some View {
         HStack(spacing: 6) {
@@ -35,7 +37,13 @@ struct LinkedAgeField: View {
             if link == nil {
                 NumberStepper(label: label, value: $age, range: range)
             } else {
-                Text("\(age)").font(.system(size: 13.5, weight: .semibold)).monospacedDigit()
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(age)").font(.system(size: 13.5, weight: .semibold)).monospacedDigit()
+                    if let caption {
+                        Text(caption).font(.system(size: 11.5)).foregroundStyle(Theme.ink3).fixedSize()
+                    }
+                }
+                .accessibilityElement(children: .combine)
             }
         }
     }
