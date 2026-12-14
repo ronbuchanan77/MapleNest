@@ -45,7 +45,7 @@ A Spouse's optional combined federal and Ontario tax rate on their last dollar o
 The date a Spouse stops contributing and the plan may start drawing on their Accounts. Recurring Contributions tied to them stop in the month it falls in. Entered as an age in years and months, from which the date is derived.
 
 **Spending Phase**:
-A named range of the Reference Spouse's ages (such as go-go, slow-go, no-go), both ages included, with a yearly after-tax spending target in today's dollars. A plan has any number of them; a retirement age covered by none (a gap) or by more than one (an overlap) is flagged. Spending starts at the Reference Spouse's Retirement Date.
+A named range of the Reference Spouse's ages (such as go-go, slow-go, no-go), both ages included, each age being the one they reach during that year (so a phase from a retirement in May, before a September birthday, starts at the age they turn later that year), with a yearly after-tax spending target in today's dollars. A plan has any number of them; a retirement age covered by none (a gap) or by more than one (an overlap) is flagged. Spending starts at the Reference Spouse's Retirement Date.
 _Avoid_: Income Band, goal, budget
 
 **Spending Goal**:

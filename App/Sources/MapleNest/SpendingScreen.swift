@@ -10,7 +10,7 @@ struct SpendingScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(
                 title: "Spending and goals",
-                lead: "Spending phases are after tax, in today's dollars, keyed to \(workspace.plan.referenceSpouse.name)'s age. Goals and one-time events sit on top."
+                lead: "Spending phases are after tax, in today's dollars, keyed to the age \(workspace.plan.referenceSpouse.name) reaches each year. Goals and one-time events sit on top."
             )
             SpendingPhasesCard()
             OneTimeEventsCard()
@@ -110,7 +110,7 @@ private struct SpendingPhasesCard: View {
         let reference = plan.referenceSpouse.name
         Card {
             CardTitle(title: "Spending phases",
-                      subtitle: "After tax, in today's dollars, keyed to \(reference)'s age (both ages included). Add as many as you like.")
+                      subtitle: "After tax, in today's dollars, keyed to the age \(reference) reaches each year (both ages included). Add as many as you like.")
             ForEach(plan.spendingPhaseIssues.indices, id: \.self) { i in
                 Label(plan.spendingPhaseIssues[i].description, systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(CheckInFormat.bad)
@@ -188,6 +188,7 @@ private struct PhaseStatus {
 }
 
 private struct PhaseRow: View {
+    @Environment(Workspace.self) private var workspace
     @Binding var phase: SpendingPhase
     let status: PhaseStatus
     let split: () -> Void
@@ -198,11 +199,15 @@ private struct PhaseRow: View {
             TextField("Name", text: $phase.name).fieldBox(width: 160)
             VStack(alignment: .leading, spacing: 6) {
                 LinkedAgeField(label: "\(phase.name) from age", age: $phase.fromAge, link: $phase.fromRetirement,
-                               range: 40...110)
+                               range: 40...110,
+                               caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                        at: phase.fromRetirement))
                 HStack(spacing: 6) {
                     Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3)
                     LinkedAgeField(label: "\(phase.name) to age", age: $phase.toAge, link: $phase.toRetirement,
-                                   range: phase.fromAge...max(phase.fromAge, 110))
+                                   range: phase.fromAge...max(phase.fromAge, 110),
+                                   caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                            at: phase.toRetirement, until: true))
                 }
             }
             MoneyField(label: "\(phase.name) after-tax target a year", value: $phase.yearlyTarget, width: 130)
@@ -231,7 +236,7 @@ private struct SpendingGoalsCard: View {
         let firstSpendingAge = plan.spendingAges?.lowerBound
         Card {
             CardTitle(title: "Goals",
-                      subtitle: "Recurring or one-off spending on top of the phases, after tax, in today's dollars, keyed to \(reference)'s age.")
+                      subtitle: "Recurring or one-off spending on top of the phases, after tax, in today's dollars, keyed to the age \(reference) reaches each year.")
             if plan.spendingGoals.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
@@ -270,6 +275,7 @@ private struct SpendingGoalsCard: View {
 }
 
 private struct GoalRow: View {
+    @Environment(Workspace.self) private var workspace
     @Binding var goal: SpendingGoal
     /// The Reference Spouse's age in the first spending year; goals before it are left out.
     let firstSpendingAge: Int?
@@ -304,12 +310,16 @@ private struct GoalRow: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 LinkedAgeField(label: "\(goal.name) from age", age: $goal.fromAge, link: $goal.fromRetirement,
-                               range: 40...110)
+                               range: 40...110,
+                               caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                        at: goal.fromRetirement))
                 if goal.everyYears != nil {
                     HStack(spacing: 6) {
                         Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3)
                         LinkedAgeField(label: "\(goal.name) to age", age: $goal.toAge, link: $goal.toRetirement,
-                                       range: goal.fromAge...max(goal.fromAge, 110))
+                                       range: goal.fromAge...max(goal.fromAge, 110),
+                                       caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                                at: goal.toRetirement, until: true))
                     }
                 }
             }
