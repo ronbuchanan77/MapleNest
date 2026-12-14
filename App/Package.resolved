@@ -6,7 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ronbuchanan77/InvestmentTracker.git",
       "state" : {
-        "revision" : "7fecea2aeb1e185bf6d03c1f7ec025e8a8171e95",
+        "revision" : "3a2dd625a885b3cd7d3af19fb068e390658148f3",
         "version" : "1.1.0"
       }
     }
