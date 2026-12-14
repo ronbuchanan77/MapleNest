@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// The planning workspace: custom sidebar, header on every screen, and the selected screen.
+struct WorkspaceView: View {
+    @Environment(Workspace.self) private var workspace
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Sidebar()
+                .frame(width: 248)
+            Rectangle().fill(Theme.line).frame(width: 1)
+            VStack(spacing: 0) {
+                Header()
+                HStack(spacing: 0) {
+                ScrollView {
+                    Group {
+                        switch workspace.screen {
+                        case .overview: OverviewScreen()
+                        case .household: HouseholdScreen()
+                        case .spending: SpendingScreen()
+                        case .benefits: BenefitsScreen()
+                        case .netWorth: NetWorthScreen()
+                        case .cashFlow: CashFlowScreen()
+                        case .taxes: TaxesScreen()
+                        case .stress: StressTestScreen()
+                        case .scenarios: ScenariosScreen()
+                        case .checkIn: CheckInScreen()
+                        case .thisYear: ThisYearScreen()
+                        case .withdrawals: WithdrawalStrategyScreen()
+                        case .timing: TimingScreen()
+                        default: PlaceholderScreen(screen: workspace.screen)
+                        }
+                    }
+                    .padding(EdgeInsets(top: 22, leading: 24, bottom: 60, trailing: 24))
+                    .frame(maxWidth: 1280, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .background(Theme.background)
+                    if workspace.selectedYear != nil && workspace.screen.hasYearlyCharts {
+                        Rectangle().fill(Theme.line).frame(width: 1)
+                        YearDetailPanel().frame(width: 330)
+                    }
+                }
+            }
+        }
+        .foregroundStyle(Theme.ink)
+        .font(.system(size: 14))
+        .ignoresSafeArea(edges: .top)
+    }
+}
+
+struct PlaceholderScreen: View {
+    let screen: Screen
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(screen.title)
+                .font(.system(size: 24, weight: .semibold))
+                .tracking(-0.4)
+            Card {
+                Text("Coming in a later ticket.")
+                    .foregroundStyle(Theme.ink2)
+                    .frame(maxWidth: .infinity, minHeight: 200)
+            }
+        }
+    }
+}
+
+/// A white rounded panel with a hairline border.
+struct Card<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) { content }
+            .padding(EdgeInsets(top: 16, leading: 18, bottom: 16, trailing: 18))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
+    }
+}

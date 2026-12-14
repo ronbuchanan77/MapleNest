@@ -1,0 +1,179 @@
+import Charts
+import MapleNestEngine
+import SwiftUI
+
+/// Analysis > Stress test: the Success Rate and a fan chart of net worth across many simulated markets.
+struct StressTestScreen: View {
+    @Environment(Workspace.self) private var workspace
+
+    var body: some View {
+        @Bindable var workspace = workspace
+        let stress = workspace.stressTest
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .bottom, spacing: 16) {
+                ScreenTitle(
+                    title: "Stress test",
+                    lead: "\(StressTest.defaultRuns.formatted()) simulated markets. Each year's returns swing around every account's expected return by the volatility, and the withdrawal strategy stays the same. The same plan always gives the same answer."
+                )
+                Spacer()
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Volatility").font(.system(size: 12)).foregroundStyle(Theme.ink2)
+                    PercentField(label: "Volatility", value: $workspace.plan.volatility)
+                        .help("How far a year's return can swing: the standard deviation of yearly returns. About 10% suits a balanced portfolio, 15% to 16% an all-stock one.")
+                }
+            }
+            if let stress {
+                StressResults(stress: stress, hasSpending: !workspace.plan.spendingPhases.isEmpty
+                              || !workspace.plan.spendingGoals.isEmpty)
+            } else {
+                Card {
+                    HStack(spacing: 10) {
+                        ProgressView().controlSize(.small)
+                        Text("Running \(StressTest.defaultRuns.formatted()) markets…").foregroundStyle(Theme.ink2)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 200)
+                }
+            }
+        }
+    }
+}
+
+private struct StressResults: View {
+    let stress: StressTest
+    let hasSpending: Bool
+
+    var body: some View {
+        let last = stress.years.last
+        let endAge = last?.ages.first.map(String.init) ?? "the end"
+        HStack(spacing: 14) {
+            Card {
+                Text("Success rate").foregroundStyle(Theme.ink3)
+                if let rate = stress.successRate {
+                    Text(Headline.percent(rate)).font(.system(size: 30, weight: .semibold))
+                    StrengthPill(rate: rate)
+                } else {
+                    Text("—").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.line2)
+                    Text(hasSpending ? "" : "Add a Spending Phase to see it").foregroundStyle(Theme.ink3)
+                }
+            }
+            stat("Typical net worth at \(endAge)", last?.median)
+            stat("Worst 10% at \(endAge)", last?.p10)
+        }
+        .monospacedDigit()
+        Card {
+            CardTitle(title: "Range of net worth",
+                      subtitle: "Shaded bands hold the middle 50% and 80% of outcomes, in the dollars chosen above")
+            FanChart(stress: stress)
+                .containerRelativeFrame(.vertical) { height, _ in max(380, height - 360) }
+        }
+    }
+
+    private func stat(_ label: String, _ amount: Double?) -> some View {
+        Card {
+            Text(label).foregroundStyle(Theme.ink3)
+            Text(amount.map(Money.short) ?? "—").font(.system(size: 30, weight: .semibold))
+        }
+    }
+}
+
+/// Strong at 85% or more, Watch from 70%, otherwise At risk, as in the prototype.
+private struct StrengthPill: View {
+    let rate: Double
+
+    var body: some View {
+        let (text, color, background): (String, Color, Color) =
+            rate >= 0.85 ? ("Strong", CheckInFormat.good, CheckInFormat.goodBackground)
+            : rate >= 0.70 ? ("Watch", FanChart.warn, FanChart.warnBackground)
+            : ("At risk", CheckInFormat.bad, CheckInFormat.badBackground)
+        Text(text)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(color)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 3)
+            .background(background, in: Capsule())
+    }
+}
+
+/// Net worth percentiles by the Reference Spouse's age: the 10th to 90th and 25th to 75th bands and the median.
+struct FanChart: View {
+    let stress: StressTest
+    @State private var hoveredAge: Int?
+
+    static let outer = Color(hex: 0xCCE3FD)
+    static let inner = Color(hex: 0x84B9F3)
+    static let typical = Color(hex: 0x0E3D7E)
+    static let warn = Color(hex: 0x9A6200)
+    static let warnBackground = Color(hex: 0xFFF3D6)
+
+    private var axis: YearAxis { YearAxis(stress.years) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Legend(items: [("80% of outcomes", Self.outer), ("50% of outcomes", Self.inner), ("Typical", Self.typical)])
+            chart
+        }
+    }
+
+    private var chart: some View {
+        let axis = self.axis
+        return Chart {
+            ForEach(stress.years) { year in
+                AreaMark(x: .value("Age", Double(year.ages[0])), yStart: .value("Low", year.p10),
+                         yEnd: .value("High", year.p90), series: .value("Band", "80%"))
+                    .foregroundStyle(Self.outer)
+            }
+            ForEach(stress.years) { year in
+                AreaMark(x: .value("Age", Double(year.ages[0])), yStart: .value("Low", year.p25),
+                         yEnd: .value("High", year.p75), series: .value("Band", "50%"))
+                    .foregroundStyle(Self.inner)
+            }
+            ForEach(stress.years) { year in
+                LineMark(x: .value("Age", Double(year.ages[0])), y: .value("Typical", year.median))
+                    .foregroundStyle(Self.typical)
+                    .lineStyle(StrokeStyle(lineWidth: 2))
+            }
+            hover
+        }
+        .chartXScale(domain: axis.domain)
+        .chartXAxis { YearChartAxes.ages }
+        .chartYAxis { YearChartAxes.money }
+        .chartOverlay { proxy in
+            YearTracker(proxy: proxy, axis: axis, hoveredAge: $hoveredAge, onSelect: nil)
+        }
+        .accessibilityLabel("Range of net worth by year")
+    }
+
+    @ChartContentBuilder private var hover: some ChartContent {
+        if let hoveredAge, let year = stress.years.first(where: { $0.ages[0] == hoveredAge }) {
+            RuleMark(x: .value("Age", Double(hoveredAge)))
+                .foregroundStyle(Theme.ink.opacity(0.15))
+                .annotation(position: .top, alignment: .center, spacing: 0,
+                            overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(String(year.year)), age \(hoveredAge)").fontWeight(.semibold)
+                        row("Best 10%", year.p90)
+                        row("Typical", year.median)
+                        row("Worst 10%", year.p10)
+                    }
+                    .tooltipCard()
+                }
+        }
+    }
+
+    private func row(_ label: String, _ amount: Double) -> some View {
+        HStack {
+            Text(label)
+            Spacer()
+            Text(Money.full(amount)).fontWeight(.semibold)
+        }
+    }
+}
+
+extension YearAxis {
+    init(_ years: [StressTestYear]) {
+        let first = years.first
+        let firstAge = first?.ages.first ?? 0
+        offset = (first?.year ?? 0) - firstAge
+        ages = firstAge...max(firstAge, years.last?.ages.first ?? firstAge)
+    }
+}

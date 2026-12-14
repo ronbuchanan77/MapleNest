@@ -1,0 +1,15 @@
+{
+  "originHash" : "f9b6740a97e155c945c97885891d53992b24df7ce3ba3819f297c963b8653556",
+  "pins" : [
+    {
+      "identity" : "investmenttracker",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ronbuchanan77/InvestmentTracker.git",
+      "state" : {
+        "revision" : "7fecea2aeb1e185bf6d03c1f7ec025e8a8171e95",
+        "version" : "1.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
