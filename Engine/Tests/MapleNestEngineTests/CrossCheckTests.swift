@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import MapleNestEngine
 
-/// The test households Ron's outside tool checks against, one folder each with `plan.json` (MapleNest's
+/// The test households the outside tool checks against, one folder each with `plan.json` (MapleNest's
 /// plan JSON) and the three cross-check files the engine made from it (docs/cross-check.md).
 private let householdsFolder = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
