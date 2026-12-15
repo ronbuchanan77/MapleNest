@@ -190,8 +190,10 @@ private let flat40k = [SpendingPhase(name: "Go-go", fromAge: 60, toAge: 100, yea
     #expect(year(projection, 2027).balances[0].type == .lira)
     #expect(year(projection, 2028).balances[0].type == .lif)
     #expect(year(projection, 2028).withdrawals.isEmpty) // no minimum in the year it opens
-    // 2029: the RRIF minimum for 72 on 1 January.
-    expectCents(withdrawn(from: "Alex LIRA", year(projection, 2029)), 5_400)
+    // Before the First Spending Year nothing is drawn or taxed, not even a minimum (ADR 0003).
+    #expect(year(projection, 2029).withdrawals.isEmpty)
+    // 2040, Alex's retirement year: the RRIF minimum for 83 on 1 January (7.71%).
+    expectCents(withdrawn(from: "Alex LIRA", year(projection, 2040)), 7_710)
 }
 
 @Test func aLIFPaysAtLeastTheRRIFMinimum() {

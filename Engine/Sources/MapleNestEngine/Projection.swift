@@ -219,8 +219,9 @@ public struct AccountBalance: Sendable, Equatable {
 ///
 /// The first year shows the Snapshot. Each later year grows the previous balances at their Expected
 /// Returns, then adds that year's Recurring Contributions and One-time Events at year end, placed by
-/// the Allocation within Contribution Room, then that year's retirement income: benefits, the
-/// Withdrawal Strategy's withdrawals and tax, against the Spending Phase target (RetirementIncome.swift).
+/// the Allocation within Contribution Room, then, from the First Spending Year on (`Plan.firstSpendingYear`),
+/// that year's retirement income: benefits, the Withdrawal Strategy's withdrawals and tax, against the
+/// Spending Phase target (RetirementIncome.swift). Years before it have no withdrawals, benefits or tax.
 /// A surplus is saved through the Allocation. One-time Events dated in the Snapshot year show in the
 /// first year.
 ///
@@ -332,14 +333,17 @@ func projectYears(_ plan: Plan, rules: Rules, yearRules: [Rules], spendingScale:
             }
         }
         let ages = plan.spouses.map { $0.age(in: year) }
-        guard year > plan.startYear else {
+        guard year > plan.startYear, year >= plan.firstSpendingYear else {
             // The Snapshot year already happened in the balances, so it has no income or tax of its own.
+            // Before the First Spending Year the Household only saves: MapleNest never models work income, so it
+            // draws nothing, counts no benefits and works out no tax (ADR 0003).
             let taxes = plan.spouses.map { SpouseTax(spouseName: $0.name, taxableIncome: 0, tax: .zero) }
             let benefits = plan.spouses.map { SpouseBenefits(spouseName: $0.name, cpp: 0, oas: 0, workplacePension: 0) }
             years.append(ProjectionYear(year: year, ages: ages, balances: balances, taxes: taxes,
                                         contributions: contributed, oneTimeEvents: eventsNet, benefits: benefits,
                                         unplaced: unplaced, cashFlow: flow, homeValue: homeValue,
-                                        mortgageBalance: mortgageBalance, accountFlows: accountFlows))
+                                        mortgageBalance: mortgageBalance, mortgagePayments: mortgagePayments.reduce(0, +),
+                                        accountFlows: accountFlows))
             continue
         }
         let income = RetirementIncome.year(year, plan: plan, rules: yearRules[year - plan.startYear],
