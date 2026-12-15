@@ -21,7 +21,7 @@ enum DepositColors {
 /// The detail stays in the card because the Year Detail panel would squeeze this screen's tables.
 struct DepositsCard: View {
     @Environment(Workspace.self) private var workspace
-    @State private var filter: DepositFilter = .oneTimeEvents
+    @State private var filter: DepositFilter = .all
     @State private var selectedYear: Int?
 
     var body: some View {
@@ -46,7 +46,7 @@ struct DepositsCard: View {
                 }
                 Spacer()
                 WhoFilter()
-                Segmented(options: [(DepositFilter.oneTimeEvents, "One-time Events"), (DepositFilter.all, "All deposits")],
+                Segmented(options: [(DepositFilter.all, "All deposits"), (DepositFilter.oneTimeEvents, "One-time Events only")],
                           selection: $filter, label: "Deposits shown")
             }
             if anything {
