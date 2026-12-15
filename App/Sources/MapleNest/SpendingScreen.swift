@@ -1,8 +1,8 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > Spending and goals: the Spending Phases, the One-time Events, the Spending Goals and
-/// the Legacy Target.
+/// Your plan > Spending and goals: the Spending Phases, the One-time Events and where their money
+/// lands, the Spending Goals and the Legacy Target.
 struct SpendingScreen: View {
     @Environment(Workspace.self) private var workspace
 
@@ -14,6 +14,7 @@ struct SpendingScreen: View {
             )
             SpendingPhasesCard()
             OneTimeEventsCard()
+            DepositsCard()
             SpendingGoalsCard()
             LegacyCard()
         }
@@ -28,7 +29,7 @@ private struct OneTimeEventsCard: View {
         let events = workspace.plan.oneTimeEvents
         Card {
             CardTitle(title: "One-time Events",
-                      subtitle: "Dated lump sums into or out of the Household. Pin one to an Account, or let MapleNest place it: for now, the first Non-registered Account.")
+                      subtitle: "Dated lump sums into or out of the Household. Pin one to an Account, or let MapleNest place it within Contribution Room. The chart below shows where each one lands.")
             if events.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
@@ -85,6 +86,7 @@ private struct EventRow: View {
             }
             Segmented(options: [(OneTimeEvent.Direction.moneyIn, "Money in"), (.moneyOut, "Money out")],
                       selection: $event.direction, label: "In or out")
+                .fixedSize()
             MoneyField(label: "\(event.name) amount", value: $event.amount, width: 130)
             Picker("Account", selection: $event.account) {
                 Text("Placed by MapleNest").tag(String?.none)
@@ -93,7 +95,7 @@ private struct EventRow: View {
                 }
             }
             .labelsHidden()
-            .fixedSize()
+            .frame(width: 260)
             RemoveButton(label: "Remove \(event.name)", action: remove)
         }
     }
