@@ -218,7 +218,8 @@ private func spousalPlan(spendingFrom age: Int = 60) -> Plan {
 @Test func aContributionIsAttributedOnlyOnce() {
     let projection = project(spousalPlan(), rules: .rules2026, goal: .largestEstate)
     #expect(year(projection, 2029).taxes[0].attributedIncome == 0)
-    #expect(year(projection, 2029).taxes[0].taxableIncome == 0)
+    // Alex's only income is the pension income the Spouse, over 65, chose to split with him.
+    #expect(year(projection, 2029).taxes[0].taxableIncome == year(projection, 2029).taxes[0].pensionSplit)
 }
 
 /// With spending starting when Alex is 72 (2030), the first withdrawal is three calendar years after
@@ -228,5 +229,6 @@ private func spousalPlan(spendingFrom age: Int = 60) -> Plan {
     let y = year(projection, 2030)
     #expect(y.withdrawals.count == 1)
     #expect(y.taxes[0].attributedIncome == 0)
-    expectCents(y.taxes[1].taxableIncome, y.withdrawals[0].amount)
+    // All of it is the spouse's income; from 65 they may split it with Alex as pension income.
+    expectCents(y.taxes[1].taxableIncome - y.taxes[1].pensionSplit, y.withdrawals[0].amount)
 }

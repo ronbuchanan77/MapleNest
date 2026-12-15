@@ -120,7 +120,7 @@ The amount by which a year's after-tax income falls short of its target: the Spe
 Shown up front: whether the money lasts, the Reference Spouse's age in the first year with a Shortfall (the run-out age), what is left at the end or the total Shortfall, and the most income the plan supports (each Spending Phase target times the Funded Percent).
 
 **Pension Splitting**:
-Moving up to half of one Spouse's eligible pension income (a Workplace Pension, or RRIF income from 65) onto the other Spouse's tax return, chosen each year only when it lowers the Household's combined tax.
+Moving up to half of one Spouse's eligible pension income (a Workplace Pension, or RRIF income from 65; an RRSP withdrawal from 65 counts as RRIF income, as if the amount were moved to a RRIF first) onto the other Spouse's tax return, chosen each year only when it lowers the Household's combined tax.
 _Avoid_: Income splitting (too broad)
 
 **OAS Recovery**:

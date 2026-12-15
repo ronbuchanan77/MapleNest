@@ -65,175 +65,175 @@ year,date,account,owner,account_type,type,amount,affects_balance,label
 2049,2049-01-01,Jordan TFSA,Jordan,TFSA,tax_refund,4407.20,yes,Tax refund reinvested
 2050,2050-01-01,Jordan RRSP,Jordan,RRSP,contribution,7720.50,yes,Jordan's savings
 2050,2050-01-01,Jordan RRSP,Jordan,RRSP,tax_refund,4407.20,yes,Tax refund reinvested
-2050,2050-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-43915.31,yes,Withdrawal
+2050,2050-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-43384.92,yes,Withdrawal
 2050,2050-12-31,,Jordan,,cpp,12075.89,no,CPP
 2050,2050-12-31,,Jordan,,oas,10044.95,no,OAS
-2050,2050-12-31,,Jordan,,federal_tax,-3329.41,no,Federal tax
-2050,2050-12-31,,Jordan,,ontario_tax,-2327.28,no,Ontario tax
+2050,2050-12-31,,Jordan,,federal_tax,-2975.16,no,Federal tax
+2050,2050-12-31,,Jordan,,ontario_tax,-2151.14,no,Ontario tax
 2050,2050-12-31,,,,spending,-60379.46,no,Spending
 2051,2051-01-01,Jordan TFSA,Jordan,TFSA,tax_refund,3817.80,yes,Tax refund reinvested
-2051,2051-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-74561.87,yes,Withdrawal
+2051,2051-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-73921.07,yes,Withdrawal
 2051,2051-12-31,,Jordan,,cpp,18494.23,no,CPP
 2051,2051-12-31,,Jordan,,oas,15383.84,no,OAS
-2051,2051-12-31,,Jordan,,federal_tax,-10432.53,no,Federal tax
-2051,2051-12-31,,Jordan,,ontario_tax,-5536.25,no,Ontario tax
+2051,2051-12-31,,Jordan,,federal_tax,-10007.71,no,Federal tax
+2051,2051-12-31,,Jordan,,ontario_tax,-5320.28,no,Ontario tax
 2051,2051-12-31,,,,spending,-92471.15,no,Spending
-2052,2052-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-76104.33,yes,Withdrawal
+2052,2052-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-75458.79,yes,Withdrawal
 2052,2052-12-31,,Jordan,,cpp,18882.61,no,CPP
 2052,2052-12-31,,Jordan,,oas,15706.90,no,OAS
-2052,2052-12-31,,Jordan,,federal_tax,-10646.34,no,Federal tax
-2052,2052-12-31,,Jordan,,ontario_tax,-5634.45,no,Ontario tax
+2052,2052-12-31,,Jordan,,federal_tax,-10220.45,no,Federal tax
+2052,2052-12-31,,Jordan,,ontario_tax,-5414.80,no,Ontario tax
 2052,2052-12-31,,,,spending,-94413.04,no,Spending
-2053,2053-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-77679.18,yes,Withdrawal
+2053,2053-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-77028.80,yes,Withdrawal
 2053,2053-12-31,,Jordan,,cpp,19279.14,no,CPP
 2053,2053-12-31,,Jordan,,oas,16036.74,no,OAS
-2053,2053-12-31,,Jordan,,federal_tax,-10864.64,no,Federal tax
-2053,2053-12-31,,Jordan,,ontario_tax,-5734.71,no,Ontario tax
+2053,2053-12-31,,Jordan,,federal_tax,-10437.65,no,Federal tax
+2053,2053-12-31,,Jordan,,ontario_tax,-5511.32,no,Ontario tax
 2053,2053-12-31,,,,spending,-96395.71,no,Spending
-2054,2054-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-79287.11,yes,Withdrawal
+2054,2054-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-78631.78,yes,Withdrawal
 2054,2054-12-31,,Jordan,,cpp,19684.00,no,CPP
 2054,2054-12-31,,Jordan,,oas,16373.51,no,OAS
-2054,2054-12-31,,Jordan,,federal_tax,-11087.52,no,Federal tax
-2054,2054-12-31,,Jordan,,ontario_tax,-5837.08,no,Ontario tax
+2054,2054-12-31,,Jordan,,federal_tax,-10659.42,no,Federal tax
+2054,2054-12-31,,Jordan,,ontario_tax,-5609.85,no,Ontario tax
 2054,2054-12-31,,,,spending,-98420.02,no,Spending
-2055,2055-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-80928.80,yes,Withdrawal
+2055,2055-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-80268.42,yes,Withdrawal
 2055,2055-12-31,,Jordan,,cpp,20097.37,no,CPP
 2055,2055-12-31,,Jordan,,oas,16717.36,no,OAS
-2055,2055-12-31,,Jordan,,federal_tax,-11315.09,no,Federal tax
-2055,2055-12-31,,Jordan,,ontario_tax,-5941.60,no,Ontario tax
+2055,2055-12-31,,Jordan,,federal_tax,-10885.84,no,Federal tax
+2055,2055-12-31,,Jordan,,ontario_tax,-5710.46,no,Ontario tax
 2055,2055-12-31,,,,spending,-100486.84,no,Spending
-2056,2056-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-82604.97,yes,Withdrawal
+2056,2056-12-31,Jordan RRSP,Jordan,RRSP,withdrawal,-81939.44,yes,Withdrawal
 2056,2056-12-31,,Jordan,,cpp,20519.41,no,CPP
 2056,2056-12-31,,Jordan,,oas,17068.42,no,OAS
-2056,2056-12-31,,Jordan,,federal_tax,-11547.43,no,Federal tax
-2056,2056-12-31,,Jordan,,ontario_tax,-6048.31,no,Ontario tax
+2056,2056-12-31,,Jordan,,federal_tax,-11117.02,no,Federal tax
+2056,2056-12-31,,Jordan,,ontario_tax,-5813.18,no,Ontario tax
 2056,2056-12-31,,,,spending,-102597.07,no,Spending
-2057,2057-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54214.00,yes,RRIF or LIF minimum
-2057,2057-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-29431.54,yes,Withdrawal
+2057,2057-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54493.91,yes,RRIF or LIF minimum
+2057,2057-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-29151.63,yes,Withdrawal
 2057,2057-12-31,,Jordan,,cpp,20950.32,no,CPP
 2057,2057-12-31,,Jordan,,oas,17426.86,no,OAS
 2057,2057-12-31,,Jordan,,federal_tax,-11353.05,no,Federal tax
 2057,2057-12-31,,Jordan,,ontario_tax,-5918.06,no,Ontario tax
 2057,2057-12-31,,,,spending,-104751.61,no,Spending
-2058,2058-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54256.04,yes,RRIF or LIF minimum
-2058,2058-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-31131.43,yes,Withdrawal
+2058,2058-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54559.50,yes,RRIF or LIF minimum
+2058,2058-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-30827.98,yes,Withdrawal
 2058,2058-12-31,,Jordan,,cpp,21390.28,no,CPP
 2058,2058-12-31,,Jordan,,oas,17792.82,no,OAS
 2058,2058-12-31,,Jordan,,federal_tax,-11594.04,no,Federal tax
 2058,2058-12-31,,Jordan,,ontario_tax,-6025.14,no,Ontario tax
 2058,2058-12-31,,,,spending,-106951.39,no,Spending
-2059,2059-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54174.01,yes,RRIF or LIF minimum
-2059,2059-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-32991.97,yes,Withdrawal
+2059,2059-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54503.42,yes,RRIF or LIF minimum
+2059,2059-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-32662.57,yes,Withdrawal
 2059,2059-12-31,,Jordan,,cpp,21839.47,no,CPP
 2059,2059-12-31,,Jordan,,oas,18166.47,no,OAS
 2059,2059-12-31,,Jordan,,federal_tax,-11840.09,no,Federal tax
 2059,2059-12-31,,Jordan,,ontario_tax,-6134.47,no,Ontario tax
 2059,2059-12-31,,,,spending,-109197.37,no,Spending
-2060,2060-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-53935.93,yes,RRIF or LIF minimum
-2060,2060-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-33809.39,yes,Withdrawal
+2060,2060-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-54293.93,yes,RRIF or LIF minimum
+2060,2060-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-33451.38,yes,Withdrawal
 2060,2060-12-31,,Jordan,,cpp,22298.10,no,CPP
 2060,2060-12-31,,Jordan,,oas,19784.50,no,OAS
 2060,2060-12-31,,Jordan,,federal_tax,-12091.31,no,Federal tax
 2060,2060-12-31,,Jordan,,ontario_tax,-6246.10,no,Ontario tax
 2060,2060-12-31,,,,spending,-111490.51,no,Spending
-2061,2061-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-53577.79,yes,RRIF or LIF minimum
-2061,2061-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-35364.30,yes,Withdrawal
+2061,2061-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-53967.32,yes,RRIF or LIF minimum
+2061,2061-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-34974.78,yes,Withdrawal
 2061,2061-12-31,,Jordan,,cpp,22766.36,no,CPP
 2061,2061-12-31,,Jordan,,oas,20831.22,no,OAS
 2061,2061-12-31,,Jordan,,federal_tax,-12347.80,no,Federal tax
 2061,2061-12-31,,Jordan,,ontario_tax,-6360.07,no,Ontario tax
 2061,2061-12-31,,,,spending,-113831.82,no,Spending
-2062,2062-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-53035.03,yes,RRIF or LIF minimum
-2062,2062-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-37760.23,yes,Withdrawal
+2062,2062-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-53459.28,yes,RRIF or LIF minimum
+2062,2062-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-37335.98,yes,Withdrawal
 2062,2062-12-31,,Jordan,,cpp,23244.46,no,CPP
 2062,2062-12-31,,Jordan,,oas,21268.68,no,OAS
 2062,2062-12-31,,Jordan,,federal_tax,-12609.68,no,Federal tax
 2062,2062-12-31,,Jordan,,ontario_tax,-6476.43,no,Ontario tax
 2062,2062-12-31,,,,spending,-116222.28,no,Spending
-2063,2063-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-52401.23,yes,RRIF or LIF minimum
-2063,2063-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-40286.10,yes,Withdrawal
+2063,2063-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-52865.22,yes,RRIF or LIF minimum
+2063,2063-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-39822.11,yes,Withdrawal
 2063,2063-12-31,,Jordan,,cpp,23732.59,no,CPP
 2063,2063-12-31,,Jordan,,oas,21715.32,no,OAS
 2063,2063-12-31,,Jordan,,federal_tax,-12877.06,no,Federal tax
 2063,2063-12-31,,Jordan,,ontario_tax,-6595.23,no,Ontario tax
 2063,2063-12-31,,,,spending,-118662.95,no,Spending
-2064,2064-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-51360.86,yes,RRIF or LIF minimum
-2064,2064-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-43258.28,yes,Withdrawal
+2064,2064-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-51867.83,yes,RRIF or LIF minimum
+2064,2064-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-42751.31,yes,Withdrawal
 2064,2064-12-31,,Jordan,,cpp,24230.97,no,CPP
 2064,2064-12-31,,Jordan,,oas,22171.34,no,OAS
 2064,2064-12-31,,Jordan,,federal_tax,-13150.05,no,Federal tax
 2064,2064-12-31,,Jordan,,ontario_tax,-6716.54,no,Ontario tax
 2064,2064-12-31,,,,spending,-121154.87,no,Spending
-2065,2065-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-50099.80,yes,RRIF or LIF minimum
-2065,2065-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-46491.72,yes,Withdrawal
+2065,2065-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-50655.78,yes,RRIF or LIF minimum
+2065,2065-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-45935.74,yes,Withdrawal
 2065,2065-12-31,,Jordan,,cpp,24739.83,no,CPP
 2065,2065-12-31,,Jordan,,oas,22636.94,no,OAS
 2065,2065-12-31,,Jordan,,federal_tax,-13428.78,no,Federal tax
 2065,2065-12-31,,Jordan,,ontario_tax,-6840.38,no,Ontario tax
 2065,2065-12-31,,,,spending,-123699.13,no,Spending
-2066,2066-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-48455.24,yes,RRIF or LIF minimum
-2066,2066-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-50150.08,yes,Withdrawal
+2066,2066-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-49066.07,yes,RRIF or LIF minimum
+2066,2066-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-49539.24,yes,Withdrawal
 2066,2066-12-31,,Jordan,,cpp,25259.36,no,CPP
 2066,2066-12-31,,Jordan,,oas,23112.32,no,OAS
 2066,2066-12-31,,Jordan,,federal_tax,-13713.35,no,Federal tax
 2066,2066-12-31,,Jordan,,ontario_tax,-6966.83,no,Ontario tax
 2066,2066-12-31,,,,spending,-126296.81,no,Spending
-2067,2067-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-46339.40,yes,RRIF or LIF minimum
-2067,2067-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-54322.01,yes,Withdrawal
+2067,2067-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-47011.57,yes,RRIF or LIF minimum
+2067,2067-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-53649.84,yes,Withdrawal
 2067,2067-12-31,,Jordan,,cpp,25789.81,no,CPP
 2067,2067-12-31,,Jordan,,oas,23597.67,no,OAS
 2067,2067-12-31,,Jordan,,federal_tax,-14003.91,no,Federal tax
 2067,2067-12-31,,Jordan,,ontario_tax,-7095.94,no,Ontario tax
 2067,2067-12-31,,,,spending,-128949.04,no,Spending
-2068,2068-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-43772.29,yes,RRIF or LIF minimum
-2068,2068-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-58988.38,yes,Withdrawal
+2068,2068-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-44514.99,yes,RRIF or LIF minimum
+2068,2068-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-58245.68,yes,Withdrawal
 2068,2068-12-31,,Jordan,,cpp,26331.39,no,CPP
 2068,2068-12-31,,Jordan,,oas,24093.23,no,OAS
 2068,2068-12-31,,Jordan,,federal_tax,-14300.57,no,Federal tax
 2068,2068-12-31,,Jordan,,ontario_tax,-7227.75,no,Ontario tax
 2068,2068-12-31,,,,spending,-131656.97,no,Spending
-2069,2069-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-40550.52,yes,RRIF or LIF minimum
-2069,2069-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-64353.50,yes,Withdrawal
+2069,2069-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-41372.98,yes,RRIF or LIF minimum
+2069,2069-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-63531.04,yes,Withdrawal
 2069,2069-12-31,,Jordan,,cpp,26884.35,no,CPP
 2069,2069-12-31,,Jordan,,oas,24599.18,no,OAS
 2069,2069-12-31,,Jordan,,federal_tax,-14603.45,no,Federal tax
 2069,2069-12-31,,Jordan,,ontario_tax,-7362.34,no,Ontario tax
 2069,2069-12-31,,,,spending,-134421.77,no,Spending
-2070,2070-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-36570.07,yes,RRIF or LIF minimum
-2070,2070-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-70522.31,yes,Withdrawal
+2070,2070-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-37483.71,yes,RRIF or LIF minimum
+2070,2070-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-69608.67,yes,Withdrawal
 2070,2070-12-31,,Jordan,,cpp,27448.92,no,CPP
 2070,2070-12-31,,Jordan,,oas,25115.77,no,OAS
 2070,2070-12-31,,Jordan,,federal_tax,-14912.70,no,Federal tax
 2070,2070-12-31,,Jordan,,ontario_tax,-7499.75,no,Ontario tax
 2070,2070-12-31,,,,spending,-137244.62,no,Spending
-2071,2071-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-31713.66,yes,RRIF or LIF minimum
-2071,2071-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-77613.03,yes,Withdrawal
+2071,2071-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-32733.67,yes,RRIF or LIF minimum
+2071,2071-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-76593.03,yes,Withdrawal
 2071,2071-12-31,,Jordan,,cpp,28025.35,no,CPP
 2071,2071-12-31,,Jordan,,oas,25643.20,no,OAS
 2071,2071-12-31,,Jordan,,federal_tax,-15228.44,no,Federal tax
 2071,2071-12-31,,Jordan,,ontario_tax,-7640.04,no,Ontario tax
 2071,2071-12-31,,,,spending,-140126.76,no,Spending
-2072,2072-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-25684.13,yes,RRIF or LIF minimum
-2072,2072-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-85923.81,yes,Withdrawal
+2072,2072-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-26826.31,yes,RRIF or LIF minimum
+2072,2072-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-84781.62,yes,Withdrawal
 2072,2072-12-31,,Jordan,,cpp,28613.88,no,CPP
 2072,2072-12-31,,Jordan,,oas,26181.70,no,OAS
 2072,2072-12-31,,Jordan,,federal_tax,-15550.82,no,Federal tax
 2072,2072-12-31,,Jordan,,ontario_tax,-7783.29,no,Ontario tax
 2072,2072-12-31,,,,spending,-143069.42,no,Spending
-2073,2073-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-18262.51,yes,RRIF or LIF minimum
-2073,2073-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-95674.57,yes,Withdrawal
+2073,2073-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-19548.64,yes,RRIF or LIF minimum
+2073,2073-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-94388.43,yes,Withdrawal
 2073,2073-12-31,,Jordan,,cpp,29214.78,no,CPP
 2073,2073-12-31,,Jordan,,oas,26731.52,no,OAS
 2073,2073-12-31,,Jordan,,federal_tax,-15879.96,no,Federal tax
 2073,2073-12-31,,Jordan,,ontario_tax,-7929.54,no,Ontario tax
 2073,2073-12-31,,,,spending,-146073.88,no,Spending
-2074,2074-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-9063.13,yes,RRIF or LIF minimum
-2074,2074-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-85030.13,yes,Withdrawal
-2074,2074-12-31,Jordan TFSA,Jordan,TFSA,withdrawal,-15484.31,yes,Withdrawal
+2074,2074-12-31,Jordan RRSP,Jordan,RRIF,minimum_withdrawal,-10520.65,yes,RRIF or LIF minimum
+2074,2074-12-31,Jordan RRSP,Jordan,RRIF,withdrawal,-98704.55,yes,Withdrawal
+2074,2074-12-31,Jordan TFSA,Jordan,TFSA,withdrawal,-4785.17,yes,Withdrawal
 2074,2074-12-31,,Jordan,,cpp,29828.29,no,CPP
 2074,2074-12-31,,Jordan,,oas,27292.88,no,OAS
-2074,2074-12-31,,Jordan,,federal_tax,-11680.08,no,Federal tax
-2074,2074-12-31,,Jordan,,ontario_tax,-5877.23,no,Ontario tax
+2074,2074-12-31,,Jordan,,federal_tax,-14613.69,no,Federal tax
+2074,2074-12-31,,Jordan,,ontario_tax,-7376.42,no,Ontario tax
 2074,2074-12-31,,,,spending,-149141.43,no,Spending
 2075,2075-12-31,Jordan TFSA,Jordan,TFSA,withdrawal,-94552.69,yes,Withdrawal
 2075,2075-12-31,,Jordan,,cpp,30454.68,no,CPP
