@@ -124,6 +124,14 @@ struct YearDetailPanel: View {
             if household && flow.saved.magnitude >= 0.5 {
                 line("Saved", flow.saved, color: Color(hex: 0xC9CED8))
             }
+            let sources = year.depositSources(owner: owner)
+            let depositColors = DepositColors.colors(workspace.projection)
+            if !sources.isEmpty {
+                section("Deposits", sources.reduce(0) { $0 + $1.total })
+                ForEach(Array(sources.enumerated()), id: \.offset) { _, source in
+                    DepositSourceRows(source: source, colors: depositColors)
+                }
+            }
             section("Tax detail", taxLines.reduce(0) { $0 + $1.amount })
             ForEach(taxLines, id: \.kind) { taxLine in
                 line(taxLine.label, taxLine.amount, color: nil)
