@@ -111,6 +111,7 @@ struct Segmented<Value: Hashable>: View {
         .padding(2)
         .background(Theme.background, in: RoundedRectangle(cornerRadius: 9))
         .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Theme.line))
+        .fixedSize()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }

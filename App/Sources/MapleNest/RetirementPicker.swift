@@ -5,20 +5,17 @@ import SwiftUI
 struct RetirementPicker: View {
     @Environment(Workspace.self) private var workspace
     let label: String
-    /// What the typed-in choice is called, such as "At age".
+    /// What the typed-in choice is called, such as "At age…" or "On a date…".
     let fixed: String
     @Binding var link: RetirementLink?
 
     var body: some View {
-        Picker(label, selection: $link) {
-            Text(fixed).tag(RetirementLink?.none)
-            ForEach(workspace.plan.spouses.map(\.name), id: \.self) {
-                Text("\($0) retires").tag(Optional(RetirementLink(spouse: $0)))
-            }
-        }
-        .labelsHidden()
-        .fixedSize()
-        .accessibilityLabel(label)
+        QuietMenu(label: label,
+                  options: [(RetirementLink?.none, fixed)]
+                      + workspace.plan.spouses.map(\.name).map {
+                          (Optional(RetirementLink(spouse: $0)), "When \($0) retires")
+                      },
+                  selection: $link)
     }
 }
 
@@ -33,12 +30,12 @@ struct LinkedAgeField: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            RetirementPicker(label: "\(label) set by", fixed: "Age", link: $link)
+            RetirementPicker(label: "\(label) set by", fixed: "At age…", link: $link)
             if link == nil {
                 NumberStepper(label: label, value: $age, range: range)
             } else {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("\(age)").font(.system(size: 13.5, weight: .semibold)).monospacedDigit()
+                    Text("\(age)").font(.system(size: 13.5)).foregroundStyle(Theme.ink3).monospacedDigit()
                     if let caption {
                         Text(caption).font(.system(size: 11.5)).foregroundStyle(Theme.ink3).fixedSize()
                     }

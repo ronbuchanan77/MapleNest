@@ -45,6 +45,7 @@ struct WithdrawalOverridesCard: View {
                     PercentField(label: "\(phase) \(Self.name(source)) share", value: share(source, phase: phase))
                 }
                 Button("Clear") { workspace.plan.clearWithdrawalOverride(forPhase: phase) }
+                    .buttonStyle(OutlineButtonStyle())
                     .help("Returns \(phase) to the optimizer")
             } else {
                 ForEach(WithdrawalSource.allCases, id: \.self) { _ in Text("optimizer").foregroundStyle(Theme.ink3) }
@@ -53,6 +54,7 @@ struct WithdrawalOverridesCard: View {
                     workspace.plan.setWithdrawalOverride(
                         WithdrawalOverride(phase: phase, shares: split.isEmpty ? [.nonRegistered: 1] : split))
                 }
+                .buttonStyle(OutlineButtonStyle())
                 .help("Sets your own shares for \(phase)")
             }
         }

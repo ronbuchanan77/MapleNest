@@ -37,13 +37,15 @@ struct BackupsView: View {
                     Button(workspace.backupFolder == nil ? "Choose Folder…" : "Change…") {
                         workspace.chooseBackupFolder()
                     }
+                    .buttonStyle(OutlineButtonStyle())
                     Button("Back Up Now") { workspace.backUpNow() }
+                        .buttonStyle(OutlineButtonStyle())
                         .disabled(workspace.backupFolder == nil)
                 }
             }
 
             if let problem = workspace.backupProblem {
-                Text(problem).foregroundStyle(.red)
+                Text(PlainProblem.backup(problem)).foregroundStyle(.red).help(problem)
             }
 
             Card {
@@ -87,7 +89,7 @@ private struct BackupRow: View {
                 Text(backup.date.formatted(date: .omitted, time: .shortened))
                     .foregroundStyle(Theme.ink2)
                 Spacer()
-                Button("Restore") { workspace.restore(backup) }
+                Button("Restore") { workspace.restore(backup) }.buttonStyle(OutlineButtonStyle())
             }
             .monospacedDigit()
             .padding(.vertical, 8)

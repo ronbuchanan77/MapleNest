@@ -56,10 +56,14 @@ private struct TrackerNotices: View {
         VStack(alignment: .leading, spacing: 8) {
             if let problem = workspace.tracker.problem {
                 Notice(tint: Theme.warn, background: Theme.warnBackground) {
-                    Text(problem)
+                    let plain = PlainProblem.tracker(problem)
+                    Text(plain.text).help(problem)
                     Spacer(minLength: 8)
-                    Button("Choose Ledger…") { workspace.chooseLedger() }
-                        .buttonStyle(OutlineButtonStyle())
+                    if plain.canChooseFile {
+                        Button("Choose file…") { workspace.chooseLedger() }
+                            .buttonStyle(OutlineButtonStyle())
+                            .accessibilityLabel("Choose the InvestmentTracker file")
+                    }
                 }
             }
             if let read, !read.incompleteMonths.isEmpty {
@@ -327,13 +331,9 @@ private struct OwnerPicker: View {
     @Binding var selection: String
 
     var body: some View {
-        Picker("Owner", selection: $selection) {
-            ForEach(spouses, id: \.self) { Text($0).tag($0) }
-            if !spouses.contains(selection) { Text(selection).tag(selection) }
-        }
-        .labelsHidden()
-        .pickerStyle(.menu)
-        .fixedSize()
+        QuietMenu(label: "Owner",
+                  options: (spouses + (spouses.contains(selection) ? [] : [selection])).map { ($0, $0) },
+                  selection: $selection)
     }
 }
 
@@ -341,12 +341,8 @@ private struct TypePicker: View {
     @Binding var selection: AccountType
 
     var body: some View {
-        Picker("Account Type", selection: $selection) {
-            ForEach(AccountType.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-        }
-        .labelsHidden()
-        .pickerStyle(.menu)
-        .fixedSize()
+        QuietMenu(label: "Account Type",
+                  options: AccountType.allCases.map { ($0, $0.rawValue) }, selection: $selection)
     }
 }
 

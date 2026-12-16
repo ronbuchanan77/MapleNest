@@ -87,18 +87,14 @@ private struct SpouseCard: View {
                                 binding.wrappedValue.retirementDate =
                                     person.retirementDate(atAge: years, inMonth: person.retirementDate.month)
                             }), range: 30...90, unit: "yr")
-                        Picker("\(spouse.name)'s retirement month", selection: Binding(
+                        QuietMenu(label: "\(spouse.name)'s retirement month",
+                                  options: (1...12).map { ($0, monthNames[$0 - 1]) }, selection: Binding(
                             get: { spouse.retirementDate.month },
                             set: { month in
                                 let person = binding.wrappedValue
                                 binding.wrappedValue.retirementDate =
                                     person.retirementDate(atAge: person.retirementAge.years, inMonth: month)
-                            })) {
-                            ForEach(1...12, id: \.self) { Text(monthNames[$0 - 1]).tag($0) }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
+                            }))
                     }
                 }
                 GridRow {
@@ -224,7 +220,6 @@ private struct ContributionsCard: View {
                     GridRow {
                         header("Name")
                         header("Amount")
-                        header("Every")
                         header("Yearly increase")
                         header("When")
                         Text("")
@@ -265,9 +260,12 @@ private struct ContributionRow: View {
     var body: some View {
         GridRow {
             TextField("Name", text: $contribution.name).fieldBox(width: 160)
-            MoneyField(label: "\(contribution.name) amount", value: $contribution.amount)
-            Segmented(options: [(RecurringContribution.Frequency.monthly, "Month"), (.yearly, "Year")],
-                      selection: $contribution.frequency, label: "How often")
+            HStack(spacing: 6) {
+                MoneyField(label: "\(contribution.name) amount", value: $contribution.amount)
+                QuietMenu(label: "\(contribution.name) how often",
+                          options: [(RecurringContribution.Frequency.monthly, "a month"), (.yearly, "a year")],
+                          selection: $contribution.frequency)
+            }
             PercentField(label: "\(contribution.name) yearly increase", value: $contribution.yearlyIncrease)
             VStack(alignment: .leading, spacing: 6) {
                 startField
@@ -289,16 +287,10 @@ private struct ContributionRow: View {
     private var startField: some View {
         HStack(spacing: 6) {
             Text("from").foregroundStyle(Theme.ink3)
-            Picker("\(contribution.name) start set by", selection: startChoice) {
-                Text("Now").tag(Start.now)
-                Text("On").tag(Start.date)
-                ForEach(workspace.plan.spouses.map(\.name), id: \.self) {
-                    Text("\($0) retires").tag(Start.retires($0))
-                }
-            }
-            .labelsHidden()
-            .fixedSize()
-            .accessibilityLabel("\(contribution.name) start set by")
+            QuietMenu(label: "\(contribution.name) start set by",
+                      options: [(Start.now, "Now"), (Start.date, "On a date…")]
+                          + workspace.plan.spouses.map(\.name).map { (Start.retires($0), "When \($0) retires") },
+                      selection: startChoice)
             if let start = contribution.start {
                 dateValue("\(contribution.name) start date",
                           Binding(get: { start }, set: { contribution.start = $0 }),
@@ -311,7 +303,7 @@ private struct ContributionRow: View {
     private var endField: some View {
         HStack(spacing: 6) {
             Text("until").foregroundStyle(Theme.ink3)
-            RetirementPicker(label: "\(contribution.name) end set by", fixed: "Date", link: endChoice)
+            RetirementPicker(label: "\(contribution.name) end set by", fixed: "On a date…", link: endChoice)
             if let end = contribution.end {
                 dateValue("\(contribution.name) end date",
                           Binding(get: { end }, set: { contribution.end = $0 }),

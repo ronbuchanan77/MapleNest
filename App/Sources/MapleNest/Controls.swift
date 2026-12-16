@@ -171,3 +171,48 @@ struct ScreenTitle: View {
         .padding(.bottom, 2)
     }
 }
+
+/// The one quiet dropdown (A4): a white field with a hairline border and a small chevron, in place
+/// of the grey system pop-up chip. Use it for every choice from a short list.
+struct QuietMenu<Value: Hashable>: View {
+    let label: String
+    let options: [(Value, String)]
+    @Binding var selection: Value
+    var width: CGFloat?
+
+    var body: some View {
+        Menu {
+            ForEach(options.indices, id: \.self) { i in
+                let (value, title) = options[i]
+                Button {
+                    selection = value
+                } label: {
+                    if value == selection {
+                        Label(title, systemImage: "checkmark")
+                    } else {
+                        Text(title)
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text(options.first { $0.0 == selection }?.1 ?? "")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                if width != nil { Spacer(minLength: 0) }
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(Theme.ink3)
+            }
+            .fieldBox(width: width)
+            .contentShape(Rectangle())
+        }
+        .menuStyle(.button)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .fixedSize(horizontal: width == nil, vertical: true)
+        .accessibilityLabel(label)
+    }
+}
