@@ -179,7 +179,7 @@ struct BalanceChart: View {
             low: segments.map(\.start).min() ?? 0,
             high: max(segments.map(\.end).max() ?? 0,
                       hasProperty ? (projection.years.map { $0.netWorth(owner: owner) }.max() ?? 0) : 0)))
-        .phaseLabelLane()
+        .chartOverlay { proxy in PhaseLabels(phases: phases, axis: axis, proxy: proxy).allowsHitTesting(false) }
         .chartOverlay { proxy in
             YearTracker(proxy: proxy, axis: axis, hoveredAge: $hoveredAge, onSelect: onSelect, bars: extents,
                         segments: segments.map {

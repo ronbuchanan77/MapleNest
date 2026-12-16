@@ -38,10 +38,6 @@ struct PhaseShading: ChartContent {
             if start <= end {
                 RectangleMark(xStart: .value("Age", Double(start) - 0.5), xEnd: .value("Age", Double(end) + 0.5))
                     .foregroundStyle(i % 2 == 0 ? Theme.background.opacity(0.7) : Theme.card.opacity(0))
-                    .annotation(position: .top, alignment: .center, spacing: 3,
-                                overflowResolution: .init(x: .disabled, y: .disabled)) { context in
-                        PhaseLabel(full: phase.label, width: context.targetSize.width)
-                    }
             }
         }
     }
@@ -73,17 +69,39 @@ struct PhaseLabel: View {
     }
 }
 
-/// Space above the plot for the phase labels, and headroom so the tallest bar clears the top gridline.
-extension View {
-    func phaseLabelLane() -> some View { chartPlotStyle { $0.padding(.top, 20) } }
+/// The phase names, drawn in the empty headroom at the top of the plot (see ChartHeadroom), centred
+/// over their bands. Use in a hit-transparent `chartOverlay`: the headroom keeps bars and lines clear of it.
+struct PhaseLabels: View {
+    let phases: [ChartPhase]
+    let axis: YearAxis
+    let proxy: ChartProxy
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let plot = proxy.plotFrame {
+                let frame = geometry[plot]
+                ForEach(phases.indices, id: \.self) { i in
+                    let phase = phases[i]
+                    let start = max(axis.age(phase.years.lowerBound), axis.ages.lowerBound)
+                    let end = min(axis.age(phase.years.upperBound), axis.ages.upperBound)
+                    if start <= end, let x0 = proxy.position(forX: Double(start) - 0.5),
+                       let x1 = proxy.position(forX: Double(end) + 0.5) {
+                        PhaseLabel(full: phase.label, width: x1 - x0)
+                            .position(x: frame.minX + (x0 + x1) / 2, y: frame.minY + 9)
+                    }
+                }
+            }
+        }
+    }
 }
 
 enum ChartHeadroom {
-    /// A y domain from the lowest to the highest value, with 10% extra above the highest.
+    /// A y domain that keeps the top 12% of the plot empty for the phase names, and a little room
+    /// under the lowest negative bar so it clears the age labels.
     static func domain(low: Double, high: Double) -> ClosedRange<Double> {
         let lo = min(0, low), hi = max(0, high)
-        let top = hi > 0 ? hi * 1.1 : hi
-        return lo...(top > lo ? top : lo + 1)
+        let span = max(hi - lo, 1)
+        return (lo < 0 ? lo - span * 0.05 : 0)...(hi + span * 0.12)
     }
 }
 
@@ -350,7 +368,7 @@ struct StackedYearChart: View {
         .chartYScale(domain: ChartHeadroom.domain(
             low: segments.map(\.start).min() ?? 0,
             high: max(segments.map(\.end).max() ?? 0, stacks.compactMap(\.line).max() ?? 0)))
-        .phaseLabelLane()
+        .chartOverlay { proxy in PhaseLabels(phases: phases, axis: axis, proxy: proxy).allowsHitTesting(false) }
         .chartOverlay { proxy in
             YearTracker(proxy: proxy, axis: axis, hoveredAge: $hoveredAge, onSelect: onSelect, bars: bars,
                         segments: segments.map {

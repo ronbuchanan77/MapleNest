@@ -44,6 +44,9 @@ struct WorkspaceView: View {
                     }
                 }
             }
+            // The content gives way on a narrow window, never the sidebar.
+            .frame(minWidth: 0, maxWidth: .infinity)
+            .clipped()
         }
         .foregroundStyle(Theme.ink)
         .font(.system(size: 14))
