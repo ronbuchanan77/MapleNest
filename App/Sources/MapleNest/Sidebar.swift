@@ -33,7 +33,7 @@ struct Sidebar: View {
                 Rectangle().fill(Theme.line2).frame(height: 1)
                 Group {
                     if let problem = workspace.fileProblem {
-                        Text(problem).foregroundStyle(.red)
+                        Text(PlainProblem.planFile(problem)).foregroundStyle(.red).help(problem)
                     } else if let file = workspace.planFile {
                         Text("Saved in \(file.url.lastPathComponent)").help(file.url.path)
                     }

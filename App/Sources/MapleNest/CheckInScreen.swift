@@ -82,7 +82,7 @@ private struct CheckInNotices: View {
     var body: some View {
         let incomplete = check?.incompleteMonths ?? []
         if let problem = workspace.tracker.problem {
-            notice(problem)
+            notice(PlainProblem.tracker(problem).text, help: problem)
         }
         if !incomplete.isEmpty {
             let names = incomplete.map(TrackerMonthName.long).formatted(.list(type: .and))
@@ -91,7 +91,7 @@ private struct CheckInNotices: View {
         }
     }
 
-    private func notice(_ text: String) -> some View {
+    private func notice(_ text: String, help: String? = nil) -> some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle")
             Text(text)
@@ -102,6 +102,7 @@ private struct CheckInNotices: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
         .background(Theme.warnBackground, in: RoundedRectangle(cornerRadius: 8))
+        .help(help ?? "")
     }
 }
 

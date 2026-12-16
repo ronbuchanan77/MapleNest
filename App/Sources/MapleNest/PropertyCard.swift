@@ -35,19 +35,16 @@ private struct HomeSection: View {
                         Text("Grows each year")
                         PercentField(label: "Home growth rate", value: bind(\.growthRate))
                     }
-                    GridRow {
-                        Text("Downsize")
-                        Toggle("Downsize", isOn: Binding(
-                            get: { home.downsizing != nil },
-                            set: { on in
-                                workspace.plan.home?.downsizing = on
-                                    ? Downsizing(age: max(75, reference.age(in: workspace.plan.startYear) + 1),
-                                                 amountReleased: (home.value * 0.3).rounded())
-                                    : nil
+                    if home.downsizing == nil {
+                        GridRow {
+                            Text("Downsizing")
+                            Button("Add downsizing") {
+                                workspace.plan.home?.downsizing = Downsizing(
+                                    age: max(75, reference.age(in: workspace.plan.startYear) + 1),
+                                    amountReleased: (home.value * 0.3).rounded())
                             }
-                        ))
-                        .labelsHidden()
-                        .toggleStyle(.switch)
+                            .buttonStyle(OutlineButtonStyle())
+                        }
                     }
                     if let downsizing = home.downsizing {
                         GridRow {
@@ -69,6 +66,12 @@ private struct HomeSection: View {
                                 get: { downsizing.amountReleased },
                                 set: { workspace.plan.home?.downsizing?.amountReleased = max(0, $0) }
                             ), width: 130)
+                        }
+                        GridRow {
+                            Text("")
+                            Button("Remove downsizing") { workspace.plan.home?.downsizing = nil }
+                                .buttonStyle(.plain)
+                                .foregroundStyle(Theme.ink2)
                         }
                     }
                 }

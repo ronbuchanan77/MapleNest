@@ -78,16 +78,12 @@ private struct MarginalRatePicker: View {
     var body: some View {
         let plan = workspace.plan
         let rates = marginalRates(in: plan.startYear, rules: .rules2026, inflationRate: plan.inflationRate)
-        Picker("\(spouse)'s marginal rate", selection: $rate) {
-            Text("Not set").tag(Double?.none)
-            ForEach(rates, id: \.self) { Text(label($0)).tag(Double?.some($0.rate)) }
-            if let rate, !rates.contains(where: { $0.rate == rate }) {
-                Text(percent(rate)).tag(Double?.some(rate))
-            }
+        var options: [(Double?, String)] = [(nil, "Not set")]
+        options += rates.map { (Double?.some($0.rate), label($0)) }
+        if let rate, !rates.contains(where: { $0.rate == rate }) {
+            options.append((rate, percent(rate)))
         }
-        .labelsHidden()
-        .pickerStyle(.menu)
-        .fixedSize()
+        return QuietMenu(label: "\(spouse)'s marginal rate", options: options, selection: $rate)
     }
 
     private func label(_ r: MarginalRate) -> String {

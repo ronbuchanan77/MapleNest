@@ -58,16 +58,14 @@ private struct BenefitsCard: View {
                     NumberStepper(label: "\(name)'s years of Canadian residence",
                                   value: $workspace.plan.spouses[index].oasResidenceYears, range: 0...60)
                 }
-                GridRow {
-                    Text("Workplace pension")
-                    Toggle("Workplace pension", isOn: Binding(
-                        get: { workspace.plan.spouses[index].workplacePension != nil },
-                        set: { on in
-                            workspace.plan.spouses[index].workplacePension = on
-                                ? WorkplacePension(yearlyAmount: 20_000, startAge: 65) : nil
-                        }))
-                        .labelsHidden()
-                        .toggleStyle(.switch)
+                if spouse.workplacePension == nil {
+                    GridRow {
+                        Text("Workplace pension")
+                        Button("Add workplace pension") {
+                            workspace.plan.spouses[index].workplacePension = WorkplacePension(yearlyAmount: 20_000, startAge: 65)
+                        }
+                        .buttonStyle(OutlineButtonStyle())
+                    }
                 }
                 if spouse.workplacePension != nil {
                     let pension = Binding(
@@ -83,8 +81,16 @@ private struct BenefitsCard: View {
                                        link: pension.startRetirement, range: 50...75)
                     }
                     GridRow {
-                        Text("Rises with inflation")
-                        Toggle("Rises with inflation", isOn: pension.indexed).labelsHidden().toggleStyle(.switch)
+                        Text("Increases")
+                        QuietMenu(label: "\(name)'s Workplace Pension rises with inflation",
+                                  options: [(false, "Fixed amount"), (true, "Rises with inflation")],
+                                  selection: pension.indexed)
+                    }
+                    GridRow {
+                        Text("")
+                        Button("Remove pension") { workspace.plan.spouses[index].workplacePension = nil }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.ink2)
                     }
                 }
             }
