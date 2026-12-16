@@ -20,9 +20,10 @@ public struct SpendingPhase: Sendable, Equatable, Codable {
     }
 
     public func covers(age: Int) -> Bool {
-        // "Until" a retirement that comes before the start leaves the phase empty.
-        if toRetirement != nil, toAge < fromAge { return false }
-        return (fromAge...max(fromAge, toAge)).contains(age)
+        // An end before the start (an "until" a retirement that comes first, or a stale edit) leaves
+        // the phase empty, so it never quietly covers one age.
+        guard toAge >= fromAge else { return false }
+        return (fromAge...toAge).contains(age)
     }
 
     /// The names MapleNest gives the first three phases.

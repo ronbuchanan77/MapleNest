@@ -303,6 +303,17 @@ private func phasesPlan(_ phases: [SpendingPhase]) -> Plan {
     #expect(SpendingPhaseIssue.gap(fromAge: 85, toAge: 87).description == "No spending phase covers ages 85 to 87.")
 }
 
+@Test func aPhaseThatEndsBeforeItStartsCoversNoAge() {
+    // A "to" age below the "from" age is left over from editing; it must not count as one year.
+    let p = phasesPlan([
+        SpendingPhase(name: "Go-go", fromAge: 69, toAge: 79, yearlyTarget: 1),
+        SpendingPhase(name: "Backwards", fromAge: 80, toAge: 75, yearlyTarget: 1),
+        SpendingPhase(name: "No-go", fromAge: 80, toAge: 95, yearlyTarget: 1),
+    ])
+    #expect(!p.spendingPhases[1].covers(age: 80))
+    #expect(p.spendingPhaseIssues.isEmpty)
+}
+
 @Test func theDefaultSpendingPhasesAreGoGoSlowGoAndNoGo() {
     let phases = phasesPlan([]).defaultSpendingPhases()
     #expect(phases.map(\.name) == ["Go-go", "Slow-go", "No-go"])
