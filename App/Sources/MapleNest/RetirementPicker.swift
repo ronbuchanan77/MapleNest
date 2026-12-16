@@ -29,19 +29,20 @@ struct LinkedAgeField: View {
     var caption: String? = nil
 
     var body: some View {
-        HStack(spacing: 6) {
-            RetirementPicker(label: "\(label) set by", fixed: "At age…", link: $link)
-            if link == nil {
-                NumberStepper(label: label, value: $age, range: range)
-            } else {
-                VStack(alignment: .leading, spacing: 1) {
+        // The caption sits under the whole control, so a linked age is no wider than a typed one.
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                RetirementPicker(label: "\(label) set by", fixed: "At age…", link: $link)
+                if link == nil {
+                    NumberStepper(label: label, value: $age, range: range)
+                } else {
                     Text("\(age)").font(.system(size: 13.5)).foregroundStyle(Theme.ink3).monospacedDigit()
-                    if let caption {
-                        Text(caption).font(.system(size: 11.5)).foregroundStyle(Theme.ink3).fixedSize()
-                    }
                 }
-                .accessibilityElement(children: .combine)
+            }
+            if link != nil, let caption {
+                Text(caption).font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
             }
         }
+        .fixedSize()
     }
 }

@@ -32,10 +32,8 @@ struct HouseholdScreen: View {
             PropertyCard()
             ContributionRoomCard()
             UnplacedSavingsNotice()
-            HStack(alignment: .top, spacing: 14) {
-                ContributionsCard()
-                AllocationOrderCard().frame(maxWidth: 420)
-            }
+            ContributionsCard()
+            AllocationOrderCard()
         }
     }
 }
@@ -195,6 +193,7 @@ struct ExpectedReturnField: View {
                     set: { workspace.plan.setUsesDefaultReturn($0, forAccountAt: accountIndex) }
                 ))
                 .toggleStyle(.checkbox)
+                .fixedSize()
                 .font(.system(size: 12.5))
                 .foregroundStyle(Theme.ink2)
                 .help("Follow the plan-wide default return")
@@ -267,10 +266,11 @@ private struct ContributionRow: View {
                           selection: $contribution.frequency)
             }
             PercentField(label: "\(contribution.name) yearly increase", value: $contribution.yearlyIncrease)
-            VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 12) {
                 startField
                 endField
             }
+            .fixedSize()
             HStack(spacing: 2) {
                 Button("Split", action: split).buttonStyle(.plain).foregroundStyle(Theme.ink2)
                     .disabled((workspace.plan.savingYears(of: contribution)?.count ?? 0) < 2)

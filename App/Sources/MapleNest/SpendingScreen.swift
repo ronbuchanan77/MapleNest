@@ -197,13 +197,13 @@ private struct PhaseRow: View {
     var body: some View {
         GridRow {
             TextField("Name", text: $phase.name).fieldBox(width: 160)
-            VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
                 LinkedAgeField(label: "\(phase.name) from age", age: $phase.fromAge, link: $phase.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: phase.fromRetirement))
                 HStack(spacing: 6) {
-                    Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3)
+                    Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
                     LinkedAgeField(label: "\(phase.name) to age", age: $phase.toAge, link: $phase.toRetirement,
                                    range: phase.fromAge...max(phase.fromAge, 110),
                                    caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
@@ -301,21 +301,21 @@ private struct GoalRow: View {
     var body: some View {
         GridRow {
             VStack(alignment: .leading, spacing: 3) {
-                TextField("Name", text: $goal.name).fieldBox(width: 180)
+                TextField("Name", text: $goal.name).fieldBox(width: 140)
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
                 if let first = firstSpendingAge, goal.ages.contains(where: { $0 < first }) {
                     Text("Before retirement at \(first) it is left out; add a one-time event instead.")
                         .font(.system(size: 12)).foregroundStyle(CheckInFormat.bad)
                 }
             }
-            VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
                 LinkedAgeField(label: "\(goal.name) from age", age: $goal.fromAge, link: $goal.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: goal.fromRetirement))
                 if goal.everyYears != nil {
                     HStack(spacing: 6) {
-                        Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3)
+                        Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
                         LinkedAgeField(label: "\(goal.name) to age", age: $goal.toAge, link: $goal.toRetirement,
                                        range: goal.fromAge...max(goal.fromAge, 110),
                                        caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
@@ -324,14 +324,15 @@ private struct GoalRow: View {
                 }
             }
             HStack(spacing: 6) {
-                Segmented(options: [(false, "Once"), (true, "Repeats")], selection: repeats, label: "\(goal.name) how often")
+                QuietMenu(label: "\(goal.name) how often",
+                          options: [(false, "Once"), (true, "Repeats")], selection: repeats)
                 if goal.everyYears != nil {
-                    Text("every").foregroundStyle(Theme.ink3)
+                    Text("every").foregroundStyle(Theme.ink3).fixedSize()
                     NumberStepper(label: "\(goal.name) every how many years", value: every, range: 1...30)
-                    Text(goal.everyYears == 1 ? "year" : "years").foregroundStyle(Theme.ink3)
+                    Text(goal.everyYears == 1 ? "year" : "years").foregroundStyle(Theme.ink3).fixedSize()
                 }
             }
-            MoneyField(label: "\(goal.name) after-tax amount", value: $goal.amount, width: 120)
+            MoneyField(label: "\(goal.name) after-tax amount", value: $goal.amount, width: 100)
             RemoveButton(label: "Remove \(goal.name)", action: remove)
         }
     }
