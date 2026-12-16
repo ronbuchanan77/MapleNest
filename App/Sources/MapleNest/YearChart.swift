@@ -38,12 +38,52 @@ struct PhaseShading: ChartContent {
             if start <= end {
                 RectangleMark(xStart: .value("Age", Double(start) - 0.5), xEnd: .value("Age", Double(end) + 0.5))
                     .foregroundStyle(i % 2 == 0 ? Theme.background.opacity(0.7) : Theme.card.opacity(0))
-                    .annotation(position: .overlay, alignment: .topLeading, spacing: 0) {
-                        Text(phase.label).font(.system(size: 11)).foregroundStyle(Theme.ink3).padding(5)
-                            .lineLimit(1)
+                    .annotation(position: .top, alignment: .center, spacing: 3,
+                                overflowResolution: .init(x: .disabled, y: .disabled)) { context in
+                        PhaseLabel(full: phase.label, width: context.targetSize.width)
                     }
             }
         }
+    }
+}
+
+/// A phase's name in the lane above the plot: the full name if it fits its band, else the first word,
+/// else nothing. The full name stays available to help and VoiceOver.
+struct PhaseLabel: View {
+    let full: String
+    let width: CGFloat
+
+    private var shown: String? {
+        let short = full.split(separator: " ").first.map(String.init) ?? full
+        for candidate in [full, short] where Self.estimatedWidth(candidate) <= width - 6 { return candidate }
+        return nil
+    }
+
+    private static func estimatedWidth(_ text: String) -> CGFloat { CGFloat(text.count) * 6.4 }
+
+    var body: some View {
+        Text(shown ?? "")
+            .font(.system(size: 11))
+            .foregroundStyle(Theme.ink3)
+            .lineLimit(1)
+            .fixedSize()
+            .frame(width: width)
+            .help(full)
+            .accessibilityLabel(full)
+    }
+}
+
+/// Space above the plot for the phase labels, and headroom so the tallest bar clears the top gridline.
+extension View {
+    func phaseLabelLane() -> some View { chartPlotStyle { $0.padding(.top, 20) } }
+}
+
+enum ChartHeadroom {
+    /// A y domain from the lowest to the highest value, with 10% extra above the highest.
+    static func domain(low: Double, high: Double) -> ClosedRange<Double> {
+        let lo = min(0, low), hi = max(0, high)
+        let top = hi > 0 ? hi * 1.1 : hi
+        return lo...(top > lo ? top : lo + 1)
     }
 }
 
@@ -307,6 +347,10 @@ struct StackedYearChart: View {
         .chartXScale(domain: axis.domain)
         .chartXAxis { YearChartAxes.ages }
         .chartYAxis { YearChartAxes.money }
+        .chartYScale(domain: ChartHeadroom.domain(
+            low: segments.map(\.start).min() ?? 0,
+            high: max(segments.map(\.end).max() ?? 0, stacks.compactMap(\.line).max() ?? 0)))
+        .phaseLabelLane()
         .chartOverlay { proxy in
             YearTracker(proxy: proxy, axis: axis, hoveredAge: $hoveredAge, onSelect: onSelect, bars: bars,
                         segments: segments.map {
