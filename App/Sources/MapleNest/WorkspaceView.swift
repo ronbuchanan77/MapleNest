@@ -7,7 +7,9 @@ struct WorkspaceView: View {
     var body: some View {
         HStack(spacing: 0) {
             Sidebar()
-                .frame(width: 248)
+                .frame(minWidth: 248, idealWidth: 248, maxWidth: 248)
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(2)
             Rectangle().fill(Theme.line).frame(width: 1)
             VStack(spacing: 0) {
                 Header()
