@@ -79,7 +79,7 @@ private struct SpouseCard: View {
                             .font(.system(size: 12))
                             .foregroundStyle(Theme.ink3)
                     }
-                    VStack(alignment: .trailing, spacing: 6) {
+                    HStack(spacing: 6) {
                         NumberStepper(label: "\(spouse.name)'s retirement age, years", value: Binding(
                             get: { spouse.retirementAge.years },
                             set: { years in
