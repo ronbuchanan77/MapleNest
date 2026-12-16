@@ -77,25 +77,23 @@ private struct EventRow: View {
         GridRow {
             TextField("Name", text: $event.name).fieldBox(width: 220)
             HStack(spacing: 6) {
-                RetirementPicker(label: "\(event.name) date set by", fixed: "On", link: $event.dateRetirement)
+                RetirementPicker(label: "\(event.name) date set by", fixed: "On a date…", link: $event.dateRetirement)
                 if event.dateRetirement == nil {
                     DateField(label: "\(event.name) date", date: $event.date)
                 } else {
                     Text(CalendarDates.toDate(event.date).formatted(date: .abbreviated, time: .omitted))
                 }
             }
-            Segmented(options: [(OneTimeEvent.Direction.moneyIn, "Money in"), (.moneyOut, "Money out")],
-                      selection: $event.direction, label: "In or out")
-                .fixedSize()
+            QuietMenu(label: "\(event.name) money in or out",
+                      options: [(OneTimeEvent.Direction.moneyIn, "Money in"), (.moneyOut, "Money out")],
+                      selection: $event.direction)
             MoneyField(label: "\(event.name) amount", value: $event.amount, width: 130)
-            Picker("Account", selection: $event.account) {
-                Text("Placed by MapleNest").tag(String?.none)
-                ForEach(workspace.plan.accounts, id: \.name) {
-                    Text("\($0.name) (\($0.owner), \($0.type.rawValue))").tag(Optional($0.name))
-                }
-            }
-            .labelsHidden()
-            .frame(width: 260)
+            QuietMenu(label: "\(event.name) account",
+                      options: [(String?.none, "Placed by MapleNest")]
+                          + workspace.plan.accounts.map {
+                              (Optional($0.name), "\($0.name) (\($0.owner), \($0.type.rawValue))")
+                          },
+                      selection: $event.account, width: 260)
             RemoveButton(label: "Remove \(event.name)", action: remove)
         }
     }
