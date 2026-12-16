@@ -135,11 +135,14 @@ private let flat40k = [SpendingPhase(name: "Go-go", fromAge: 60, toAge: 100, yea
     let y = year(projection, 2027)
     #expect(y.withdrawals.count == 1)
     let drawn = y.withdrawals[0].amount
-    let tax = incomeTax(on: TaxableIncome(amount: drawn, age: 69), in: 2027, rules: .rules2026, inflationRate: 0)
+    // From 65 an RRSP withdrawal counts as RRIF income: it earns the pension income credit and part
+    // of it can be taxed as the Spouse's, so the tax is the Household's.
+    let tax = y.taxes.reduce(0) { $0 + $1.tax.total }
+    #expect(tax > 0)
     // The withdrawal less its tax is the target, to the cent.
-    expectCents(drawn - tax.total, 40_000)
+    expectCents(drawn - tax, 40_000)
     #expect(drawn > 40_000)
-    expectCents(y.taxes[0].taxableIncome, drawn)
+    expectCents(y.taxes[0].taxableIncome + y.taxes[1].taxableIncome, drawn)
     expectCents(y.afterTaxIncome, 40_000)
     #expect(y.target == 40_000)
     #expect(y.shortfall == 0)
@@ -155,8 +158,8 @@ private let flat40k = [SpendingPhase(name: "Go-go", fromAge: 60, toAge: 100, yea
     let y = year(projection, 2028)
     let benefits = 15_000 + maximumOAS
     let drawn = y.withdrawals[0].amount
-    let tax = incomeTax(on: TaxableIncome(amount: benefits + drawn, age: 70), in: 2028, rules: .rules2026, inflationRate: 0)
-    expectCents(benefits + drawn - tax.total, 40_000)
+    let tax = y.taxes.reduce(0) { $0 + $1.tax.total }
+    expectCents(benefits + drawn - tax, 40_000)
     expectCents(y.afterTaxIncome, 40_000)
 }
 

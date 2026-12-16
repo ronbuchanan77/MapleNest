@@ -84,8 +84,8 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
 
     let y = year(projection, 2028)
     let drawn = y.withdrawals[0].amount
-    let tax = incomeTax(on: TaxableIncome(amount: drawn, age: 70), in: 2028, rules: .rules2026, inflationRate: 0)
-    expectCents(drawn - tax.total, 70_000)
+    let tax = y.taxes.reduce(0) { $0 + $1.tax.total }
+    expectCents(drawn - tax, 70_000)
     expectCents(y.afterTaxIncome, 70_000)
     #expect(y.shortfall == 0)
 }

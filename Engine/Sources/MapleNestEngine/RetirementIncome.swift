@@ -57,7 +57,8 @@ struct IncomeYear {
 ///    from the retirement year on. Mortgage payments from that date on are added to what has
 ///    to be funded; earlier ones come out of pay.
 /// 2. CPP, OAS and Workplace Pensions come in and are taxed to the Spouse who receives them, with
-///    pension income splitting and the OAS recovery tax (`householdTax`).
+///    pension income splitting and the OAS recovery tax (`householdTax`). From 65, RRIF and LIF
+///    income and RRSP withdrawals (taken as if moved to a RRIF first) are eligible pension income.
 /// 3. Every RRIF and LIF pays its minimum, a share of its 1 January balance (RRSPs and LIRAs convert
 ///    first, see `convert`). A minimum above what the target needs becomes surplus.
 /// 4. A Withdrawal Override for the year's Spending Phase replaces the strategy: each kind of Account
@@ -125,8 +126,10 @@ enum RetirementIncome {
         /// eligible pension income, per dollar drawn.
         func taxShares(_ i: Int, owner o: Int) -> (taxable: Double, eligible: Double) {
             switch balances[i].type {
-            case .rrsp, .spousalRRSP, .fhsa, .lira: return (1, 0)
-            case .rrif, .lif: return (1, ages[o] >= 65 ? 1 : 0)
+            // From 65 an RRSP withdrawal is taken as if first moved to a RRIF, which anyone can do at any
+            // age, so it is eligible pension income that can be split with the other Spouse.
+            case .rrsp, .spousalRRSP, .rrif, .lif: return (1, ages[o] >= 65 ? 1 : 0)
+            case .fhsa, .lira: return (1, 0)
             case .nonRegistered: return (balances[i].gainShare * inclusion, 0)
             case .tfsa: return (0, 0)
             }
@@ -143,7 +146,7 @@ enum RetirementIncome {
             let toContributor = attributionOf(i, owner: o).map { min(x, $0.amount) } ?? 0
             if let contributor = attributionOf(i, owner: o)?.contributor { t[contributor] += toContributor }
             t[o] += x * shares.taxable - toContributor
-            e[o] += x * shares.eligible
+            e[o] += (x - toContributor) * shares.eligible
             return (t, e)
         }
         /// After-tax money from drawing `x` from Account `i`, on top of what is already drawn.

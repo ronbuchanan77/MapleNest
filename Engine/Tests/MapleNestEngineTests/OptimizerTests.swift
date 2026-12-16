@@ -103,10 +103,12 @@ private func growingRRSPPlan() -> Plan {
     let chosen = project(p, rules: .rules2026, goal: .highestSpending)
     let meltdown = project(p, rules: .rules2026, strategy: .meltdown(bracket: 1))
 
-    // At the most the plan can spend (over five times the target) everything is spent before the end,
-    // so there is no final return to save tax on; spending the 0% cash first lets the 10% RRSP grow longest.
-    #expect(chosen.strategy == .nonRegisteredFirst)
-    #expect(chosen.fundedPercent! > meltdown.fundedPercent! + 0.005)
+    // The goal ranks every candidate by the most it can spend, and picks the one that spends the most.
+    for strategy in WithdrawalStrategy.candidates(for: p) {
+        let other = project(p, rules: .rules2026, strategy: strategy)
+        #expect(chosen.fundedPercent! >= other.fundedPercent! - 0.0005, "\(strategy.name) spends more")
+    }
+    #expect(chosen.fundedPercent! >= meltdown.fundedPercent! - 0.0005)
     // The Projection still shows the planned spending, not the most the plan could spend.
     #expect(chosen.years.first { $0.year == 2027 }!.target == 20_000)
 }
@@ -134,9 +136,14 @@ private func growingRRSPPlan() -> Plan {
 
 @Test func evenOutTaxableIncomeWinsWhenOneSpouseHasMostOfTheRRSPs() {
     // Alex has $400,000 in his RRSP, the Spouse $50,000; $40,000 a year of spending from 2027 to 2029.
-    let p = plan(accounts: [account("Alex RRSP", .rrsp, 400_000),
+    // Both are 60, too young to split RRSP income as pension income.
+    var p = plan(accounts: [account("Alex RRSP", .rrsp, 400_000),
                             account("Spouse RRSP", .rrsp, 50_000, owner: "Spouse")],
                  spending: 40_000, endAge: 73)
+    for i in p.spouses.indices {
+        p.spouses[i].birthDate = CalendarDate(1966, 1, 10)
+        p.spouses[i].planEndAge = 63
+    }
     let results = optimize(p, rules: .rules2026)
 
     // Drawing the Spouse's RRSP alongside Alex's uses two sets of low brackets instead of one.

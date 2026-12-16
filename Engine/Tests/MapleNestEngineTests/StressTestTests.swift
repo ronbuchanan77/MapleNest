@@ -40,7 +40,7 @@ private func retiredPlan(balance: Double, target: Double, volatility: Double) ->
     let projection = project(plan, rules: .rules2026, goal: .largestEstate)
     #expect(projection.moneyLasts)
 
-    let stress = stressTest(plan, rules: .rules2026, runs: 5, seed: 7)
+    let stress = stressTest(plan, rules: .rules2026, strategy: projection.strategy, runs: 5, seed: 7)
 
     #expect(stress.successRate == 1)
     #expect(stress.years.map(\.year) == projection.years.map(\.year))

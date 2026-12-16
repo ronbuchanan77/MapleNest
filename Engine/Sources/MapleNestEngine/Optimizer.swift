@@ -45,7 +45,7 @@ extension Projection {
 /// A strategy that funds every Spending Phase and Spending Goal (a smaller total Shortfall) always
 /// beats one that does not. Among those, the goal decides:
 /// - largest estate: the highest after-tax estate at the end of the plan;
-/// - least lifetime tax: the lowest tax over every year plus the final return;
+/// - least lifetime tax: the lowest tax over every year plus the final return, in today's dollars;
 /// - highest spending: the highest Funded Percent (uniform scaling of every Spending Phase).
 /// When two strategies are within a dollar (or a tenth of a percent) the earlier candidate wins.
 enum Optimizer {
@@ -111,7 +111,10 @@ enum Optimizer {
     }
 
     /// Whether `a` meets `goal` better than `b` by more than the tolerances.
+    /// Shortfall, estate and tax are compared in today's dollars, so a dollar of tax at 90 weighs the
+    /// same as a dollar at 60 once inflation is taken out, as the app shows them.
     static func isBetter(_ a: Projection, than b: Projection, for goal: OptimizationGoal) -> Bool {
+        let a = a.valued(in: .today), b = b.valued(in: .today)
         if goal == .highestSpending, let fa = a.fundedPercent, let fb = b.fundedPercent,
            abs(fa - fb) > percentTolerance {
             return fa > fb
