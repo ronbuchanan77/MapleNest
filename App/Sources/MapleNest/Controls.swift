@@ -110,7 +110,10 @@ struct NumberStepper: View {
     }
 
     private func button(_ symbol: String, _ name: String, _ step: Int) -> some View {
-        Button { value = min(range.upperBound, max(range.lowerBound, value + step)) } label: {
+        // A value outside the range (left over from an edit elsewhere) steps back into it rather than
+        // leaving both buttons dead.
+        let next = min(range.upperBound, max(range.lowerBound, value + step))
+        return Button { value = next } label: {
             Text(symbol)
                 .font(.system(size: 16))
                 .foregroundStyle(Theme.ink2)
@@ -118,7 +121,7 @@ struct NumberStepper: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!range.contains(value + step))
+        .disabled(next == value)
         .accessibilityLabel(name)
     }
 }
