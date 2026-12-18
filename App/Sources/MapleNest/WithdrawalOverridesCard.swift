@@ -124,7 +124,7 @@ private struct SplitBar: View {
     }
 
     var body: some View {
-        let total = WithdrawalSource.allCases.reduce(0) { $0 + max(0, split[$1] ?? 0) }
+        let total = WithdrawalSource.allCases.reduce(0.0) { $0 + max(0, split[$1] ?? 0) }
         GeometryReader { proxy in
             HStack(spacing: 0) {
                 if total > 0 {
