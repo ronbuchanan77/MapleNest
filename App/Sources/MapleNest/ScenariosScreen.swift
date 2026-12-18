@@ -158,7 +158,7 @@ private struct MeasureCard: View {
                     if let change = values[i] {
                         let row = rows[i]
                         HStack(spacing: 10) {
-                            Text(row.name).lineLimit(1).frame(width: 150, alignment: .leading)
+                            Text(row.name).lineLimit(1).frame(minWidth: 60, maxWidth: 150, alignment: .leading)
                             GeometryReader { geometry in
                                 ZStack(alignment: .leading) {
                                     RoundedRectangle(cornerRadius: 4).fill(Theme.background)

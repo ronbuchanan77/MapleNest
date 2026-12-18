@@ -77,7 +77,10 @@ private struct BenefitsCard: View {
                         .buttonStyle(OutlineButtonStyle())
                     }
                 }
-                // These three rows stay in place (hidden) without a pension, so the columns keep their height.
+                // These three rows stay in place (hidden) when only the other spouse has a pension, so the
+                // columns keep the same height; with no pension at all they are left out.
+                let anyPension = workspace.plan.spouses.contains { $0.workplacePension != nil }
+                if anyPension {
                 GridRow {
                     Text("Pension starts at").opacity(hasPension ? 1 : 0)
                     LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
@@ -103,6 +106,7 @@ private struct BenefitsCard: View {
                         .opacity(hasPension ? 1 : 0)
                         .allowsHitTesting(hasPension)
                         .accessibilityHidden(!hasPension)
+                }
                 }
             }
             Rectangle().fill(Theme.line).frame(height: 1).padding(.vertical, 12)

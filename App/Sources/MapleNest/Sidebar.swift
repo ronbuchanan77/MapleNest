@@ -17,7 +17,7 @@ struct Sidebar: View {
                             Text(title)
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(Theme.ink3)
-                                .padding(EdgeInsets(top: 14, leading: 8, bottom: 6, trailing: 8))
+                                .padding(EdgeInsets(top: 10, leading: 8, bottom: 4, trailing: 8))
                         }
                         ForEach(group.screens) { screen in
                             SidebarRow(screen: screen, selected: workspace.screen == screen) {
@@ -124,14 +124,14 @@ private struct SidebarRow: View {
                 Image(systemName: screen.symbol)
                     .font(.system(size: 14))
                     .frame(width: 18)
-                Text(screen.title)
+                Text(screen.sidebarTitle)
                     .lineLimit(1)
                 Spacer(minLength: 0)
             }
             .font(.system(size: 13.5, weight: selected ? .semibold : .regular))
             .foregroundStyle(selected ? Theme.ink : Theme.ink2)
             .padding(.horizontal, 8)
-            .frame(minHeight: 34)
+            .frame(minHeight: 30)
             .background {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(selected ? Theme.card : (hovering ? Theme.hover : .clear))
