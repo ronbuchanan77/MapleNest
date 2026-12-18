@@ -455,6 +455,9 @@ final class Workspace {
     /// The phases shaded on the yearly charts.
     var phases: [ChartPhase] { nominalProjection(of: plan).phases(for: plan) }
 
+    /// The Spending Phases shaded on the Cash Flow chart.
+    var spendingBands: [ChartPhase] { nominalProjection(of: plan).spendingBands(for: plan) }
+
     /// The Projection in future dollars, worked out once per plan: finding the Funded Percent re-runs
     /// the engine many times, and several views read it on every redraw. Keeps the last few plans,
     /// enough for the main plan and its Scenarios side by side.

@@ -267,6 +267,25 @@ private let ontarioOn60k = 2_910.43975
     #expect(run(plan).phases(for: plan).first == ChartPhase(kind: .saving, years: 2026...2030))
 }
 
+@Test func spendingBandsFollowTheSpendingPhasesAndSkipUncoveredYears() {
+    // Alex (born 1966) is 62 in 2028: Go-go covers 2028 to 2035, No-go starts in 2036; 2026 and 2027 have no phase.
+    var plan = Plan(
+        startYear: 2026,
+        spouses: [Spouse(name: "Alex", birthDate: CalendarDate(1966, 6, 10), retirementDate: CalendarDate(2028, 1, 1))],
+        accounts: [],
+        inflationRate: 0
+    )
+    plan.spendingPhases = [
+        SpendingPhase(name: "Go-go", fromAge: 62, toAge: 69, yearlyTarget: 0),
+        SpendingPhase(name: "No-go", fromAge: 70, toAge: 95, yearlyTarget: 0),
+    ]
+    let bands = run(plan).spendingBands(for: plan)
+
+    #expect(bands.first == ChartPhase(name: "Go-go", years: 2028...2035))
+    #expect(bands.dropFirst().first?.years.lowerBound == 2036)
+    #expect(bands.map(\.label) == ["Go-go", "No-go"])
+}
+
 // MARK: - Year Detail stepping
 
 @Test func theYearDetailStepsYearByYearAndStopsAtTheEnds() {

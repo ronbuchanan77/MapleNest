@@ -121,7 +121,7 @@ struct CashFlowChart: View {
                              down: CashFlowSeries.totals(flow.moneyOut, out: true), line: flow.net)
         }
         StackedYearChart(
-            stacks: stacks, series: CashFlowSeries.moneyIn + CashFlowSeries.moneyOut, phases: workspace.phases,
+            stacks: stacks, series: CashFlowSeries.moneyIn + CashFlowSeries.moneyOut, phases: workspace.spendingBands,
             spouseNames: workspace.plan.spouses.map(\.name), lineLabel: "Net", selectedYear: workspace.selectedYear,
             onSelect: { workspace.selectedYear = $0 }, accessibilityLabel: "Cash flow by year"
         )

@@ -22,15 +22,23 @@ public struct ChartPhase: Sendable, Equatable {
         }
     }
 
-    public var kind: Kind
+    /// The life stage, or nil for a band named after a Spending Phase.
+    public var kind: Kind?
     public var years: ClosedRange<Int>
+    private var name: String?
 
     public init(kind: Kind, years: ClosedRange<Int>) {
         self.kind = kind
         self.years = years
     }
 
-    public var label: String { kind.label }
+    /// A band named after a Spending Phase.
+    public init(name: String, years: ClosedRange<Int>) {
+        self.name = name
+        self.years = years
+    }
+
+    public var label: String { name ?? kind?.label ?? "" }
 }
 
 extension Projection {
@@ -57,6 +65,23 @@ extension Projection {
             }
         }
         return phases
+    }
+}
+
+extension Projection {
+    /// Bands for the Spending Phases, in order, each a run of consecutive years the same phase covers.
+    /// Years no phase covers (such as the saving years) get no band.
+    public func spendingBands(for plan: Plan) -> [ChartPhase] {
+        var bands: [ChartPhase] = []
+        for year in years {
+            guard let age = year.ages.first, let phase = plan.spendingPhase(atAge: age) else { continue }
+            if let last = bands.last, last.label == phase.name, last.years.upperBound == year.year - 1 {
+                bands[bands.count - 1].years = last.years.lowerBound...year.year
+            } else {
+                bands.append(ChartPhase(name: phase.name, years: year.year...year.year))
+            }
+        }
+        return bands
     }
 }
 
