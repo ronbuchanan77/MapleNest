@@ -58,7 +58,17 @@ private struct BenefitsCard: View {
                     NumberStepper(label: "\(name)'s years of Canadian residence",
                                   value: $workspace.plan.spouses[index].oasResidenceYears, range: 0...60)
                 }
-                if spouse.workplacePension == nil {
+                // The pension block always takes four rows, so both spouses' columns line up.
+                let hasPension = spouse.workplacePension != nil
+                let pension = Binding(
+                    get: { workspace.plan.spouses[index].workplacePension ?? WorkplacePension(yearlyAmount: 0, startAge: 65) },
+                    set: { workspace.plan.spouses[index].workplacePension = $0 })
+                if hasPension {
+                    GridRow {
+                        Text("Pension a year, before tax")
+                        MoneyField(label: "\(name)'s Workplace Pension a year", value: pension.yearlyAmount, width: 130)
+                    }
+                } else {
                     GridRow {
                         Text("Workplace pension")
                         Button("Add workplace pension") {
@@ -67,14 +77,7 @@ private struct BenefitsCard: View {
                         .buttonStyle(OutlineButtonStyle())
                     }
                 }
-                if spouse.workplacePension != nil {
-                    let pension = Binding(
-                        get: { workspace.plan.spouses[index].workplacePension ?? WorkplacePension(yearlyAmount: 0, startAge: 65) },
-                        set: { workspace.plan.spouses[index].workplacePension = $0 })
-                    GridRow {
-                        Text("Pension a year, before tax")
-                        MoneyField(label: "\(name)'s Workplace Pension a year", value: pension.yearlyAmount, width: 130)
-                    }
+                Group {
                     GridRow {
                         Text("Pension starts at")
                         LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
@@ -93,6 +96,9 @@ private struct BenefitsCard: View {
                             .foregroundStyle(Theme.ink2)
                     }
                 }
+                .opacity(hasPension ? 1 : 0)
+                .allowsHitTesting(hasPension)
+                .accessibilityHidden(!hasPension)
             }
             Rectangle().fill(Theme.line).frame(height: 1).padding(.vertical, 12)
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
