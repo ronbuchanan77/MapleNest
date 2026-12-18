@@ -60,7 +60,7 @@ private struct BenefitsCard: View {
                 }
                 // The pension block always takes four rows, so both spouses' columns line up.
                 let hasPension = spouse.workplacePension != nil
-                let pension = Binding(
+                let pension = Binding<WorkplacePension>(
                     get: { workspace.plan.spouses[index].workplacePension ?? WorkplacePension(yearlyAmount: 0, startAge: 65) },
                     set: { workspace.plan.spouses[index].workplacePension = $0 })
                 if hasPension {
@@ -77,28 +77,33 @@ private struct BenefitsCard: View {
                         .buttonStyle(OutlineButtonStyle())
                     }
                 }
-                Group {
-                    GridRow {
-                        Text("Pension starts at")
-                        LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
-                                       link: pension.startRetirement, range: 50...75)
-                    }
-                    GridRow {
-                        Text("Increases")
-                        QuietMenu(label: "\(name)'s Workplace Pension rises with inflation",
-                                  options: [(false, "Fixed amount"), (true, "Rises with inflation")],
-                                  selection: pension.indexed)
-                    }
-                    GridRow {
-                        Text("")
-                        Button("Remove pension") { workspace.plan.spouses[index].workplacePension = nil }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(Theme.ink2)
-                    }
+                // These three rows stay in place (hidden) without a pension, so the columns keep their height.
+                GridRow {
+                    Text("Pension starts at").opacity(hasPension ? 1 : 0)
+                    LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
+                                   link: pension.startRetirement, range: 50...75)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
                 }
-                .opacity(hasPension ? 1 : 0)
-                .allowsHitTesting(hasPension)
-                .accessibilityHidden(!hasPension)
+                GridRow {
+                    Text("Increases").opacity(hasPension ? 1 : 0)
+                    QuietMenu(label: "\(name)'s Workplace Pension rises with inflation",
+                              options: [(false, "Fixed amount"), (true, "Rises with inflation")],
+                              selection: pension.indexed)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
+                }
+                GridRow {
+                    Text("")
+                    Button("Remove pension") { workspace.plan.spouses[index].workplacePension = nil }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.ink2)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
+                }
             }
             Rectangle().fill(Theme.line).frame(height: 1).padding(.vertical, 12)
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {

@@ -2,8 +2,8 @@ import Foundation
 import MapleNestEngine
 import SwiftUI
 
-/// The optimizer's withdrawal split for each Spending Phase, a Withdrawal Override Alex can set in its
-/// place, and what the overrides cost against the optimized plan.
+/// MapleNest's withdrawal split for each Spending Phase as a small stacked bar, a Withdrawal Override
+/// Alex can set in its place with Customize, and what the overrides cost against the plan without them.
 struct WithdrawalOverridesCard: View {
     @Environment(Workspace.self) private var workspace
 
@@ -12,11 +12,11 @@ struct WithdrawalOverridesCard: View {
         let optimized = workspace.projection(of: plan.withoutWithdrawalOverrides)
         Card {
             CardTitle(title: "Withdrawal overrides by spending phase",
-                      subtitle: "The optimizer's split of each phase's withdrawals, RRIF and LIF minimums included. Override a phase to set your own shares; if one kind of account runs out, the strategy's order covers the rest.")
+                      subtitle: "How each phase's withdrawals are split, RRIF and LIF minimums included. Customize a phase to set your own shares; if one kind of account runs out, the strategy's order covers the rest.")
             Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 10) {
                 GridRow {
                     Text("Phase")
-                    Text("Optimizer's split")
+                    Text("Split")
                     ForEach(WithdrawalSource.allCases, id: \.self) { Text(Self.name($0)) }
                     Text("")
                 }
@@ -39,18 +39,21 @@ struct WithdrawalOverridesCard: View {
     private func row(_ phase: String, split: [WithdrawalSource: Double]) -> some View {
         GridRow {
             Text(phase).fontWeight(.medium)
-            Text(Self.describe(split)).foregroundStyle(Theme.ink2)
+            SplitBar(split: split)
+                .help(Self.describe(split))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(phase) split: \(Self.describe(split))")
             if workspace.plan.withdrawalOverride(forPhase: phase) != nil {
                 ForEach(WithdrawalSource.allCases, id: \.self) { source in
                     PercentField(label: "\(phase) \(Self.name(source)) share", value: share(source, phase: phase))
                 }
                 Button("Clear") { workspace.plan.clearWithdrawalOverride(forPhase: phase) }
                     .buttonStyle(OutlineButtonStyle())
-                    .help("Returns \(phase) to the optimizer")
+                    .help("Returns \(phase) to MapleNest's split")
             } else {
-                ForEach(WithdrawalSource.allCases, id: \.self) { _ in Text("optimizer").foregroundStyle(Theme.ink3) }
-                Button("Override") {
-                    // Start from the optimizer's split, or all from Non-registered money if nothing was drawn.
+                ForEach(WithdrawalSource.allCases, id: \.self) { _ in Color.clear.frame(width: 1, height: 1) }
+                Button("Customize") {
+                    // Start from the current split, or all from Non-registered money if nothing was drawn.
                     workspace.plan.setWithdrawalOverride(
                         WithdrawalOverride(phase: phase, shares: split.isEmpty ? [.nonRegistered: 1] : split))
                 }
@@ -75,7 +78,7 @@ struct WithdrawalOverridesCard: View {
         let changes = HeadlineNumbers(workspace.projection).compared(with: HeadlineNumbers(optimized))
             .filter { TimingGrid.measures.contains($0.measure) }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("With your overrides, against the optimized plan").font(.system(size: 12.5, weight: .medium))
+            Text("With your overrides, against the plan without them").font(.system(size: 12.5, weight: .medium))
                 .padding(.top, 12)
             HStack(spacing: 24) {
                 ForEach(changes, id: \.measure) { change in
@@ -105,5 +108,36 @@ struct WithdrawalOverridesCard: View {
             split[source].map { "\(name(source)) \(Headline.percent($0))" }
         }
         return parts.isEmpty ? "no withdrawals" : parts.joined(separator: " · ")
+    }
+}
+
+/// A phase's split of withdrawals across the three kinds of account, as one small stacked bar.
+private struct SplitBar: View {
+    let split: [WithdrawalSource: Double]
+
+    private func color(_ source: WithdrawalSource) -> Color {
+        switch source {
+        case .nonRegistered: WithdrawalSeries.nonRegistered.color
+        case .registered: WithdrawalSeries.registered.color
+        case .tfsa: WithdrawalSeries.tfsa.color
+        }
+    }
+
+    var body: some View {
+        let total = WithdrawalSource.allCases.reduce(0) { $0 + max(0, split[$1] ?? 0) }
+        GeometryReader { proxy in
+            HStack(spacing: 0) {
+                if total > 0 {
+                    ForEach(WithdrawalSource.allCases, id: \.self) { source in
+                        Rectangle().fill(color(source))
+                            .frame(width: proxy.size.width * max(0, split[source] ?? 0) / total)
+                    }
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
+            .background(Theme.line)
+        }
+        .frame(width: 140, height: 10)
+        .clipShape(RoundedRectangle(cornerRadius: 3))
     }
 }
