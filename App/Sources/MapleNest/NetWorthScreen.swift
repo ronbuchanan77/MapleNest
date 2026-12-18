@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Analysis > Net worth: per-Account balances, the Home and the Mortgage over time, with the total.
+/// Results > Net worth: per-Account balances, the Home and the Mortgage over time, with the total.
 struct NetWorthScreen: View {
     @Environment(Workspace.self) private var workspace
 

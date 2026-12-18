@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Household and accounts > Property and debts: the Home (value, growth and a planned downsizing) and
+/// Accounts and property > Property and debts: the Home (value, growth and a planned downsizing) and
 /// the Mortgage (balance, rate and monthly payment).
 struct PropertyCard: View {
     @Environment(Workspace.self) private var workspace

@@ -15,7 +15,7 @@ enum TaxSeries {
     static let all = TaxLine.Kind.allCases.map(series)
 }
 
-/// Analysis > Taxes: federal, Ontario and OAS recovery each year, and lifetime totals.
+/// Results > Taxes: federal, Ontario and OAS recovery each year, and lifetime totals.
 struct TaxesScreen: View {
     @Environment(Workspace.self) private var workspace
 

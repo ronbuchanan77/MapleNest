@@ -615,7 +615,7 @@ final class Workspace {
 }
 
 /// The starter plan saved to a new plan file on first launch. The InvestmentTracker Snapshot
-/// (ticket #8) replaces its Accounts; the user edits the rest on the Household and accounts screen.
+/// (ticket #8) replaces its Accounts; the user edits the rest on the People, Accounts and property, and Saving screens.
 enum SamplePlan {
     static let plan = Plan(
         startYear: 2026,
@@ -642,8 +642,9 @@ enum SamplePlan {
 
 enum Screen: String, CaseIterable, Identifiable {
     case overview
-    case household, spending, benefits
-    case netWorth, cashFlow, taxes, withdrawals, timing, stress, scenarios
+    case people, accounts, saving, spending, benefits, assumptions
+    case withdrawals, timing, scenarios
+    case netWorth, cashFlow, taxes, stress, yearByYear
     case checkIn, thisYear
 
     var id: String { rawValue }
@@ -654,9 +655,13 @@ enum Screen: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .overview: "Overview"
-        case .household: "Household and accounts"
+        case .people: "People"
+        case .accounts: "Accounts and property"
+        case .saving: "Saving"
         case .spending: "Spending and goals"
-        case .benefits: "CPP, OAS and pensions"
+        case .benefits: "Income (CPP, OAS, pensions)"
+        case .assumptions: "Assumptions"
+        case .yearByYear: "Year by year"
         case .netWorth: "Net worth"
         case .cashFlow: "Cash flow"
         case .taxes: "Taxes"
@@ -672,7 +677,11 @@ enum Screen: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .overview: "square.grid.2x2"
-        case .household: "person.2"
+        case .people: "person.2"
+        case .accounts: "building.2"
+        case .saving: "banknote"
+        case .assumptions: "slider.horizontal.3"
+        case .yearByYear: "tablecells"
         case .spending: "cart"
         case .benefits: "building.columns"
         case .netWorth: "chart.bar"
@@ -687,11 +696,12 @@ enum Screen: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Sidebar groups, in the prototype's order.
+    /// Sidebar groups (UX review B1): inputs, then the decisions you make, then read-only results.
     static let groups: [(title: String?, screens: [Screen])] = [
         (nil, [.overview]),
-        ("Your plan", [.household, .spending, .benefits]),
-        ("Analysis", [.netWorth, .cashFlow, .taxes, .withdrawals, .timing, .stress, .scenarios]),
+        ("Your plan", [.people, .accounts, .saving, .spending, .benefits, .assumptions]),
+        ("Decisions", [.withdrawals, .timing, .scenarios]),
+        ("Results", [.netWorth, .cashFlow, .taxes, .stress, .yearByYear]),
         ("Tracking", [.checkIn, .thisYear]),
     ]
 }

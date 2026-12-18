@@ -1,8 +1,8 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > Spending and goals: the Spending Phases, the One-time Events and where their money
-/// lands, the Spending Goals and the Legacy Target.
+/// Your plan > Spending and goals: the Spending Phases, the One-time Events, the Spending Goals and
+/// the Legacy Target. Where the money lands is a result, so it lives on Cash flow (UX review B6).
 struct SpendingScreen: View {
     @Environment(Workspace.self) private var workspace
 
@@ -14,7 +14,6 @@ struct SpendingScreen: View {
             )
             SpendingPhasesCard()
             OneTimeEventsCard()
-            DepositsCard()
             SpendingGoalsCard()
             LegacyCard()
         }

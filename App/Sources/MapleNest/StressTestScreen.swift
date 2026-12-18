@@ -2,25 +2,22 @@ import Charts
 import MapleNestEngine
 import SwiftUI
 
-/// Analysis > Stress test: the Success Rate and a fan chart of net worth across many simulated markets.
+/// Results > Stress test: the Success Rate and a fan chart of net worth across many simulated markets.
 struct StressTestScreen: View {
     @Environment(Workspace.self) private var workspace
 
     var body: some View {
-        @Bindable var workspace = workspace
         let stress = workspace.stressTest
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
                 ScreenTitle(
                     title: "Stress test",
-                    lead: "\(StressTest.defaultRuns.formatted()) simulated markets. Each year's returns swing around every account's expected return by the volatility, and the withdrawal strategy stays the same. The same plan always gives the same answer."
+                    lead: "\(StressTest.defaultRuns.formatted()) simulated markets. Each year's returns swing around every account's expected return by the volatility (\(workspace.plan.volatility.formatted(.percent.precision(.fractionLength(0...1))))), and the withdrawal strategy stays the same. The same plan always gives the same answer."
                 )
                 Spacer()
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Volatility").font(.system(size: 12)).foregroundStyle(Theme.ink2)
-                    PercentField(label: "Volatility", value: $workspace.plan.volatility)
-                        .help("How far a year's return can swing: the standard deviation of yearly returns. About 10% suits a balanced portfolio, 15% to 16% an all-stock one.")
-                }
+                // UX review B3: volatility is an assumption, so it lives on the Assumptions page.
+                Button("Change volatility") { workspace.screen = .assumptions }
+                    .buttonStyle(OutlineButtonStyle())
             }
             if let stress {
                 StressResults(stress: stress, hasSpending: !workspace.plan.spendingPhases.isEmpty
@@ -44,7 +41,8 @@ private struct StressResults: View {
 
     var body: some View {
         let last = stress.years.last
-        let endAge = last?.ages.first.map(String.init) ?? "the end"
+        // UX review C12: name the end of the plan by its year, not one person's age.
+        let end = last.map { "end of plan (\(String($0.year)))" } ?? "the end of the plan"
         HStack(spacing: 14) {
             Card {
                 Text("Success rate").foregroundStyle(Theme.ink3)
@@ -56,8 +54,8 @@ private struct StressResults: View {
                     Text(hasSpending ? "" : "Add a Spending Phase to see it").foregroundStyle(Theme.ink3)
                 }
             }
-            stat("Typical net worth at \(endAge)", last?.median)
-            stat("Worst 10% at \(endAge)", last?.p10)
+            stat("Typical net worth, \(end)", last?.median)
+            stat("Worst 10%, \(end)", last?.p10)
         }
         .monospacedDigit()
         Card {

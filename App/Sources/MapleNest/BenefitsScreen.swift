@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > CPP, OAS and pensions: each Spouse's CPP Estimate and start age, OAS Start Age and
+/// Your plan > Income (CPP, OAS, pensions): each Spouse's CPP Estimate and start age, OAS Start Age and
 /// residence years, and an optional Workplace Pension, with the yearly amounts they give.
 struct BenefitsScreen: View {
     @Environment(Workspace.self) private var workspace
@@ -9,7 +9,7 @@ struct BenefitsScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(
-                title: "CPP, OAS and pensions",
+                title: "Income (CPP, OAS, pensions)",
                 lead: "Type the estimates from your Service Canada account. Start ages can be anywhere from 60 to 70 for CPP and 65 to 70 for OAS."
             )
             HStack(alignment: .top, spacing: 14) {

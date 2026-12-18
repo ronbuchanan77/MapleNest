@@ -2,7 +2,7 @@ import MapleNestEngine
 import MapleNestStore
 import SwiftUI
 
-/// Analysis > Scenarios: every plan's headline numbers side by side, each as a change against the
+/// Decisions > Scenarios: every plan's headline numbers side by side, each as a change against the
 /// baseline, and what each Scenario changes from it.
 struct ScenariosScreen: View {
     @Environment(Workspace.self) private var workspace

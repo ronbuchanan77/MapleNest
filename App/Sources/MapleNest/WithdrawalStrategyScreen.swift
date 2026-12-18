@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Analysis > Withdrawal strategy: the three Optimization Goals side by side, the strategy in use and
+/// Decisions > Withdrawal strategy: the three Optimization Goals side by side, the strategy in use and
 /// how it compares with the other candidates, and the withdrawals it makes each year.
 struct WithdrawalStrategyScreen: View {
     @Environment(Workspace.self) private var workspace

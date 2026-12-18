@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Analysis > CPP and OAS timing: one Spouse's grid of CPP start ages (rows) against OAS start ages
+/// Decisions > CPP and OAS timing: one Spouse's grid of CPP start ages (rows) against OAS start ages
 /// (columns), each cell the optimizer re-run at those ages and shown as a change against the plan's
 /// current ages. Picking a cell shows all three changes and can adopt its ages into the plan.
 struct TimingScreen: View {

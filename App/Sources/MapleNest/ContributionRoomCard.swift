@@ -183,8 +183,8 @@ struct RoomReminder: View {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
                 Text("It's \(String(thisYear)): update each Spouse's RRSP deduction limit and TFSA room from CRA My Account.")
                 Spacer(minLength: 8)
-                if workspace.screen != .household {
-                    Button("Update room") { workspace.screen = .household }
+                if workspace.screen != .saving {
+                    Button("Update room") { workspace.screen = .saving }
                         .buttonStyle(OutlineButtonStyle())
                 }
                 Button("Room is up to date") { workspace.plan.contributionRoomUpdated = CalendarDates.fromDate(.now) }
@@ -227,7 +227,7 @@ extension Workspace {
         )
     }
 
-    /// What the Household and accounts table shows under "Room this year" for one Account.
+    /// What the Accounts and property table shows under "Room this year" for one Account.
     func roomThisYear(for account: Account) -> String {
         switch account.type {
         case .rrsp:

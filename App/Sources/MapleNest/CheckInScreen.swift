@@ -68,7 +68,7 @@ struct CheckInScreen: View {
             return "InvestmentTracker hasn't been read yet, so there is nothing to compare."
         }
         if !workspace.plan.accounts.contains(where: { $0.tracker != nil }) {
-            return "Add your InvestmentTracker accounts to the plan on Household and accounts to start the check-in."
+            return "Add your InvestmentTracker accounts to the plan on Accounts and property to start the check-in."
         }
         return "No complete month in InvestmentTracker to compare yet."
     }

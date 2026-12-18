@@ -66,12 +66,13 @@ enum CashFlowSeries {
     }
 }
 
-/// Analysis > Cash flow: money in by source above the line, money out below, with a net line.
+/// Results > Cash flow: money in by source above the line, money out below, with a net line. A
+/// third view shows which Accounts each year's deposits land in.
 struct CashFlowScreen: View {
     @Environment(Workspace.self) private var workspace
     @State private var showing: Showing = .chart
 
-    enum Showing: Hashable { case chart, table }
+    enum Showing: Hashable { case chart, deposits, table }
 
     var body: some View {
         let projection = workspace.projection
@@ -81,7 +82,8 @@ struct CashFlowScreen: View {
                             lead: "Money in by source above the line, spending and tax below. Before retirement only savings show, because MapleNest never asks for salary.")
                 Spacer()
                 WhoFilter()
-                Segmented(options: [(Showing.chart, "Chart"), (Showing.table, "Table")], selection: $showing,
+                Segmented(options: [(Showing.chart, "Chart"), (Showing.deposits, "Deposits"), (Showing.table, "Table")],
+                          selection: $showing,
                           label: "Show as")
             }
             if workspace.owner != nil {
@@ -95,6 +97,8 @@ struct CashFlowScreen: View {
                     CashFlowChart(projection: projection)
                         .containerRelativeFrame(.vertical) { height, _ in max(380, height - 330) }
                 }
+            case .deposits:
+                DepositsCard()
             case .table:
                 CashFlowTable(projection: projection, owner: workspace.owner,
                               spouseNames: workspace.plan.spouses.map(\.name))
