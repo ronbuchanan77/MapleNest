@@ -18,7 +18,11 @@ struct WorkspaceView: View {
                     Group {
                         switch workspace.screen {
                         case .overview: OverviewScreen()
-                        case .household: HouseholdScreen()
+                        case .people: PeopleScreen()
+                        case .accounts: AccountsScreen()
+                        case .saving: SavingScreen()
+                        case .assumptions: AssumptionsScreen()
+                        case .yearByYear: YearByYearScreen()
                         case .spending: SpendingScreen()
                         case .benefits: BenefitsScreen()
                         case .netWorth: NetWorthScreen()
@@ -30,7 +34,6 @@ struct WorkspaceView: View {
                         case .thisYear: ThisYearScreen()
                         case .withdrawals: WithdrawalStrategyScreen()
                         case .timing: TimingScreen()
-                        default: PlaceholderScreen(screen: workspace.screen)
                         }
                     }
                     .padding(EdgeInsets(top: 22, leading: 24, bottom: 60, trailing: 24))

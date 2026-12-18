@@ -37,7 +37,7 @@ struct MapleNestApp: App {
         }
 
         Settings {
-            BackupsView()
+            SettingsView()
                 .environment(workspace)
         }
     }

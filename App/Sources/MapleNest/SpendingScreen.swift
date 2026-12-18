@@ -1,8 +1,8 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > Spending and goals: the Spending Phases, the One-time Events and where their money
-/// lands, the Spending Goals and the Legacy Target.
+/// Your plan > Spending and goals: the Spending Phases, the One-time Events, the Spending Goals and
+/// the Legacy Target. Where the money lands is a result, so it lives on Cash flow (UX review B6).
 struct SpendingScreen: View {
     @Environment(Workspace.self) private var workspace
 
@@ -14,7 +14,6 @@ struct SpendingScreen: View {
             )
             SpendingPhasesCard()
             OneTimeEventsCard()
-            DepositsCard()
             SpendingGoalsCard()
             LegacyCard()
         }
@@ -33,22 +32,13 @@ private struct OneTimeEventsCard: View {
             if events.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
-                    GridRow {
-                        header("Name")
-                        header("Date")
-                        header("In or out")
-                        header("Amount")
-                        header("Account")
-                        Text("")
-                    }
-                    .padding(.vertical, 8)
-                    Rectangle().fill(Theme.line2).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                VStack(spacing: 0) {
+                    Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(events.indices, id: \.self) { i in
                         if let row = workspace.oneTimeEvent(at: i) {
                             EventRow(event: row) { workspace.plan.oneTimeEvents.remove(at: i) }
                                 .padding(.vertical, 6)
-                            Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                            Rectangle().fill(Theme.line).frame(height: 1)
                         }
                     }
                 }
@@ -62,10 +52,6 @@ private struct OneTimeEventsCard: View {
             .buttonStyle(OutlineButtonStyle())
         }
     }
-
-    private func header(_ text: String) -> some View {
-        Text(text).fontWeight(.medium).foregroundStyle(Theme.ink2).font(.system(size: 13.5))
-    }
 }
 
 private struct EventRow: View {
@@ -73,27 +59,30 @@ private struct EventRow: View {
     @Binding var event: OneTimeEvent
     let remove: () -> Void
 
+    /// Name, when, money in or out, amount, account and remove on one line.
     var body: some View {
-        GridRow {
-            TextField("Name", text: $event.name).fieldBox(width: 220)
+        HStack(spacing: 8) {
+            TextField("Name", text: $event.name).fieldBox(width: 130)
             HStack(spacing: 6) {
                 RetirementPicker(label: "\(event.name) date set by", fixed: "On a date…", link: $event.dateRetirement)
                 if event.dateRetirement == nil {
                     DateField(label: "\(event.name) date", date: $event.date)
                 } else {
                     Text(CalendarDates.toDate(event.date).formatted(date: .abbreviated, time: .omitted))
+                        .font(.system(size: 13)).lineLimit(1)
                 }
             }
+            .fixedSize()
             QuietMenu(label: "\(event.name) money in or out",
                       options: [(OneTimeEvent.Direction.moneyIn, "Money in"), (.moneyOut, "Money out")],
                       selection: $event.direction)
-            MoneyField(label: "\(event.name) amount", value: $event.amount, width: 130)
+            MoneyField(label: "\(event.name) amount", value: $event.amount, width: 100)
             QuietMenu(label: "\(event.name) account",
                       options: [(String?.none, "Placed by MapleNest")]
                           + workspace.plan.accounts.map {
                               (Optional($0.name), "\($0.name) (\($0.owner), \($0.type.rawValue))")
                           },
-                      selection: $event.account, width: 260)
+                      selection: $event.account, width: 170)
             RemoveButton(label: "Remove \(event.name)", action: remove)
         }
     }
@@ -112,30 +101,19 @@ private struct SpendingPhasesCard: View {
             CardTitle(title: "Spending phases",
                       subtitle: "After tax, in today's dollars, keyed to the age \(reference) reaches each year (both ages included). Add as many as you like.")
             ForEach(plan.spendingPhaseIssues.indices, id: \.self) { i in
-                Label(plan.spendingPhaseIssues[i].description, systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(CheckInFormat.bad)
-                    .font(.system(size: 13))
-                    .padding(.bottom, 6)
+                issueRow(plan.spendingPhaseIssues[i], plan: plan)
             }
             if plan.spendingPhases.isEmpty {
                 Text("No spending phases yet, so the plan has nothing to fund.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
-                    GridRow {
-                        header("Phase")
-                        header("\(reference)'s age")
-                        header("After tax a year")
-                        header("Funded")
-                        Text("")
-                    }
-                    .padding(.vertical, 8)
-                    Rectangle().fill(Theme.line2).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                VStack(spacing: 0) {
+                    Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(plan.spendingPhases.indices, id: \.self) { i in
                         if let row = workspace.spendingPhase(at: i) {
                             PhaseRow(phase: row, status: PhaseStatus(phase: plan.spendingPhases[i], projection: projection),
                                      split: { split(at: i) }, remove: { workspace.plan.spendingPhases.remove(at: i) })
                                 .padding(.vertical, 6)
-                            Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                            Rectangle().fill(Theme.line).frame(height: 1)
                         }
                     }
                 }
@@ -170,8 +148,36 @@ private struct SpendingPhasesCard: View {
         workspace.plan.spendingPhases.insert(later, at: index + 1)
     }
 
-    private func header(_ text: String) -> some View {
-        Text(text).fontWeight(.medium).foregroundStyle(Theme.ink2).font(.system(size: 13.5))
+    /// A coverage problem in red; a gap after the last phase says what to do and offers the fix.
+    @ViewBuilder
+    private func issueRow(_ issue: SpendingPhaseIssue, plan: Plan) -> some View {
+        let last = plan.spendingPhases.indices.max { plan.spendingPhases[$0].toAge < plan.spendingPhases[$1].toAge }
+        HStack(spacing: 10) {
+            Label(message(for: issue), systemImage: "exclamationmark.triangle.fill")
+                .foregroundStyle(CheckInFormat.bad)
+                .font(.system(size: 13))
+            if case let .gap(from, to) = issue, let last,
+               plan.spendingPhases[last].toAge + 1 == from {
+                Button("Extend \(plan.spendingPhases[last].name) to \(to)") { extend(last, to: to) }
+                    .buttonStyle(OutlineButtonStyle())
+            }
+        }
+        .padding(.bottom, 6)
+    }
+
+    private func message(for issue: SpendingPhaseIssue) -> String {
+        switch issue {
+        case let .gap(from, to):
+            from == to ? "Age \(from) has no phase." : "Ages \(from) to \(to) have no phase."
+        case .overlap:
+            issue.description
+        }
+    }
+
+    /// Ends a phase at `age`, no longer following a retirement.
+    private func extend(_ index: Int, to age: Int) {
+        workspace.plan.spendingPhases[index].toRetirement = nil
+        workspace.plan.spendingPhases[index].toAge = age
     }
 }
 
@@ -194,34 +200,48 @@ private struct PhaseRow: View {
     let split: () -> Void
     let remove: () -> Void
 
+    /// Name, ages, yearly target, status and a row menu on one line.
     var body: some View {
-        GridRow {
-            TextField("Name", text: $phase.name).fieldBox(width: 160)
+        HStack(spacing: 10) {
+            TextField("Name", text: $phase.name).fieldBox(width: 130)
             HStack(spacing: 8) {
                 LinkedAgeField(label: "\(phase.name) from age", age: $phase.fromAge, link: $phase.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: phase.fromRetirement))
-                HStack(spacing: 6) {
-                    Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
-                    LinkedAgeField(label: "\(phase.name) to age", age: $phase.toAge, link: $phase.toRetirement,
-                                   range: phase.fromAge...max(phase.fromAge, 110),
-                                   caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
-                                                                            at: phase.toRetirement, until: true))
-                }
+                Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
+                LinkedAgeField(label: "\(phase.name) to age", age: $phase.toAge, link: $phase.toRetirement,
+                               range: phase.fromAge...max(phase.fromAge, 110),
+                               caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                        at: phase.toRetirement, until: true))
             }
-            MoneyField(label: "\(phase.name) after-tax target a year", value: $phase.yearlyTarget, width: 130)
+            .fixedSize()
+            HStack(spacing: 4) {
+                MoneyField(label: "\(phase.name) after-tax target a year", value: $phase.yearlyTarget, width: 100)
+                Text("a year").font(.system(size: 12.5)).foregroundStyle(Theme.ink3).fixedSize()
+            }
             if status.yearsShort == 0 {
-                Label("Fully funded", systemImage: "checkmark").foregroundStyle(CheckInFormat.good).font(.system(size: 13))
+                Label("Fully funded", systemImage: "checkmark").foregroundStyle(CheckInFormat.good)
+                    .font(.system(size: 13)).fixedSize()
             } else {
                 Text("Short in \(status.yearsShort) yr, up to \(Money.full(status.largestShortfall))")
-                    .foregroundStyle(CheckInFormat.bad).font(.system(size: 13)).monospacedDigit()
+                    .foregroundStyle(CheckInFormat.bad).font(.system(size: 13)).monospacedDigit().lineLimit(1)
             }
-            HStack(spacing: 2) {
-                Button("Split", action: split).buttonStyle(.plain).foregroundStyle(Theme.ink2)
-                    .disabled(phase.toAge <= phase.fromAge)
-                RemoveButton(label: "Remove \(phase.name)", action: remove)
+            Menu {
+                Button("Split in two", action: split).disabled(phase.toAge <= phase.fromAge)
+                Button("Remove", role: .destructive, action: remove)
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.ink3)
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
             }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .accessibilityLabel("\(phase.name) actions")
         }
     }
 }
@@ -240,21 +260,13 @@ private struct SpendingGoalsCard: View {
             if plan.spendingGoals.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
-                    GridRow {
-                        header("Goal")
-                        header("\(reference)'s age")
-                        header("How often")
-                        header("After tax")
-                        Text("")
-                    }
-                    .padding(.vertical, 8)
-                    Rectangle().fill(Theme.line2).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                VStack(spacing: 0) {
+                    Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(plan.spendingGoals.indices, id: \.self) { i in
                         if let row = workspace.spendingGoal(at: i) {
                             GoalRow(goal: row, firstSpendingAge: firstSpendingAge) { workspace.plan.spendingGoals.remove(at: i) }
                                 .padding(.vertical, 6)
-                            Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                            Rectangle().fill(Theme.line).frame(height: 1)
                         }
                     }
                 }
@@ -268,10 +280,6 @@ private struct SpendingGoalsCard: View {
             .buttonStyle(OutlineButtonStyle())
         }
     }
-
-    private func header(_ text: String) -> some View {
-        Text(text).fontWeight(.medium).foregroundStyle(Theme.ink2).font(.system(size: 13.5))
-    }
 }
 
 private struct GoalRow: View {
@@ -281,69 +289,77 @@ private struct GoalRow: View {
     let firstSpendingAge: Int?
     let remove: () -> Void
 
-    private var repeats: Binding<Bool> {
-        Binding(get: { goal.everyYears != nil }, set: { on in
-            if on {
-                goal.everyYears = goal.everyYears ?? 1
-                goal.toAge = max(goal.toAge, goal.fromAge + 9)
-            } else {
+    /// 0 is once, 1 is every year, 2 is every few years.
+    private var frequency: Binding<Int> {
+        Binding(get: {
+            switch goal.everyYears {
+            case nil: 0
+            case 1?: 1
+            default: 2
+            }
+        }, set: { choice in
+            switch choice {
+            case 0:
                 goal.everyYears = nil
                 goal.toRetirement = nil
                 goal.toAge = goal.fromAge
+            default:
+                if goal.everyYears == nil { goal.toAge = max(goal.toAge, goal.fromAge + 9) }
+                goal.everyYears = choice == 1 ? 1 : max(2, goal.everyYears ?? 2)
             }
         })
     }
 
     private var every: Binding<Int> {
-        Binding(get: { goal.everyYears ?? 1 }, set: { goal.everyYears = $0 })
+        Binding(get: { goal.everyYears ?? 2 }, set: { goal.everyYears = $0 })
     }
 
+    /// Name with its caption, ages as "60 to 75", how often, amount and remove on one line.
     var body: some View {
-        GridRow {
+        HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
-                TextField("Name", text: $goal.name).fieldBox(width: 140)
+                TextField("Name", text: $goal.name).fieldBox(width: 130)
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
                 if let first = firstSpendingAge, goal.ages.contains(where: { $0 < first }) {
                     Text("Before retirement at \(first) it is left out; add a one-time event instead.")
                         .font(.system(size: 12)).foregroundStyle(CheckInFormat.bad)
                 }
             }
+            .frame(width: 130, alignment: .leading)
             HStack(spacing: 8) {
                 LinkedAgeField(label: "\(goal.name) from age", age: $goal.fromAge, link: $goal.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: goal.fromRetirement))
                 if goal.everyYears != nil {
-                    HStack(spacing: 6) {
-                        Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
-                        LinkedAgeField(label: "\(goal.name) to age", age: $goal.toAge, link: $goal.toRetirement,
-                                       range: goal.fromAge...max(goal.fromAge, 110),
-                                       caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
-                                                                                at: goal.toRetirement, until: true))
-                    }
+                    Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
+                    LinkedAgeField(label: "\(goal.name) to age", age: $goal.toAge, link: $goal.toRetirement,
+                                   range: goal.fromAge...max(goal.fromAge, 110),
+                                   caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
+                                                                            at: goal.toRetirement, until: true))
                 }
             }
+            .fixedSize()
             HStack(spacing: 6) {
                 QuietMenu(label: "\(goal.name) how often",
-                          options: [(false, "Once"), (true, "Repeats")], selection: repeats)
-                if goal.everyYears != nil {
-                    Text("every").foregroundStyle(Theme.ink3).fixedSize()
-                    NumberStepper(label: "\(goal.name) every how many years", value: every, range: 1...30)
-                    Text(goal.everyYears == 1 ? "year" : "years").foregroundStyle(Theme.ink3).fixedSize()
+                          options: [(0, "Once"), (1, "Every year"), (2, "Every N years…")], selection: frequency)
+                if let n = goal.everyYears, n > 1 {
+                    NumberStepper(label: "\(goal.name) every how many years", value: every, range: 2...30)
+                    Text("years").foregroundStyle(Theme.ink3).fixedSize()
                 }
             }
+            .fixedSize()
             MoneyField(label: "\(goal.name) after-tax amount", value: $goal.amount, width: 100)
             RemoveButton(label: "Remove \(goal.name)", action: remove)
         }
     }
 
-    /// "Every 8 years from 62", "Ages 60 to 75" or "At 66", as in the prototype.
+    /// The caption under the name: "At 66", "16 times" or "Every 8 years, 3 times".
     private var summary: String {
-        guard let every = goal.everyYears else { return "At \(goal.fromAge)" }
-        let ages = goal.ages
-        let landing = ages.count == 1 ? "once, at \(goal.fromAge)" : "\(ages.count) times"
-        if every == 1 { return "Ages \(goal.fromAge) to \(goal.toAge), \(landing)" }
-        return "Every \(every) years from \(goal.fromAge), \(landing)"
+        guard let every = goal.everyYears else { return "Once, at \(goal.fromAge)" }
+        let count = goal.ages.count
+        let landing = count == 1 ? "once" : "\(count) times"
+        return every == 1 ? landing : "Every \(every) years, \(landing)"
     }
 }
 

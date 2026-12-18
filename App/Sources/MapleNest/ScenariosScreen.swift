@@ -2,7 +2,7 @@ import MapleNestEngine
 import MapleNestStore
 import SwiftUI
 
-/// Analysis > Scenarios: every plan's headline numbers side by side, each as a change against the
+/// Decisions > Scenarios: every plan's headline numbers side by side, each as a change against the
 /// baseline, and what each Scenario changes from it.
 struct ScenariosScreen: View {
     @Environment(Workspace.self) private var workspace
@@ -28,11 +28,13 @@ struct ScenariosScreen: View {
                               subtitle: "New scenario copies the plan on screen. Change any input in the copy, then come back here to compare it with the Base plan.")
                 }
             }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top),
-                                GridItem(.flexible(), spacing: 14, alignment: .top)],
-                      alignment: .leading, spacing: 14) {
-                ForEach(HeadlineMeasure.allCases, id: \.self) { measure in
-                    MeasureCard(measure: measure, rows: rows)
+            let measures = HeadlineMeasure.allCases
+            VStack(spacing: 14) {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(Array(measures.prefix(3)), id: \.self) { MeasureCard(measure: $0, rows: rows) }
+                }
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(Array(measures.dropFirst(3)), id: \.self) { MeasureCard(measure: $0, rows: rows) }
                 }
             }
             ChangesCard(rows: rows)
@@ -156,7 +158,7 @@ private struct MeasureCard: View {
                     if let change = values[i] {
                         let row = rows[i]
                         HStack(spacing: 10) {
-                            Text(row.name).lineLimit(1).frame(width: 150, alignment: .leading)
+                            Text(row.name).lineLimit(1).frame(minWidth: 60, maxWidth: 150, alignment: .leading)
                             GeometryReader { geometry in
                                 ZStack(alignment: .leading) {
                                     RoundedRectangle(cornerRadius: 4).fill(Theme.background)

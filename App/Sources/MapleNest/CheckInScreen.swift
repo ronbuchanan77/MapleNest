@@ -49,11 +49,7 @@ struct CheckInScreen: View {
                                    showsOwner: false)
                 }
             } else {
-                Card {
-                    Text(emptyText)
-                        .foregroundStyle(Theme.ink2)
-                        .frame(maxWidth: .infinity, minHeight: 160)
-                }
+                CheckInEmptyState(text: emptyText, needsFile: workspace.tracker.lastGoodRead == nil)
             }
         }
     }
@@ -68,9 +64,44 @@ struct CheckInScreen: View {
             return "InvestmentTracker hasn't been read yet, so there is nothing to compare."
         }
         if !workspace.plan.accounts.contains(where: { $0.tracker != nil }) {
-            return "Add your InvestmentTracker accounts to the plan on Household and accounts to start the check-in."
+            return "Add your InvestmentTracker accounts to the plan on Accounts and property to start the check-in."
         }
         return "No complete month in InvestmentTracker to compare yet."
+    }
+}
+
+/// The check-in before there is anything to compare: what it does and, when no ledger has been read,
+/// a button to choose InvestmentTracker's file.
+private struct CheckInEmptyState: View {
+    @Environment(Workspace.self) private var workspace
+    let text: String
+    let needsFile: Bool
+
+    var body: some View {
+        Card {
+            VStack(spacing: 10) {
+                Image(systemName: "checkmark.circle")
+                    .font(.system(size: 28))
+                    .foregroundStyle(Theme.ink3)
+                Text(needsFile ? "Check-in isn't set up yet" : "Nothing to compare yet")
+                    .font(.system(size: 15, weight: .semibold))
+                Text("Each month, the check-in compares your real balances from InvestmentTracker with the baseline plan and says whether you are on track.")
+                    .foregroundStyle(Theme.ink2)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 460)
+                Text(text)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.ink2)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 460)
+                if needsFile {
+                    Button("Choose InvestmentTracker file…") { workspace.chooseLedger() }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .padding(.top, 4)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 220)
+        }
     }
 }
 

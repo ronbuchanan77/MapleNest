@@ -1,7 +1,7 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > CPP, OAS and pensions: each Spouse's CPP Estimate and start age, OAS Start Age and
+/// Your plan > Income (CPP, OAS, pensions): each Spouse's CPP Estimate and start age, OAS Start Age and
 /// residence years, and an optional Workplace Pension, with the yearly amounts they give.
 struct BenefitsScreen: View {
     @Environment(Workspace.self) private var workspace
@@ -9,7 +9,7 @@ struct BenefitsScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(
-                title: "CPP, OAS and pensions",
+                title: "Income (CPP, OAS, pensions)",
                 lead: "Type the estimates from your Service Canada account. Start ages can be anywhere from 60 to 70 for CPP and 65 to 70 for OAS."
             )
             HStack(alignment: .top, spacing: 14) {
@@ -58,7 +58,17 @@ private struct BenefitsCard: View {
                     NumberStepper(label: "\(name)'s years of Canadian residence",
                                   value: $workspace.plan.spouses[index].oasResidenceYears, range: 0...60)
                 }
-                if spouse.workplacePension == nil {
+                // The pension block always takes four rows, so both spouses' columns line up.
+                let hasPension = spouse.workplacePension != nil
+                let pension = Binding<WorkplacePension>(
+                    get: { workspace.plan.spouses[index].workplacePension ?? WorkplacePension(yearlyAmount: 0, startAge: 65) },
+                    set: { workspace.plan.spouses[index].workplacePension = $0 })
+                if hasPension {
+                    GridRow {
+                        Text("Pension a year, before tax")
+                        MoneyField(label: "\(name)'s Workplace Pension a year", value: pension.yearlyAmount, width: 130)
+                    }
+                } else {
                     GridRow {
                         Text("Workplace pension")
                         Button("Add workplace pension") {
@@ -67,31 +77,36 @@ private struct BenefitsCard: View {
                         .buttonStyle(OutlineButtonStyle())
                     }
                 }
-                if spouse.workplacePension != nil {
-                    let pension = Binding(
-                        get: { workspace.plan.spouses[index].workplacePension ?? WorkplacePension(yearlyAmount: 0, startAge: 65) },
-                        set: { workspace.plan.spouses[index].workplacePension = $0 })
-                    GridRow {
-                        Text("Pension a year, before tax")
-                        MoneyField(label: "\(name)'s Workplace Pension a year", value: pension.yearlyAmount, width: 130)
-                    }
-                    GridRow {
-                        Text("Pension starts at")
-                        LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
-                                       link: pension.startRetirement, range: 50...75)
-                    }
-                    GridRow {
-                        Text("Increases")
-                        QuietMenu(label: "\(name)'s Workplace Pension rises with inflation",
-                                  options: [(false, "Fixed amount"), (true, "Rises with inflation")],
-                                  selection: pension.indexed)
-                    }
-                    GridRow {
-                        Text("")
-                        Button("Remove pension") { workspace.plan.spouses[index].workplacePension = nil }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(Theme.ink2)
-                    }
+                // These three rows stay in place (hidden) when only the other spouse has a pension, so the
+                // columns keep the same height; with no pension at all they are left out.
+                let anyPension = workspace.plan.spouses.contains { $0.workplacePension != nil }
+                if anyPension {
+                GridRow {
+                    Text("Pension starts at").opacity(hasPension ? 1 : 0)
+                    LinkedAgeField(label: "\(name)'s Workplace Pension start age", age: pension.startAge,
+                                   link: pension.startRetirement, range: 50...75)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
+                }
+                GridRow {
+                    Text("Increases").opacity(hasPension ? 1 : 0)
+                    QuietMenu(label: "\(name)'s Workplace Pension rises with inflation",
+                              options: [(false, "Fixed amount"), (true, "Rises with inflation")],
+                              selection: pension.indexed)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
+                }
+                GridRow {
+                    Text("")
+                    Button("Remove pension") { workspace.plan.spouses[index].workplacePension = nil }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.ink2)
+                        .opacity(hasPension ? 1 : 0)
+                        .allowsHitTesting(hasPension)
+                        .accessibilityHidden(!hasPension)
+                }
                 }
             }
             Rectangle().fill(Theme.line).frame(height: 1).padding(.vertical, 12)

@@ -1,7 +1,83 @@
 import MapleNestStore
+import MapleNestTracker
 import SwiftUI
 
-/// The Settings window: the Backup folder and the history of Backups, each with Restore (ADR 0004).
+/// The Settings window: a Backups tab and an InvestmentTracker file tab.
+struct SettingsView: View {
+    var body: some View {
+        TabView {
+            BackupsView()
+                .tabItem { Label("Backups", systemImage: "externaldrive") }
+            LedgerSettingsView()
+                .tabItem { Label("InvestmentTracker file", systemImage: "doc.text") }
+        }
+        .frame(width: 608)
+    }
+}
+
+/// The InvestmentTracker file tab: where the ledger is, when it was last read, and how to change it.
+private struct LedgerSettingsView: View {
+    @Environment(Workspace.self) private var workspace
+
+    var body: some View {
+        let tracker = workspace.tracker
+        let path = TrackerLedgerLocation().ledgerURL?.path
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("InvestmentTracker file")
+                    .font(.system(size: 24, weight: .semibold))
+                    .tracking(-0.4)
+                Text("MapleNest reads your monthly balances from InvestmentTracker's ledger for the Monthly check-in. It only reads the file and never changes it.")
+                    .foregroundStyle(Theme.ink2)
+            }
+
+            Card {
+                HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Ledger file").font(.system(size: 14, weight: .semibold))
+                        if let path {
+                            Text(path)
+                                .font(.system(size: 12.5))
+                                .foregroundStyle(Theme.ink2)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .help(path)
+                        } else {
+                            Text("Not found yet. Choose the ledger file so the check-in can read it.")
+                                .font(.system(size: 12.5))
+                                .foregroundStyle(Theme.ink2)
+                        }
+                        if let readAt = tracker.readAt {
+                            Text("Last read \(readAt.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
+                                .font(.system(size: 12.5))
+                                .foregroundStyle(Theme.ink2)
+                        } else {
+                            Text("Not read yet")
+                                .font(.system(size: 12.5))
+                                .foregroundStyle(Theme.ink3)
+                        }
+                    }
+                    Spacer()
+                    Button("Choose file…") { workspace.chooseLedger() }
+                        .buttonStyle(OutlineButtonStyle())
+                    Button("Read again") { workspace.refreshTracker() }
+                        .buttonStyle(OutlineButtonStyle())
+                }
+            }
+
+            if let problem = tracker.problem {
+                Text(PlainProblem.tracker(problem).text).foregroundStyle(.red).help(problem)
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Theme.background)
+        .foregroundStyle(Theme.ink)
+        .font(.system(size: 14))
+    }
+}
+
+/// The Backups tab: the Backup folder and the history of Backups, each with Restore (ADR 0004).
 struct BackupsView: View {
     @Environment(Workspace.self) private var workspace
 
@@ -69,7 +145,7 @@ struct BackupsView: View {
             }
         }
         .padding(24)
-        .frame(width: 560)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(Theme.background)
         .foregroundStyle(Theme.ink)
         .font(.system(size: 14))

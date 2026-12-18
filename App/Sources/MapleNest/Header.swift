@@ -165,6 +165,10 @@ private struct HeadlineStrip: View {
                         Text(Money.short(projection.lifetimeTotals(for: nil).tax))
                             .font(.system(size: 19, weight: .semibold))
                             .monospacedDigit()
+                    } else if labels[i] == "Check-in" {
+                        Text("Not set up")
+                            .font(.system(size: 19, weight: .semibold))
+                            .foregroundStyle(Theme.ink3)
                     } else {
                         Text("—")
                             .font(.system(size: 19, weight: .semibold))

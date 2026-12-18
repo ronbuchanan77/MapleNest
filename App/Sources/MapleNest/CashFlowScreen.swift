@@ -3,20 +3,21 @@ import SwiftUI
 
 /// The Cash Flow chart's series, grouped as in the prototype: benefits, withdrawals by Account Type,
 /// One-time Events and savings in; spending, Spending Goals, Mortgage, tax and One-time Events out.
+/// Money out uses quiet but distinct tones (slate, plum, teal, brown) and short names so the legend fits one line.
 enum CashFlowSeries {
     static let savings = ChartSeries(name: "Savings", color: Color(hex: 0x9DC8F7))
     static let cpp = ChartSeries(name: "CPP", color: Theme.series[0])
     static let oas = ChartSeries(name: "OAS", color: Theme.series[1])
-    static let pension = ChartSeries(name: "Workplace pensions", color: Theme.series[5])
-    static let registered = ChartSeries(name: "From RRSP and RRIF", color: Theme.series[2])
-    static let tfsa = ChartSeries(name: "From TFSA", color: Theme.series[3])
-    static let nonRegistered = ChartSeries(name: "From non-registered", color: Theme.series[4])
-    static let eventIn = ChartSeries(name: "One-time money in", color: Theme.series[6])
-    static let spending = ChartSeries(name: "Spending", color: Color(hex: 0x5D6779))
-    static let goals = ChartSeries(name: "Goals", color: Color(hex: 0x7E8799))
-    static let mortgage = ChartSeries(name: "Mortgage", color: Color(hex: 0xB0B7C6))
-    static let tax = ChartSeries(name: "Tax", color: Color(hex: 0x2B3445))
-    static let eventOut = ChartSeries(name: "One-time money out", color: Color(hex: 0x9AA3B5))
+    static let pension = ChartSeries(name: "Pensions", color: Theme.series[5])
+    static let registered = ChartSeries(name: "RRSP and RRIF", color: Theme.series[2])
+    static let tfsa = ChartSeries(name: "TFSA", color: Theme.series[3])
+    static let nonRegistered = ChartSeries(name: "Non-registered", color: Theme.series[4])
+    static let eventIn = ChartSeries(name: "One-time in", color: Theme.series[6])
+    static let spending = ChartSeries(name: "Spending", color: Color(hex: 0x5B7088))
+    static let goals = ChartSeries(name: "Goals", color: Color(hex: 0x8A6B8F))
+    static let mortgage = ChartSeries(name: "Mortgage", color: Color(hex: 0x5F9591))
+    static let tax = ChartSeries(name: "Tax", color: Color(hex: 0x8F6F52))
+    static let eventOut = ChartSeries(name: "One-time out", color: Color(hex: 0xA7ADBA))
 
     static let moneyIn = [savings, cpp, oas, pension, registered, tfsa, nonRegistered, eventIn]
     static let moneyOut = [spending, goals, mortgage, tax, eventOut]
@@ -66,12 +67,13 @@ enum CashFlowSeries {
     }
 }
 
-/// Analysis > Cash flow: money in by source above the line, money out below, with a net line.
+/// Results > Cash flow: money in by source above the line, money out below, with a net line. A
+/// third view shows which Accounts each year's deposits land in.
 struct CashFlowScreen: View {
     @Environment(Workspace.self) private var workspace
     @State private var showing: Showing = .chart
 
-    enum Showing: Hashable { case chart, table }
+    enum Showing: Hashable { case chart, deposits, table }
 
     var body: some View {
         let projection = workspace.projection
@@ -81,7 +83,8 @@ struct CashFlowScreen: View {
                             lead: "Money in by source above the line, spending and tax below. Before retirement only savings show, because MapleNest never asks for salary.")
                 Spacer()
                 WhoFilter()
-                Segmented(options: [(Showing.chart, "Chart"), (Showing.table, "Table")], selection: $showing,
+                Segmented(options: [(Showing.chart, "Chart"), (Showing.deposits, "Deposits"), (Showing.table, "Table")],
+                          selection: $showing,
                           label: "Show as")
             }
             if workspace.owner != nil {
@@ -95,6 +98,8 @@ struct CashFlowScreen: View {
                     CashFlowChart(projection: projection)
                         .containerRelativeFrame(.vertical) { height, _ in max(380, height - 330) }
                 }
+            case .deposits:
+                DepositsCard()
             case .table:
                 CashFlowTable(projection: projection, owner: workspace.owner,
                               spouseNames: workspace.plan.spouses.map(\.name))

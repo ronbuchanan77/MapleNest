@@ -16,7 +16,7 @@ enum DepositColors {
     }
 }
 
-/// Spending and goals: which Accounts the money coming in lands in each year, as stacked bars by
+/// Cash flow > Deposits: which Accounts the money coming in lands in each year, as stacked bars by
 /// Account. Click a year to list, under the chart, where each deposit went and why it was split.
 /// The detail stays in the card because the Year Detail panel would squeeze this screen's tables.
 struct DepositsCard: View {
@@ -45,8 +45,7 @@ struct DepositsCard: View {
                               : "Every deposit by Account: savings, reinvested refunds, incoming One-time Events and any surplus saved in retirement, placed in the Allocation order within Contribution Room.")
                 }
                 Spacer()
-                WhoFilter()
-                Segmented(options: [(DepositFilter.all, "All deposits"), (DepositFilter.oneTimeEvents, "One-time Events only")],
+                Segmented(options: [(DepositFilter.all, "All deposits"), (DepositFilter.oneTimeEvents, "One-time events only")],
                           selection: $filter, label: "Deposits shown")
             }
             if anything {

@@ -50,20 +50,10 @@ private struct RoomRow: View {
             MoneyField(label: "\(spouse)'s RRSP deduction limit", value: $room.rrspDeductionLimit)
             MoneyField(label: "\(spouse)'s TFSA room", value: $room.tfsaRoom)
             MoneyField(label: "\(spouse)'s new RRSP room a year", value: $room.newRRSPRoomPerYear)
-            HStack(spacing: 8) {
-                Toggle("Applies", isOn: Binding(
-                    get: { room.fhsaRoom != nil },
-                    set: { room.fhsaRoom = $0 ? (room.fhsaRoom ?? 8_000) : nil }
-                ))
-                .toggleStyle(.checkbox)
-                .font(.system(size: 12.5))
-                .foregroundStyle(Theme.ink2)
-                .help("Only if \(spouse) can open or has an FHSA")
-                if room.fhsaRoom != nil {
-                    MoneyField(label: "\(spouse)'s FHSA room",
-                               value: Binding(get: { room.fhsaRoom ?? 0 }, set: { room.fhsaRoom = $0 }), width: 96)
-                }
-            }
+            // An empty FHSA room means none: nil in the plan, so the engine skips the FHSA.
+            MoneyField(label: "\(spouse)'s FHSA room", value: Binding(
+                get: { room.fhsaRoom ?? 0 },
+                set: { room.fhsaRoom = $0 > 0 ? $0 : nil }))
             MarginalRatePicker(spouse: spouse, rate: $room.marginalRate)
         }
     }
@@ -87,8 +77,8 @@ private struct MarginalRatePicker: View {
     }
 
     private func label(_ r: MarginalRate) -> String {
-        let range = r.to.map { "\(Money.full(r.from)) to \(Money.full($0))" } ?? "over \(Money.full(r.from))"
-        return "\(percent(r.rate)), income \(range)"
+        let range = r.to.map { "\(Money.short(r.from))–\(Money.short($0))" } ?? "over \(Money.short(r.from))"
+        return "\(percent(r.rate)) (income \(range))"
     }
 
     private func percent(_ rate: Double) -> String {
@@ -108,6 +98,11 @@ struct AllocationOrderCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(order.enumerated()), id: \.element) { i, type in
                     HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "line.3.horizontal")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Theme.ink3)
+                            .frame(width: 16, height: 18)
+                            .help("Drag to reorder")
                         Text("\(i + 1)")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Theme.ink3)
@@ -125,6 +120,13 @@ struct AllocationOrderCard: View {
                         }
                     }
                     .padding(.vertical, 8)
+                    .contentShape(Rectangle())
+                    .draggable(type.rawValue)
+                    .dropDestination(for: String.self) { items, _ in
+                        guard let name = items.first, let moved = AccountType(rawValue: name) else { return false }
+                        moveType(moved, to: i)
+                        return true
+                    }
                     if i < order.count - 1 { Rectangle().fill(Theme.line).frame(height: 1) }
                 }
             }
@@ -136,6 +138,15 @@ struct AllocationOrderCard: View {
         }
     }
 
+    /// Drops a dragged type into another type's place; the types in between shift by one.
+    private func moveType(_ type: AccountType, to target: Int) {
+        var order = workspace.plan.allocationOrder
+        guard let from = order.firstIndex(of: type), order.indices.contains(target), from != target else { return }
+        order.remove(at: from)
+        order.insert(type, at: target)
+        workspace.plan.allocationOrder = order
+    }
+
     private func move(_ i: Int, by step: Int) {
         var order = workspace.plan.allocationOrder
         let j = i + step
@@ -144,18 +155,23 @@ struct AllocationOrderCard: View {
         workspace.plan.allocationOrder = order
     }
 
+    /// An arrow that moves a type one place; where it can't move, an empty space keeps the rows aligned.
+    @ViewBuilder
     private func moveButton(_ symbol: String, _ label: String, disabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(disabled ? Theme.line2 : Theme.ink2)
-                .frame(width: 26, height: 26)
-                .contentShape(Rectangle())
+        if disabled {
+            Color.clear.frame(width: 26, height: 26)
+        } else {
+            Button(action: action) {
+                Image(systemName: symbol)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Theme.ink2)
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(label)
+            .accessibilityLabel(label)
         }
-        .buttonStyle(.plain)
-        .disabled(disabled)
-        .help(label)
-        .accessibilityLabel(label)
     }
 
     /// Why each type sits where it does in the default order.
@@ -183,8 +199,8 @@ struct RoomReminder: View {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
                 Text("It's \(String(thisYear)): update each Spouse's RRSP deduction limit and TFSA room from CRA My Account.")
                 Spacer(minLength: 8)
-                if workspace.screen != .household {
-                    Button("Update room") { workspace.screen = .household }
+                if workspace.screen != .saving {
+                    Button("Update room") { workspace.screen = .saving }
                         .buttonStyle(OutlineButtonStyle())
                 }
                 Button("Room is up to date") { workspace.plan.contributionRoomUpdated = CalendarDates.fromDate(.now) }
@@ -227,7 +243,7 @@ extension Workspace {
         )
     }
 
-    /// What the Household and accounts table shows under "Room this year" for one Account.
+    /// What the Accounts and property table shows under "Room this year" for one Account.
     func roomThisYear(for account: Account) -> String {
         switch account.type {
         case .rrsp:

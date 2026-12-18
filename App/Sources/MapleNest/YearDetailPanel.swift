@@ -94,7 +94,9 @@ struct YearDetailPanel: View {
     private func details(_ year: ProjectionYear) -> some View {
         let owner = workspace.owner
         let household = owner == nil
-        let balances = year.balances.filter { household || $0.owner == owner }
+        let owned = year.balances.filter { household || $0.owner == owner }
+        let balances = owned.filter { $0.amount.magnitude >= 0.5 }
+        let emptyCount = owned.count - balances.count
         let flow = year.cashFlow.owned(by: owner)
         let taxLines = year.taxLines(for: owner)
         let names = year.balances.map(\.accountName)
@@ -104,6 +106,13 @@ struct YearDetailPanel: View {
                 let index = names.firstIndex(of: balance.accountName) ?? 0
                 line(balance.accountName, balance.amount, color: Theme.series[index % Theme.series.count],
                      detail: "\(balance.owner) · \(balance.type.rawValue)")
+            }
+            if emptyCount > 0 {
+                GridRow {
+                    Text(emptyCount == 1 ? "1 account empty" : "\(emptyCount) accounts empty")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.ink3)
+                }
             }
             if year.homeValue > 0 {
                 line(PropertySeries.home.name, year.homeValue(owner: owner), color: PropertySeries.home.color)
@@ -174,6 +183,7 @@ private struct Pill: View {
             .foregroundStyle(color)
             .padding(.horizontal, 10)
             .padding(.vertical, 3)
+            .fixedSize(horizontal: false, vertical: true)
             .background(background, in: Capsule())
     }
 }
