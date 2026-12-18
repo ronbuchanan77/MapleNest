@@ -29,22 +29,14 @@ private struct ContributionsCard: View {
             if contributions.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
-                    GridRow {
-                        header("Name")
-                        header("Amount")
-                        header("Yearly increase")
-                        header("When")
-                        Text("")
-                    }
-                    .padding(.vertical, 8)
-                    Rectangle().fill(Theme.line2).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                VStack(alignment: .leading, spacing: 0) {
+                    Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(contributions.indices, id: \.self) { i in
                         if let row = workspace.contribution(at: i) {
                             ContributionRow(contribution: row, split: { workspace.plan.splitContribution(at: i) },
                                             remove: { workspace.plan.recurringContributions.remove(at: i) })
-                                .padding(.vertical, 6)
-                            Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal)
+                                .padding(.vertical, 8)
+                            Rectangle().fill(Theme.line).frame(height: 1)
                         }
                     }
                 }
@@ -58,12 +50,9 @@ private struct ContributionsCard: View {
             .buttonStyle(OutlineButtonStyle())
         }
     }
-
-    private func header(_ text: String) -> some View {
-        Text(text).fontWeight(.medium).foregroundStyle(Theme.ink2).font(.system(size: 13.5))
-    }
 }
 
+/// One saving entry on one line: name, amount, yearly increase, dates and a ⋯ menu.
 private struct ContributionRow: View {
     @Environment(Workspace.self) private var workspace
     @Binding var contribution: RecurringContribution
@@ -71,26 +60,36 @@ private struct ContributionRow: View {
     let remove: () -> Void
 
     var body: some View {
-        GridRow {
-            TextField("Name", text: $contribution.name).fieldBox(width: 160)
-            HStack(spacing: 6) {
-                MoneyField(label: "\(contribution.name) amount", value: $contribution.amount)
-                QuietMenu(label: "\(contribution.name) how often",
-                          options: [(RecurringContribution.Frequency.monthly, "a month"), (.yearly, "a year")],
-                          selection: $contribution.frequency)
-            }
+        HStack(spacing: 10) {
+            TextField("Name", text: $contribution.name)
+                .fieldBox()
+                .frame(minWidth: 110, maxWidth: .infinity)
+            MoneyField(label: "\(contribution.name) amount", value: $contribution.amount)
+            QuietMenu(label: "\(contribution.name) how often",
+                      options: [(RecurringContribution.Frequency.monthly, "a month"), (.yearly, "a year")],
+                      selection: $contribution.frequency)
+            Text("rises").foregroundStyle(Theme.ink3)
             PercentField(label: "\(contribution.name) yearly increase", value: $contribution.yearlyIncrease)
-            HStack(spacing: 12) {
-                startField
-                endField
-            }
-            .fixedSize()
-            HStack(spacing: 2) {
-                Button("Split", action: split).buttonStyle(.plain).foregroundStyle(Theme.ink2)
+            Text("/yr").foregroundStyle(Theme.ink3)
+            startField
+            endField
+            Menu {
+                Button("Split", action: split)
                     .disabled((workspace.plan.savingYears(of: contribution)?.count ?? 0) < 2)
-                RemoveButton(label: "Remove \(contribution.name)", action: remove)
+                Button("Remove", role: .destructive, action: remove)
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.ink2)
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
             }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .accessibilityLabel("More for \(contribution.name)")
         }
+        .font(.system(size: 13.5))
     }
 
     private enum Start: Hashable {
@@ -100,7 +99,7 @@ private struct ContributionRow: View {
 
     private var startField: some View {
         HStack(spacing: 6) {
-            Text("from").foregroundStyle(Theme.ink3)
+            Text("From").foregroundStyle(Theme.ink3)
             QuietMenu(label: "\(contribution.name) start set by",
                       options: [(Start.now, "Now"), (Start.date, "On a date…")]
                           + workspace.plan.spouses.map(\.name).map { (Start.retires($0), "When \($0) retires") },
@@ -116,7 +115,7 @@ private struct ContributionRow: View {
     /// "X retires" also makes X the Spouse saving it; with no end of its own, that is when it stops.
     private var endField: some View {
         HStack(spacing: 6) {
-            Text("until").foregroundStyle(Theme.ink3)
+            Text("to").foregroundStyle(Theme.ink3)
             RetirementPicker(label: "\(contribution.name) end set by", fixed: "On a date…", link: endChoice)
             if let end = contribution.end {
                 dateValue("\(contribution.name) end date",

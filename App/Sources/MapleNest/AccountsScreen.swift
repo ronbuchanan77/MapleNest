@@ -32,24 +32,22 @@ struct ExpectedReturnField: View {
         if workspace.plan.accounts.indices.contains(accountIndex) {
             let account = workspace.plan.accounts[accountIndex]
             HStack(spacing: 8) {
-                if account.usesDefaultReturn {
-                    Text(account.expectedReturn.formatted(.percent.precision(.fractionLength(0...2))))
-                        .foregroundStyle(Theme.ink2)
-                } else {
-                    PercentField(label: "\(account.name) Expected Return",
-                                 value: $workspace.plan.accounts[accountIndex].expectedReturn)
-                }
-                Toggle("Default", isOn: Binding(
+                QuietMenu(label: "\(account.name) Expected Return",
+                          options: [(true, "Default \(percent(workspace.plan.defaultReturn))"), (false, "Custom…")],
+                          selection: Binding(
                     get: { account.usesDefaultReturn },
                     set: { workspace.plan.setUsesDefaultReturn($0, forAccountAt: accountIndex) }
                 ))
-                .toggleStyle(.checkbox)
-                .fixedSize()
-                .font(.system(size: 12.5))
-                .foregroundStyle(Theme.ink2)
-                .help("Follow the plan-wide default return")
+                .help("Follow the plan-wide default return, or type one for this account")
+                if !account.usesDefaultReturn {
+                    PercentField(label: "\(account.name) Expected Return",
+                                 value: $workspace.plan.accounts[accountIndex].expectedReturn)
+                }
             }
         }
     }
-}
 
+    private func percent(_ rate: Double) -> String {
+        rate.formatted(.percent.precision(.fractionLength(0...2)))
+    }
+}

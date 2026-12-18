@@ -9,7 +9,9 @@ struct PeopleScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(title: "People", lead: "Who the plan is for: names, birth dates and when each person retires.")
             HStack(alignment: .top, spacing: 14) {
-                ForEach(workspace.plan.spouses.indices, id: \.self) { SpouseCard(index: $0) }
+                ForEach(workspace.plan.spouses.indices, id: \.self) {
+                    SpouseCard(index: $0).frame(maxHeight: .infinity, alignment: .top)
+                }
                 if workspace.plan.spouses.count == 1 {
                     Button("Add spouse") { workspace.addSpouse() }
                         .buttonStyle(OutlineButtonStyle())
@@ -38,42 +40,43 @@ private struct SpouseCard: View {
             get: { workspace.plan.spouses.indices.contains(index) ? workspace.plan.spouses[index] : spouse },
             set: { if workspace.plan.spouses.indices.contains(index) { workspace.plan.spouses[index] = $0 } })
         return Card {
-            CardTitle(title: spouse.name, subtitle: "Age \(spouse.age(on: .now)) today")
+            titleRow(spouse)
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                 GridRow {
                     Text("Name")
                     NameField(name: spouse.name) { workspace.renameSpouse(spouse.name, to: $0) }
-                        .gridColumnAlignment(.trailing)
                 }
                 GridRow {
                     Text("Born")
-                    DateField(label: "\(spouse.name)'s birth date", date: Binding(
-                        get: { spouse.birthDate },
-                        set: { binding.wrappedValue.changeBirthDate(to: $0) }))
+                    VStack(alignment: .leading, spacing: 2) {
+                        DateField(label: "\(spouse.name)'s birth date", date: Binding(
+                            get: { spouse.birthDate },
+                            set: { binding.wrappedValue.changeBirthDate(to: $0) }))
+                        caption(Self.longDate(spouse.birthDate))
+                    }
                 }
                 GridRow {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Retires at")
-                        Text("on \(CalendarDates.toDate(spouse.retirementDate).formatted(date: .abbreviated, time: .omitted))")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Theme.ink3)
-                    }
-                    HStack(spacing: 6) {
-                        NumberStepper(label: "\(spouse.name)'s retirement age, years", value: Binding(
-                            get: { spouse.retirementAge.years },
-                            set: { years in
-                                let person = binding.wrappedValue
-                                binding.wrappedValue.retirementDate =
-                                    person.retirementDate(atAge: years, inMonth: person.retirementDate.month)
-                            }), range: 30...90, unit: "yr")
-                        QuietMenu(label: "\(spouse.name)'s retirement month",
-                                  options: (1...12).map { ($0, monthNames[$0 - 1]) }, selection: Binding(
-                            get: { spouse.retirementDate.month },
-                            set: { month in
-                                let person = binding.wrappedValue
-                                binding.wrappedValue.retirementDate =
-                                    person.retirementDate(atAge: person.retirementAge.years, inMonth: month)
-                            }))
+                    Text("Retires at")
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 8) {
+                            NumberStepper(label: "\(spouse.name)'s retirement age, years", value: Binding(
+                                get: { spouse.retirementAge.years },
+                                set: { years in
+                                    let person = binding.wrappedValue
+                                    binding.wrappedValue.retirementDate =
+                                        person.retirementDate(atAge: years, inMonth: person.retirementDate.month)
+                                }), range: 30...90)
+                            Text("in").foregroundStyle(Theme.ink3)
+                            QuietMenu(label: "\(spouse.name)'s retirement month",
+                                      options: (1...12).map { ($0, monthNames[$0 - 1]) }, selection: Binding(
+                                get: { spouse.retirementDate.month },
+                                set: { month in
+                                    let person = binding.wrappedValue
+                                    binding.wrappedValue.retirementDate =
+                                        person.retirementDate(atAge: person.retirementAge.years, inMonth: month)
+                                }))
+                        }
+                        caption(Self.longDate(spouse.retirementDate))
                     }
                 }
                 GridRow {
@@ -82,17 +85,51 @@ private struct SpouseCard: View {
                                   value: binding.planEndAge, range: 80...110)
                 }
             }
+        }
+    }
+
+    /// The Spouse's name and age, with Remove spouse in a ⋯ menu on the second Spouse's card.
+    private func titleRow(_ spouse: Spouse) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(spouse.name).font(.system(size: 14, weight: .semibold))
+                Text("Age \(spouse.age(on: .now)) today")
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(Theme.ink2)
+            }
+            Spacer(minLength: 8)
             if index > 0 {
-                Button("Remove spouse") { confirmingRemoval = true }
-                    .buttonStyle(OutlineButtonStyle())
-                    .padding(.top, 10)
-                    .confirmationDialog("Remove \(spouse.name) from the plan?", isPresented: $confirmingRemoval) {
-                        Button("Remove \(spouse.name)", role: .destructive) { workspace.removeSpouse() }
-                    } message: {
-                        Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name), Spousal RRSPs become RRSPs, and their dates, benefits and Contribution Room are deleted. This applies to every Scenario.")
-                    }
+                Menu {
+                    Button("Remove spouse", role: .destructive) { confirmingRemoval = true }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.ink2)
+                        .frame(width: 26, height: 26)
+                        .contentShape(Rectangle())
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .accessibilityLabel("More for \(spouse.name)")
+                .confirmationDialog("Remove \(spouse.name) from the plan?", isPresented: $confirmingRemoval) {
+                    Button("Remove \(spouse.name)", role: .destructive) { workspace.removeSpouse() }
+                } message: {
+                    Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name), Spousal RRSPs become RRSPs, and their dates, benefits and Contribution Room are deleted. This applies to every Scenario.")
+                }
             }
         }
+        .frame(minHeight: 36)
+        .padding(.bottom, 10)
+    }
+
+    private func caption(_ text: String) -> some View {
+        Text(text).font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
+    }
+
+    /// "March 15, 1972".
+    private static func longDate(_ date: CalendarDate) -> String {
+        CalendarDates.toDate(date).formatted(.dateTime.month(.wide).day().year())
     }
 }
 

@@ -107,6 +107,8 @@ struct Notice<Content: View>: View {
 /// The plan's Accounts. Owner and Account Type stay editable, so a mapping can be corrected any time.
 private struct MappedAccountsTable: View {
     @Environment(Workspace.self) private var workspace
+    /// The row under the pointer, whose delete control shows.
+    @State private var hoveredRow: Int?
 
     var body: some View {
         @Bindable var workspace = workspace
@@ -118,7 +120,8 @@ private struct MappedAccountsTable: View {
                 HeaderCell("Owner")
                 HeaderCell("Type")
                 HeaderCell("Balance").gridColumnAlignment(.trailing)
-                HeaderCell("Expected return").gridColumnAlignment(.trailing)
+                HeaderCell("Expected return")
+                HeaderCell("Cost base").gridColumnAlignment(.trailing)
                 HeaderCell("Room this year").gridColumnAlignment(.trailing)
                 HeaderCell("")
             }
@@ -128,7 +131,9 @@ private struct MappedAccountsTable: View {
                     let account = accounts[i]
                     AccountNameField(name: account.name)
                         .id("name \(account.name)")
+                        .onHover { hover($0, row: i) }
                     AccountSource(account: account)
+                        .onHover { hover($0, row: i) }
                     // Guarded, because a deleted row's controls can still be read once.
                     OwnerPicker(spouses: workspace.plan.spouses.map(\.name), selection: Binding(
                         get: { account.owner },
@@ -141,17 +146,22 @@ private struct MappedAccountsTable: View {
                         set: { workspace.setBalance($0, ofAccount: account.name) }))
                         .id("balance \(account.name)")
                     ExpectedReturnField(accountIndex: i)
+                        .onHover { hover($0, row: i) }
                     if accounts[i].type == .nonRegistered {
                         CostBaseField(accountIndex: i)
                     } else {
-                        Text(workspace.roomThisYear(for: accounts[i]))
-                            .monospacedDigit()
-                            .foregroundStyle([.rrif, .lira, .lif].contains(accounts[i].type) ? Theme.ink3 : Theme.ink)
+                        Text("")
                     }
+                    Text(workspace.roomThisYear(for: accounts[i]))
+                        .monospacedDigit()
+                        .foregroundStyle([.rrif, .lira, .lif].contains(accounts[i].type) ? Theme.ink3 : Theme.ink)
+                        .onHover { hover($0, row: i) }
                     Button { workspace.removeAccount(named: account.name) } label: { Image(systemName: "trash") }
                         .buttonStyle(.borderless)
                         .help("Delete this account")
                         .accessibilityLabel("Delete \(account.name)")
+                        .opacity(hoveredRow == i ? 1 : 0)
+                        .onHover { hover($0, row: i) }
                 }
                 .padding(.vertical, 6)
                 Divider().gridCellUnsizedAxes(.horizontal).overlay(Theme.line)
@@ -165,11 +175,21 @@ private struct MappedAccountsTable: View {
                 Text("")
                 Text("")
                 Text("")
+                Text("")
             }
             .fontWeight(.semibold)
             .padding(.vertical, 8)
         }
         .font(.system(size: 13.5))
+    }
+
+    /// Tracks which row the pointer is over, so only that row shows its delete control.
+    private func hover(_ inside: Bool, row: Int) {
+        if inside {
+            hoveredRow = row
+        } else if hoveredRow == row {
+            hoveredRow = nil
+        }
     }
 }
 
@@ -183,7 +203,8 @@ private struct AccountNameField: View {
     var body: some View {
         TextField("Account name", text: $draft)
             .focused($focused)
-            .fieldBox(width: 160)
+            .fieldBox()
+            .frame(minWidth: 200, maxWidth: .infinity)
             .onAppear { draft = name }
             .onSubmit(commit)
             .onChange(of: focused) { if !focused { commit() } }
@@ -217,8 +238,8 @@ private struct AccountSource: View {
     }
 }
 
-/// A Non-registered Account has no room; in its place, its Cost Base, the part of the balance that is
-/// not taxable when withdrawn. Until Alex types one, it shows the balance (no gain yet).
+/// A Non-registered Account's Cost Base, the part of the balance that is not taxable when withdrawn.
+/// Until Alex types one, it shows the balance (no gain yet).
 private struct CostBaseField: View {
     @Environment(Workspace.self) private var workspace
     let accountIndex: Int
@@ -226,13 +247,10 @@ private struct CostBaseField: View {
     var body: some View {
         if workspace.plan.accounts.indices.contains(accountIndex) {
             let account = workspace.plan.accounts[accountIndex]
-            HStack(spacing: 6) {
-                Text("Cost base").foregroundStyle(Theme.ink3)
-                MoneyField(label: "\(account.name) Cost Base", value: Binding(
-                    get: { account.costBase ?? account.balance },
-                    set: { workspace.plan.accounts[accountIndex].costBase = max(0, $0) }
-                ))
-            }
+            MoneyField(label: "\(account.name) Cost Base", value: Binding(
+                get: { account.costBase ?? account.balance },
+                set: { workspace.plan.accounts[accountIndex].costBase = max(0, $0) }
+            ))
             .help("The part of this account's balance that is not taxable when withdrawn. The rest is capital gain, half of it taxed.")
         }
     }
