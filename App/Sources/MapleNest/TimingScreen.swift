@@ -2,7 +2,7 @@ import MapleNestEngine
 import SwiftUI
 
 /// Decisions > CPP and OAS timing: one Spouse's grid of CPP start ages (rows) against OAS start ages
-/// (columns), each cell the optimizer re-run at those ages and shown as a change against the plan's
+/// (columns), each cell the plan re-run at those ages and shown as a change against the plan's
 /// current ages. Picking a cell shows all three changes and can adopt its ages into the plan.
 struct TimingScreen: View {
     @Environment(Workspace.self) private var workspace
@@ -21,20 +21,29 @@ struct TimingScreen: View {
             )
             HStack(spacing: 16) {
                 if names.count > 1 {
-                    Segmented(options: names.indices.map { ($0, names[$0]) }, selection: self.$spouse, label: "Spouse")
+                    filter("Spouse") {
+                        Segmented(options: names.indices.map { ($0, names[$0]) }, selection: self.$spouse, label: "Spouse")
+                    }
                 }
-                Segmented(options: TimingGrid.measures.map { ($0, TimingFormat.title($0)) }, selection: $measure,
-                          label: "Show the change in")
+                filter("Measure") {
+                    Segmented(options: TimingGrid.measures.map { ($0, TimingFormat.title($0)) }, selection: $measure,
+                              label: "Show the change in")
+                }
                 Spacer()
             }
             if let grid = workspace.timingGrid(spouse: spouse) {
-                Card {
-                    CardTitle(title: "\(names[spouse])'s start ages",
-                              subtitle: "Rows are CPP start ages, columns OAS start ages. The outlined cell is the plan today; ★ is the best for the plan's goal.")
-                    gridTable(grid)
-                }
-                if let ages = picked ?? grid.best?.startAges, let cell = grid.cell(ages) {
-                    detail(cell, grid: grid, name: names[spouse])
+                // The detail sits beside the grid, so picking a cell and reading it needs no scrolling.
+                HStack(alignment: .top, spacing: 14) {
+                    Card {
+                        CardTitle(title: "\(names[spouse])'s start ages",
+                                  subtitle: "Rows are CPP start ages, columns OAS start ages. The outlined cell is the plan today; ★ is the best for the plan's goal.")
+                        gridTable(grid)
+                        colourKey.padding(.top, 12)
+                    }
+                    if let ages = picked ?? grid.best?.startAges, let cell = grid.cell(ages) {
+                        detail(cell, grid: grid, name: names[spouse])
+                            .frame(width: 320)
+                    }
                 }
             } else {
                 Card {
@@ -42,10 +51,39 @@ struct TimingScreen: View {
                         ProgressView().controlSize(.small)
                         Text("Re-running the plan for all 66 pairs of start ages…").foregroundStyle(Theme.ink2)
                     }
+                    .frame(maxWidth: .infinity, minHeight: 200)
                 }
             }
         }
         .onChange(of: self.spouse) { picked = nil }
+    }
+
+    /// A small caption above a filter control.
+    private func filter<Control: View>(_ title: String, @ViewBuilder control: () -> Control) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.system(size: 12)).foregroundStyle(Theme.ink3)
+            control()
+        }
+    }
+
+    /// What the cell colours mean.
+    private var colourKey: some View {
+        HStack(spacing: 16) {
+            keyItem("Better than today", TimingFormat.background(.favourable), TimingFormat.color(.favourable))
+            keyItem("Worse than today", TimingFormat.background(.unfavourable), TimingFormat.color(.unfavourable))
+            keyItem("About the same", TimingFormat.background(.same), Theme.ink2)
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(Theme.ink2)
+    }
+
+    private func keyItem(_ title: String, _ fill: Color, _ stroke: Color) -> some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 3).fill(fill)
+                .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(stroke.opacity(0.5)))
+                .frame(width: 14, height: 14)
+            Text(title)
+        }
     }
 
     private func gridTable(_ grid: TimingGrid) -> some View {
@@ -82,7 +120,7 @@ struct TimingScreen: View {
             }
             .font(.system(size: 12, weight: isPicked ? .semibold : .regular))
             .foregroundStyle(TimingFormat.color(change.verdict))
-            .frame(width: 92, height: 26)
+            .frame(maxWidth: .infinity, minHeight: 28)
             .background(TimingFormat.background(change.verdict), in: RoundedRectangle(cornerRadius: 5))
             .overlay {
                 RoundedRectangle(cornerRadius: 5)
@@ -98,22 +136,11 @@ struct TimingScreen: View {
         let changes = cell.changes(from: grid.baseline, in: workspace.dollars)
         let numbers = cell.numbers(in: workspace.dollars)
         return Card {
-            HStack(alignment: .top) {
-                CardTitle(title: "CPP at \(cell.startAges.cpp), OAS at \(cell.startAges.oas)",
-                          subtitle: cell.startAges == grid.current
-                              ? "\(name)'s start ages in the plan today."
-                              : "Against \(name)'s start ages today: CPP at \(grid.current.cpp), OAS at \(grid.current.oas).")
-                Spacer()
-                if cell.startAges != grid.current {
-                    Button("Adopt these start ages") {
-                        workspace.plan = workspace.plan.withStartAges(cell.startAges, forSpouse: grid.spouse)
-                        picked = nil
-                    }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .help("Sets \(name)'s CPP start age to \(cell.startAges.cpp) and OAS Start Age to \(cell.startAges.oas)")
-                }
-            }
-            Grid(alignment: .leading, horizontalSpacing: 40, verticalSpacing: 6) {
+            CardTitle(title: "CPP at \(cell.startAges.cpp), OAS at \(cell.startAges.oas)",
+                      subtitle: cell.startAges == grid.current
+                          ? "\(name)'s start ages in the plan today."
+                          : "Against \(name)'s start ages today: CPP at \(grid.current.cpp), OAS at \(grid.current.oas).")
+            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 ForEach(changes, id: \.measure) { change in
                     GridRow {
                         Text(TimingFormat.title(change.measure)).foregroundStyle(Theme.ink2)
@@ -126,6 +153,15 @@ struct TimingScreen: View {
             }
             .font(.system(size: 13))
             .monospacedDigit()
+            if cell.startAges != grid.current {
+                Button("Adopt these start ages") {
+                    workspace.plan = workspace.plan.withStartAges(cell.startAges, forSpouse: grid.spouse)
+                    picked = nil
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .help("Sets \(name)'s CPP start age to \(cell.startAges.cpp) and OAS Start Age to \(cell.startAges.oas)")
+                .padding(.top, 14)
+            }
         }
     }
 }

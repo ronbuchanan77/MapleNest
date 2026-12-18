@@ -55,7 +55,7 @@ private struct GoalCard: View {
     @Environment(Workspace.self) private var workspace
     let goal: OptimizationGoal
     let inUse: Bool
-    /// The goal's chosen Projection, valued in the selected dollars, or nil while the optimizer runs.
+    /// The goal's chosen Projection, valued in the selected dollars, or nil while the strategies are compared.
     let result: Projection?
     let choose: () -> Void
 
@@ -80,16 +80,18 @@ private struct GoalCard: View {
                     .font(.system(size: 13))
                     .padding(.top, 8)
                 } else {
-                    HStack(spacing: 8) {
-                        ProgressView().controlSize(.small)
-                        Text("Comparing strategies…").foregroundStyle(Theme.ink3)
+                    // Placeholder bars the size of the real rows, so nothing moves when results arrive.
+                    VStack(alignment: .leading, spacing: 5) {
+                        SkeletonBar(width: 120, height: 16).padding(.top, 6)
+                        ForEach(0..<4, id: \.self) { _ in SkeletonBar(width: nil, height: 16) }
                     }
                     .padding(.top, 8)
+                    .accessibilityLabel("Comparing strategies")
                 }
             }
             .monospacedDigit()
             .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 176, alignment: .topLeading)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
             .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(inUse ? Theme.ink : Theme.line2, lineWidth: inUse ? 2 : 1))
             .contentShape(Rectangle())
@@ -159,16 +161,33 @@ private struct CandidateTable: View {
             .font(.system(size: 13.5))
             .monospacedDigit()
         } else {
-            HStack(spacing: 10) {
-                ProgressView().controlSize(.small)
-                Text("Comparing \(WithdrawalStrategy.family.count) strategies…").foregroundStyle(Theme.ink2)
+            // One placeholder row per candidate, each as tall as a real row (about 36 points).
+            VStack(spacing: 0) {
+                SkeletonBar(width: nil, height: 14).padding(.bottom, 8)
+                ForEach(0..<WithdrawalStrategy.family.count, id: \.self) { _ in
+                    Divider()
+                    SkeletonBar(width: nil, height: 14).padding(.vertical, 11)
+                }
             }
-            .frame(maxWidth: .infinity, minHeight: 120)
+            .accessibilityLabel("Comparing \(WithdrawalStrategy.family.count) strategies")
         }
     }
 
     private func header(_ text: String) -> some View {
         Text(text).foregroundStyle(Theme.ink2).fontWeight(.medium).padding(.bottom, 8)
+    }
+}
+
+/// A grey bar standing in for a line of text while results are computed.
+private struct SkeletonBar: View {
+    /// Nil fills the available width.
+    let width: CGFloat?
+    let height: CGFloat
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 4).fill(Theme.line)
+            .frame(width: width, height: height)
+            .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
     }
 }
 

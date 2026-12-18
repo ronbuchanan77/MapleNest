@@ -28,11 +28,13 @@ struct ScenariosScreen: View {
                               subtitle: "New scenario copies the plan on screen. Change any input in the copy, then come back here to compare it with the Base plan.")
                 }
             }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top),
-                                GridItem(.flexible(), spacing: 14, alignment: .top)],
-                      alignment: .leading, spacing: 14) {
-                ForEach(HeadlineMeasure.allCases, id: \.self) { measure in
-                    MeasureCard(measure: measure, rows: rows)
+            let measures = HeadlineMeasure.allCases
+            VStack(spacing: 14) {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(Array(measures.prefix(3)), id: \.self) { MeasureCard(measure: $0, rows: rows) }
+                }
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(Array(measures.dropFirst(3)), id: \.self) { MeasureCard(measure: $0, rows: rows) }
                 }
             }
             ChangesCard(rows: rows)
