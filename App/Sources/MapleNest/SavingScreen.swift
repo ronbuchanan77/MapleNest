@@ -1,16 +1,17 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > Saving: Contribution Room, what you keep saving, and where the savings go.
+/// Your plan > Saving: Contribution Room, what you keep saving, one-time deposits, and where the savings go.
 struct SavingScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(title: "Saving",
-                        lead: "How much room you have in registered accounts, what you keep saving, and where the savings go.")
+                        lead: "How much room you have in registered accounts, what you keep saving, one-time deposits, and where the savings go.")
             RoomReminder()
             ContributionRoomCard()
             UnplacedSavingsNotice()
             ContributionsCard()
+            OneTimeDepositsCard()
             AllocationOrderCard()
         }
     }

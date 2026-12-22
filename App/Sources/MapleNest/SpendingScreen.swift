@@ -1,8 +1,9 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Your plan > Spending and goals: the Spending Phases, the One-time Events, the Spending Goals and
-/// the Legacy Target. Where the money lands is a result, so it lives on Cash flow (UX review B6).
+/// Your plan > Spending and goals: the Spending Phases, the Spending Goals and the Legacy
+/// Target, plus any outgoing One-time Events the plan already has. Where the money lands is a result,
+/// so it lives on Cash flow (UX review B6).
 struct SpendingScreen: View {
     @Environment(Workspace.self) private var workspace
 
@@ -10,80 +11,12 @@ struct SpendingScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(
                 title: "Spending and goals",
-                lead: "Spending phases are after tax, in today's dollars, keyed to the age \(workspace.plan.referenceSpouse.name) reaches each year. Goals and one-time events sit on top."
+                lead: "Spending phases are after tax, in today's dollars, keyed to the age \(workspace.plan.referenceSpouse.name) reaches each year. Goals sit on top."
             )
             SpendingPhasesCard()
-            OneTimeEventsCard()
             SpendingGoalsCard()
+            OneTimeSpendingCard()
             LegacyCard()
-        }
-    }
-}
-
-private struct OneTimeEventsCard: View {
-    @Environment(Workspace.self) private var workspace
-
-    var body: some View {
-        @Bindable var workspace = workspace
-        let events = workspace.plan.oneTimeEvents
-        Card {
-            CardTitle(title: "One-time Events",
-                      subtitle: "Dated lump sums into or out of the Household. Pin one to an Account, or let MapleNest place it within Contribution Room. The chart below shows where each one lands.")
-            if events.isEmpty {
-                Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
-            } else {
-                VStack(spacing: 0) {
-                    Rectangle().fill(Theme.line2).frame(height: 1)
-                    ForEach(events.indices, id: \.self) { i in
-                        if let row = workspace.oneTimeEvent(at: i) {
-                            EventRow(event: row) { workspace.plan.oneTimeEvents.remove(at: i) }
-                                .padding(.vertical, 6)
-                            Rectangle().fill(Theme.line).frame(height: 1)
-                        }
-                    }
-                }
-                .padding(.bottom, 12)
-            }
-            Button("Add one-time event") {
-                workspace.plan.oneTimeEvents.append(OneTimeEvent(
-                    name: "Inheritance", date: CalendarDate(workspace.plan.startYear + 5, 1, 1),
-                    amount: 50_000, direction: .moneyIn))
-            }
-            .buttonStyle(OutlineButtonStyle())
-        }
-    }
-}
-
-private struct EventRow: View {
-    @Environment(Workspace.self) private var workspace
-    @Binding var event: OneTimeEvent
-    let remove: () -> Void
-
-    /// Name, when, money in or out, amount, account and remove on one line.
-    var body: some View {
-        HStack(spacing: 8) {
-            TextField("Name", text: $event.name).fieldBox(width: 130)
-            HStack(spacing: 6) {
-                RetirementPicker(label: "\(event.name) date set by", fixed: "On a date…", link: $event.dateRetirement)
-                if event.dateRetirement == nil {
-                    DateField(label: "\(event.name) date", date: $event.date)
-                } else {
-                    Text(CalendarDates.toDate(event.date).formatted(date: .abbreviated, time: .omitted))
-                        .font(.system(size: 13)).lineLimit(1)
-                }
-            }
-            .fixedSize()
-            QuietMenu(label: "\(event.name) money in or out",
-                      options: [(OneTimeEvent.Direction.moneyIn, "Money in"), (.moneyOut, "Money out")],
-                      selection: $event.direction)
-            MoneyField(label: "\(event.name) amount", value: $event.amount, width: 100)
-            QuietMenu(label: "\(event.name) account",
-                      options: [(String?.none, "Placed by MapleNest")]
-                          + workspace.plan.accounts.map {
-                              (Optional($0.name), "\($0.name) (\($0.owner), \($0.type.rawValue))")
-                          },
-                      selection: $event.account, width: 170)
-            RemoveButton(label: "Remove \(event.name)", action: remove)
         }
     }
 }
@@ -321,7 +254,7 @@ private struct GoalRow: View {
                 TextField("Name", text: $goal.name).fieldBox(width: 130)
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
                 if let first = firstSpendingAge, goal.ages.contains(where: { $0 < first }) {
-                    Text("Before retirement at \(first) it is left out; add a one-time event instead.")
+                    Text("Before retirement at \(first) it is left out.")
                         .font(.system(size: 12)).foregroundStyle(CheckInFormat.bad)
                 }
             }

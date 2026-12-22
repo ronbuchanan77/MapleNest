@@ -218,7 +218,7 @@ struct UnplacedSavingsNotice: View {
         let unplaced = workspace.projection.years.reduce(0) { $0 + $1.unplaced }
         if unplaced >= 0.5 {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
-                Text("\(Money.full(unplaced)) of savings and One-time Events doesn't fit in any Contribution Room and is left out of the Projection. Add a Non-registered Account to take it.")
+                Text("\(Money.full(unplaced)) of savings and one-time deposits doesn't fit in any Contribution Room and is left out of the Projection. Add a Non-registered Account to take it.")
             }
         }
     }
