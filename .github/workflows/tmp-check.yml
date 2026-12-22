@@ -2,15 +2,15 @@ name: tmp-check
 on: { push: { branches: ["claude/beautiful-cray-38iczc"] } }
 jobs:
   engine:
-    if: false
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: ls -d /Applications/Xcode*.app; sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; swift --version
-      - run: swift test --package-path Engine -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=600 -Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=100000000 -Xswiftc -Xfrontend -Xswiftc -solver-memory-threshold=4000000000 2>&1 | tee t.log | tail -30; r=${PIPESTATUS[0]}; echo "::notice::$(tail -3 t.log | tr '\n' ' ')"; exit $r
-        shell: bash
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; swift --version
+      - run: swift build --build-tests -c release --package-path Engine -Xswiftc -enable-testing -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=600 -Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=100000000 -Xswiftc -Xfrontend -Xswiftc -solver-memory-threshold=4000000000
+      - run: swift test --skip-build -c release --package-path Engine -Xswiftc -enable-testing -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=600 -Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=100000000 -Xswiftc -Xfrontend -Xswiftc -solver-memory-threshold=4000000000
   app:
+    if: false
     runs-on: macos-26
     timeout-minutes: 20
     steps:
