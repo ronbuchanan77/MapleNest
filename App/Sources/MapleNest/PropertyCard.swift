@@ -76,7 +76,7 @@ private struct HomeSection: View {
                     }
                 }
                 if home.downsizing != nil {
-                    Text("Placed in your Accounts like a One-time Event; the Home's value drops by the same amount.")
+                    Text("Placed in your Accounts like a one-time deposit; the Home's value drops by the same amount.")
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.ink3)
                         .frame(maxWidth: 320, alignment: .leading)

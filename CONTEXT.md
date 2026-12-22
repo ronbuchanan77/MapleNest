@@ -31,7 +31,7 @@ A household amount saved every month or year until one Spouse's Retirement Date,
 _Avoid_: Savings, deposit
 
 **One-time Event**:
-A dated lump sum into or out of the Household, such as an inheritance or a house sale. It can be pinned to one Account; otherwise the app places it.
+A dated lump sum into or out of the Household, such as an inheritance or a house sale. It can be pinned to one Account; otherwise the app places it. Money in is entered on Saving as a "one-time deposit". Money out can no longer be added: new spending is a Spending Goal, and any a plan already has still counts and shows on Spending and goals as "one-time spending".
 _Avoid_: Windfall, lump sum
 
 **Contribution Room**:
