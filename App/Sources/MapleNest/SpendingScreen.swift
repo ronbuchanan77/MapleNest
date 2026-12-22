@@ -39,7 +39,7 @@ private struct SpendingPhasesCard: View {
             if plan.spendingPhases.isEmpty {
                 Text("No spending phases yet, so the plan has nothing to fund.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                VStack(spacing: 0) {
+                WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(plan.spendingPhases.indices, id: \.self) { i in
                         if let row = workspace.spendingPhase(at: i) {
@@ -135,31 +135,33 @@ private struct PhaseRow: View {
 
     /// Name, ages, yearly target, status and a row menu on one line.
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: .top, spacing: 10) {
             TextField("Name", text: $phase.name).fieldBox(width: 130)
-            HStack(spacing: 8) {
+            HStack(alignment: .top, spacing: 6) {
                 LinkedAgeField(label: "\(phase.name) from age", age: $phase.fromAge, link: $phase.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: phase.fromRetirement))
-                Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
+                Text(phase.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).rowText()
+                    .frame(width: RowWidth.ageRangeWord)
                 LinkedAgeField(label: "\(phase.name) to age", age: $phase.toAge, link: $phase.toRetirement,
                                range: phase.fromAge...max(phase.fromAge, 110),
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: phase.toRetirement, until: true))
             }
-            .fixedSize()
+            .frame(width: RowWidth.ageRange, alignment: .leading)
             HStack(spacing: 4) {
                 MoneyField(label: "\(phase.name) after-tax target a year", value: $phase.yearlyTarget, width: 100)
                 Text("a year").font(.system(size: 12.5)).foregroundStyle(Theme.ink3).fixedSize()
             }
             if status.yearsShort == 0 {
                 Label("Fully funded", systemImage: "checkmark").foregroundStyle(CheckInFormat.good)
-                    .font(.system(size: 13)).fixedSize()
+                    .font(.system(size: 13)).rowText()
             } else {
                 Text("Short in \(status.yearsShort) yr, up to \(Money.full(status.largestShortfall))")
-                    .foregroundStyle(CheckInFormat.bad).font(.system(size: 13)).monospacedDigit().lineLimit(1)
+                    .foregroundStyle(CheckInFormat.bad).font(.system(size: 13)).monospacedDigit().rowText()
             }
+            Spacer(minLength: 0)
             Menu {
                 Button("Split in two", action: split).disabled(phase.toAge <= phase.fromAge)
                 Button("Remove", role: .destructive, action: remove)
@@ -173,7 +175,7 @@ private struct PhaseRow: View {
             .menuStyle(.button)
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
-            .fixedSize()
+            .rowText()
             .accessibilityLabel("\(phase.name) actions")
         }
     }
@@ -193,7 +195,7 @@ private struct SpendingGoalsCard: View {
             if plan.spendingGoals.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                VStack(spacing: 0) {
+                WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(plan.spendingGoals.indices, id: \.self) { i in
                         if let row = workspace.spendingGoal(at: i) {
@@ -249,7 +251,7 @@ private struct GoalRow: View {
 
     /// Name with its caption, ages as "60 to 75", how often, amount and remove on one line.
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 TextField("Name", text: $goal.name).fieldBox(width: 130)
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
@@ -259,20 +261,22 @@ private struct GoalRow: View {
                 }
             }
             .frame(width: 130, alignment: .leading)
-            HStack(spacing: 8) {
+            HStack(alignment: .top, spacing: 6) {
                 LinkedAgeField(label: "\(goal.name) from age", age: $goal.fromAge, link: $goal.fromRetirement,
                                range: 40...110,
                                caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                         at: goal.fromRetirement))
                 if goal.everyYears != nil {
-                    Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).fixedSize()
+                    Text(goal.toRetirement == nil ? "to" : "until").foregroundStyle(Theme.ink3).rowText()
+                        .frame(width: RowWidth.ageRangeWord)
                     LinkedAgeField(label: "\(goal.name) to age", age: $goal.toAge, link: $goal.toRetirement,
                                    range: goal.fromAge...max(goal.fromAge, 110),
                                    caption: workspace.plan.linkedAgeCaption(of: workspace.plan.referenceSpouse,
                                                                             at: goal.toRetirement, until: true))
                 }
             }
-            .fixedSize()
+            // The end age keeps its place for a goal that lands once.
+            .frame(width: RowWidth.ageRange, alignment: .leading)
             HStack(spacing: 6) {
                 QuietMenu(label: "\(goal.name) how often",
                           options: [(0, "Once"), (1, "Every year"), (2, "Every N years…")], selection: frequency)
@@ -281,9 +285,10 @@ private struct GoalRow: View {
                     Text("years").foregroundStyle(Theme.ink3).fixedSize()
                 }
             }
-            .fixedSize()
+            .frame(width: RowWidth.frequency, alignment: .leading)
             MoneyField(label: "\(goal.name) after-tax amount", value: $goal.amount, width: 100)
-            RemoveButton(label: "Remove \(goal.name)", action: remove)
+            Spacer(minLength: 0)
+            RemoveButton(label: "Remove \(goal.name)", action: remove).rowText()
         }
     }
 

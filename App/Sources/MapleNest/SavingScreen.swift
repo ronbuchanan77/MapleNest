@@ -30,7 +30,7 @@ private struct ContributionsCard: View {
             if contributions.isEmpty {
                 Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
-                VStack(alignment: .leading, spacing: 0) {
+                WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(contributions.indices, id: \.self) { i in
                         if let row = workspace.contribution(at: i) {
@@ -61,17 +61,17 @@ private struct ContributionRow: View {
     let remove: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             TextField("Name", text: $contribution.name)
                 .fieldBox()
-                .frame(minWidth: 110, maxWidth: .infinity)
-            MoneyField(label: "\(contribution.name) amount", value: $contribution.amount)
+                .frame(minWidth: 100, maxWidth: .infinity)
+            MoneyField(label: "\(contribution.name) amount", value: $contribution.amount, width: 96)
             QuietMenu(label: "\(contribution.name) how often",
                       options: [(RecurringContribution.Frequency.monthly, "a month"), (.yearly, "a year")],
-                      selection: $contribution.frequency)
-            Text("rises").foregroundStyle(Theme.ink3)
+                      selection: $contribution.frequency, width: 84)
+            Text("rises").foregroundStyle(Theme.ink3).fixedSize()
             PercentField(label: "\(contribution.name) yearly increase", value: $contribution.yearlyIncrease)
-            Text("/yr").foregroundStyle(Theme.ink3)
+            Text("/yr").foregroundStyle(Theme.ink3).fixedSize()
             startField
             endField
             Menu {
@@ -100,11 +100,11 @@ private struct ContributionRow: View {
 
     private var startField: some View {
         HStack(spacing: 6) {
-            Text("From").foregroundStyle(Theme.ink3)
+            Text("From").foregroundStyle(Theme.ink3).fixedSize()
             QuietMenu(label: "\(contribution.name) start set by",
                       options: [(Start.now, "Now"), (Start.date, "On a date…")]
                           + workspace.plan.spouses.map(\.name).map { (Start.retires($0), "When \($0) retires") },
-                      selection: startChoice)
+                      selection: startChoice, width: linkedDateMenu(hasDate: contribution.start != nil))
             if let start = contribution.start {
                 dateValue("\(contribution.name) start date",
                           Binding(get: { start }, set: { contribution.start = $0 }),
@@ -116,8 +116,9 @@ private struct ContributionRow: View {
     /// "X retires" also makes X the Spouse saving it; with no end of its own, that is when it stops.
     private var endField: some View {
         HStack(spacing: 6) {
-            Text("to").foregroundStyle(Theme.ink3)
-            RetirementPicker(label: "\(contribution.name) end set by", fixed: "On a date…", link: endChoice)
+            Text("to").foregroundStyle(Theme.ink3).fixedSize()
+            RetirementPicker(label: "\(contribution.name) end set by", fixed: "On a date…", link: endChoice,
+                             width: linkedDateMenu(hasDate: contribution.end != nil))
             if let end = contribution.end {
                 dateValue("\(contribution.name) end date",
                           Binding(get: { end }, set: { contribution.end = $0 }),
@@ -126,13 +127,20 @@ private struct ContributionRow: View {
         }
     }
 
-    @ViewBuilder
+    /// The menu gives up room for the date when there is one, so the two together stay one width.
+    private func linkedDateMenu(hasDate: Bool) -> CGFloat {
+        hasDate ? RowWidth.linkedDate - 6 - RowWidth.date : RowWidth.linkedDate
+    }
+
     private func dateValue(_ label: String, _ date: Binding<CalendarDate>, linked: Bool) -> some View {
-        if linked {
-            Text(CalendarDates.toDate(date.wrappedValue).formatted(date: .abbreviated, time: .omitted))
-        } else {
-            DateField(label: label, date: date)
+        Group {
+            if linked {
+                Text(CalendarDates.toDate(date.wrappedValue).formatted(date: .abbreviated, time: .omitted)).lineLimit(1)
+            } else {
+                DateField(label: label, date: date)
+            }
         }
+        .frame(width: RowWidth.date, alignment: .leading)
     }
 
     private var startChoice: Binding<Start> {

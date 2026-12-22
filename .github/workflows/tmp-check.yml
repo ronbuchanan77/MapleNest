@@ -1,0 +1,26 @@
+name: tmp-check
+on: { push: { branches: ["claude/beautiful-cray-38iczc"] } }
+jobs:
+  engine:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Engine 2>&1 | tee t.log | tail -30; r=${PIPESTATUS[0]}; echo "::notice::$(tail -3 t.log | tr '\n' ' ')"; exit $r
+        shell: bash
+  app:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          python3 .github/tmp-shots.py
+          swift build --package-path App 2>&1 | tee b.log | tail -40; r=${PIPESTATUS[0]}
+          grep -E 'error:' b.log | sort -u | head -9 | sed 's/^/::error::/'
+          [ $r = 0 ] || exit 1
+          mkdir -p shots
+          SHOTS=$PWD/shots "$(swift build --package-path App --show-bin-path)/MapleNest" & p=$!
+          for i in $(seq 60); do sleep 1; [ -f shots/done ] && break; done; kill $p; ls -l shots
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
