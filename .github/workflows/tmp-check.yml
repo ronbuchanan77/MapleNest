@@ -25,6 +25,8 @@ jobs:
           mkdir -p shots
           SHOTS=$PWD/shots "$(swift build --package-path App --show-bin-path)/MapleNest" & p=$!
           for i in $(seq 60); do sleep 1; [ -f shots/done ] && break; done; kill $p || true; ls -l shots; [ -f shots/done ]
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: shots, path: shots }
+      - run: |
+          for f in shots/*.png; do
+            sips -s format jpeg -s formatOptions 75 "$f" --out "${f%.png}.jpg" >/dev/null
+            base64 -i "${f%.png}.jpg" | fold -w 2000 | sed "s|^|IMG $(basename "$f" .png) |"
+          done
