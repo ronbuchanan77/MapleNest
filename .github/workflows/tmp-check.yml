@@ -2,6 +2,7 @@ name: tmp-check
 on: { push: { branches: ["claude/beautiful-cray-38iczc"] } }
 jobs:
   engine:
+    if: false
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -10,7 +11,6 @@ jobs:
       - run: swift build --build-tests -c release --package-path Engine -Xswiftc -enable-testing -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=600 -Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=100000000 -Xswiftc -Xfrontend -Xswiftc -solver-memory-threshold=4000000000
       - run: swift test --skip-build -c release --package-path Engine -Xswiftc -enable-testing -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=600 -Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=100000000 -Xswiftc -Xfrontend -Xswiftc -solver-memory-threshold=4000000000
   app:
-    if: false
     runs-on: macos-26
     timeout-minutes: 20
     steps:
@@ -20,10 +20,11 @@ jobs:
         run: |
           python3 .github/tmp-shots.py
           swift build --package-path App 2>&1 | tee b.log | tail -40; r=${PIPESTATUS[0]}
-          grep -E 'error:' b.log | sort -u | head -9 | sed 's/^/::error::/'
+          grep -E 'error:' b.log | sort -u | head -9 | sed 's/^/::error::/' || true
           [ $r = 0 ] || exit 1
           mkdir -p shots
           SHOTS=$PWD/shots "$(swift build --package-path App --show-bin-path)/MapleNest" & p=$!
-          for i in $(seq 60); do sleep 1; [ -f shots/done ] && break; done; kill $p; ls -l shots
+          for i in $(seq 60); do sleep 1; [ -f shots/done ] && break; done; kill $p || true; ls -l shots; [ -f shots/done ]
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: shots, path: shots }
