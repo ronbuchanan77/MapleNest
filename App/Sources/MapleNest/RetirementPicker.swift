@@ -34,7 +34,7 @@ struct LinkedAgeField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
-                RetirementPicker(label: "\(label) set by", fixed: "At age…", link: $link, width: link == nil ? 86 : 174)
+                RetirementPicker(label: "\(label) set by", fixed: "At age…", link: $link, width: link == nil ? 88 : 176)
                 if link == nil {
                     NumberStepper(label: label, value: $age, range: range)
                 } else {

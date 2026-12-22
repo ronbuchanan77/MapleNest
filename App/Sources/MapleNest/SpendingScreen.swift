@@ -135,8 +135,8 @@ private struct PhaseRow: View {
 
     /// Name, ages, yearly target, status and a row menu on one line.
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            TextField("Name", text: $phase.name).fieldBox(width: 130)
+        HStack(alignment: .top, spacing: 8) {
+            TextField("Name", text: $phase.name).fieldBox(width: 120)
             HStack(alignment: .top, spacing: 6) {
                 LinkedAgeField(label: "\(phase.name) from age", age: $phase.fromAge, link: $phase.fromRetirement,
                                range: 40...110,
@@ -251,16 +251,16 @@ private struct GoalRow: View {
 
     /// Name with its caption, ages as "60 to 75", how often, amount and remove on one line.
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
-                TextField("Name", text: $goal.name).fieldBox(width: 130)
+                TextField("Name", text: $goal.name).fieldBox(width: 120)
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
                 if let first = firstSpendingAge, goal.ages.contains(where: { $0 < first }) {
                     Text("Before retirement at \(first) it is left out.")
                         .font(.system(size: 12)).foregroundStyle(CheckInFormat.bad)
                 }
             }
-            .frame(width: 130, alignment: .leading)
+            .frame(width: 120, alignment: .leading)
             HStack(alignment: .top, spacing: 6) {
                 LinkedAgeField(label: "\(goal.name) from age", age: $goal.fromAge, link: $goal.fromRetirement,
                                range: 40...110,

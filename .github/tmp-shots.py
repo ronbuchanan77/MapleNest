@@ -19,17 +19,26 @@ s+='''
         p.oneTimeEvents[1].dateRetirement = RetirementLink(spouse: "Alex")
         w.plan = p
         try? await Task.sleep(for: .seconds(3))
-        guard let win = NSApp.windows.first(where: { $0.contentView != nil && $0.frame.width > 500 }) else { return }
-        for width in [1400, 1100] {
-            win.setFrame(NSRect(x: 0, y: 0, width: width, height: 1100), display: true)
-            for screen in [Screen.accounts, .saving, .spending, .benefits] {
-                w.screen = screen
+        var home = Home(value: 900_000, growthRate: 0.03)
+        home.downsizing = Downsizing(age: 75, amountReleased: 300_000)
+        home.downsizing?.ageRetirement = RetirementLink(spouse: "Alex")
+        w.plan.home = home
+        w.plan.mortgage = Mortgage(balance: 100_000, rate: 0.045, monthlyPayment: 2_000)
+        for width in [1102, 804] {
+            let pages: [(String, AnyView)] = [("accounts", AnyView(AccountsScreen())), ("saving", AnyView(SavingScreen())), ("spending", AnyView(SpendingScreen())), ("benefits", AnyView(BenefitsScreen()))]
+            for (name, page) in pages {
+                let v = NSHostingView(rootView: page.environment(w).foregroundStyle(Theme.ink).font(.system(size: 14)).frame(width: CGFloat(width), height: 1250, alignment: .topLeading).background(Theme.background))
+                v.frame = NSRect(x: 0, y: 0, width: width, height: 1250)
+                let win = NSWindow(contentRect: v.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+                win.isReleasedWhenClosed = false
+                win.contentView = v
+                win.orderFront(nil)
                 try? await Task.sleep(for: .seconds(1.5))
-                let v = win.contentView!
                 if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
                     v.cacheDisplay(in: v.bounds, to: rep)
-                    try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\\(dir)/\\(screen.rawValue)-\\(width).png"))
+                    try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\\(dir)/\\(name)-\\(width).png"))
                 }
+                win.close()
             }
         }
         FileManager.default.createFile(atPath: dir + "/done", contents: nil)

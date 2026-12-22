@@ -198,7 +198,7 @@ struct QuietMenu<Value: Hashable>: View {
                 }
             }
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: 0) {
                 Text(options.first { $0.0 == selection }?.1 ?? "")
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.ink)
@@ -208,6 +208,7 @@ struct QuietMenu<Value: Hashable>: View {
                 Image(systemName: "chevron.down")
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(Theme.ink3)
+                    .padding(.leading, 6)
             }
             .fieldBox(width: width)
             .contentShape(Rectangle())

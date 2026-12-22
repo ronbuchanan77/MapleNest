@@ -143,7 +143,7 @@ private struct MappedAccountsTable: View {
                         set: { if workspace.plan.accounts.indices.contains(i) { workspace.plan.accounts[i].type = $0 } }))
                     MoneyField(label: "\(account.name) balance", value: Binding(
                         get: { account.balance },
-                        set: { workspace.setBalance($0, ofAccount: account.name) }))
+                        set: { workspace.setBalance($0, ofAccount: account.name) }), width: 104)
                         .id("balance \(account.name)")
                     ExpectedReturnField(accountIndex: i)
                         .onHover { hover($0, row: i) }
@@ -205,7 +205,7 @@ private struct AccountNameField: View {
         TextField("Account name", text: $draft)
             .focused($focused)
             .fieldBox()
-            .frame(minWidth: 170, maxWidth: .infinity)
+            .frame(minWidth: 150, maxWidth: .infinity)
             .onAppear { draft = name }
             .onSubmit(commit)
             .onChange(of: focused) { if !focused { commit() } }
@@ -238,7 +238,7 @@ private struct AccountSource: View {
             }
         }
         .foregroundStyle(Theme.ink3)
-        .frame(minWidth: account.byHand && account.tracker != nil ? 170 : 90, maxWidth: 200, alignment: .leading)
+        .frame(width: account.byHand && account.tracker != nil ? 180 : 100, alignment: .leading)
     }
 }
 
@@ -254,7 +254,7 @@ private struct CostBaseField: View {
             MoneyField(label: "\(account.name) Cost Base", value: Binding(
                 get: { account.costBase ?? account.balance },
                 set: { workspace.plan.accounts[accountIndex].costBase = max(0, $0) }
-            ))
+            ), width: 104)
             .help("The part of this account's balance that is not taxable when withdrawn. The rest is capital gain, half of it taxed.")
         }
     }
@@ -370,7 +370,7 @@ private struct TypePicker: View {
 
     var body: some View {
         QuietMenu(label: "Account Type",
-                  options: AccountType.allCases.map { ($0, $0.rawValue) }, selection: $selection, width: 128)
+                  options: AccountType.allCases.map { ($0, $0.rawValue) }, selection: $selection, width: 130)
     }
 }
 

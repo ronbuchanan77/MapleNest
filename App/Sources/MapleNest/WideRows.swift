@@ -37,7 +37,7 @@ enum RowWidth {
     /// Every input is this tall; plain text beside one is centred in the same height.
     static let line: CGFloat = 30
     /// "At age…" with its stepper, or "When X retires" with the age it gives.
-    static let linkedAge: CGFloat = 208
+    static let linkedAge: CGFloat = 210
     static let ageRangeWord: CGFloat = 32
     /// Two linked ages with "to" between them.
     static let ageRange: CGFloat = linkedAge * 2 + ageRangeWord + 12
@@ -45,8 +45,8 @@ enum RowWidth {
     static let linkedDate: CGFloat = 240
     static let date: CGFloat = 96
     /// "Once", "Every year" or "Every N years…" with its stepper.
-    static let frequency: CGFloat = 284
-    static let expectedReturn: CGFloat = 172
+    static let frequency: CGFloat = 292
+    static let expectedReturn: CGFloat = 178
 }
 
 extension View {

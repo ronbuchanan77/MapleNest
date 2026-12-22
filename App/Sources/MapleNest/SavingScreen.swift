@@ -68,7 +68,7 @@ private struct ContributionRow: View {
             MoneyField(label: "\(contribution.name) amount", value: $contribution.amount, width: 96)
             QuietMenu(label: "\(contribution.name) how often",
                       options: [(RecurringContribution.Frequency.monthly, "a month"), (.yearly, "a year")],
-                      selection: $contribution.frequency, width: 84)
+                      selection: $contribution.frequency, width: 88)
             Text("rises").foregroundStyle(Theme.ink3).fixedSize()
             PercentField(label: "\(contribution.name) yearly increase", value: $contribution.yearlyIncrease)
             Text("/yr").foregroundStyle(Theme.ink3).fixedSize()
