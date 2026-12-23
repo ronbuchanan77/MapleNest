@@ -37,13 +37,14 @@ struct ExpectedReturnField: View {
                           selection: Binding(
                     get: { account.usesDefaultReturn },
                     set: { workspace.plan.setUsesDefaultReturn($0, forAccountAt: accountIndex) }
-                ))
+                ), width: account.usesDefaultReturn ? RowWidth.expectedReturn : RowWidth.expectedReturn - 8 - 76)
                 .help("Follow the plan-wide default return, or type one for this account")
                 if !account.usesDefaultReturn {
                     PercentField(label: "\(account.name) Expected Return",
                                  value: $workspace.plan.accounts[accountIndex].expectedReturn)
                 }
             }
+            .frame(width: RowWidth.expectedReturn, alignment: .leading)
         }
     }
 

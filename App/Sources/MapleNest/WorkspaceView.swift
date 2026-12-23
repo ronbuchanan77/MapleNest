@@ -37,8 +37,9 @@ struct WorkspaceView: View {
                         }
                     }
                     .padding(EdgeInsets(top: 22, leading: 24, bottom: 60, trailing: 24))
-                    .frame(maxWidth: 1280, alignment: .leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    // The zero minimum keeps a page that is too wide against the left edge, not centred and cut on both sides.
+                    .frame(minWidth: 0, maxWidth: 1280, alignment: .leading)
+                    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 }
                 .background(Theme.background)
                     if workspace.selectedYear != nil && workspace.screen.hasYearlyCharts {

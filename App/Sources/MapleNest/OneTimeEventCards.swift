@@ -47,7 +47,7 @@ private struct OneTimeEventRows: View {
 
     var body: some View {
         let events = workspace.plan.oneTimeEvents
-        VStack(spacing: 0) {
+        WideRows {
             Rectangle().fill(Theme.line2).frame(height: 1)
             // Indices into the whole list, because the bindings and removal use them.
             ForEach(events.indices.filter { events[$0].direction == direction }, id: \.self) { i in
@@ -71,13 +71,17 @@ private struct EventRow: View {
     var body: some View {
         HStack(spacing: 8) {
             TextField("Name", text: $event.name).fieldBox(width: 130)
+            // A date typed or following a retirement takes the same width.
             HStack(spacing: 6) {
-                RetirementPicker(label: "\(event.name) date set by", fixed: "On a date…", link: $event.dateRetirement)
+                RetirementPicker(label: "\(event.name) date set by", fixed: "On a date…", link: $event.dateRetirement,
+                                 width: 170)
                 if event.dateRetirement == nil {
                     DateField(label: "\(event.name) date", date: $event.date)
+                        .frame(width: RowWidth.date, alignment: .leading)
                 } else {
                     Text(CalendarDates.toDate(event.date).formatted(date: .abbreviated, time: .omitted))
                         .font(.system(size: 13)).lineLimit(1)
+                        .frame(width: RowWidth.date, alignment: .leading)
                 }
             }
             .fixedSize()
@@ -88,6 +92,7 @@ private struct EventRow: View {
                               (Optional($0.name), "\($0.name) (\($0.owner), \($0.type.rawValue))")
                           },
                       selection: $event.account, width: 170)
+            Spacer(minLength: 0)
             RemoveButton(label: "Remove \(event.name)", action: remove)
         }
     }

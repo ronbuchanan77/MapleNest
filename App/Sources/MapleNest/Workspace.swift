@@ -655,9 +655,6 @@ enum Screen: String, CaseIterable, Identifiable {
     /// Screens whose yearly charts open the Year Detail panel.
     var hasYearlyCharts: Bool { [.overview, .netWorth, .cashFlow, .taxes, .withdrawals].contains(self) }
 
-    /// The name in the sidebar: the title, shortened where it would not fit.
-    var sidebarTitle: String { self == .benefits ? "Income" : title }
-
     var title: String {
         switch self {
         case .overview: "Overview"
@@ -665,7 +662,7 @@ enum Screen: String, CaseIterable, Identifiable {
         case .accounts: "Accounts and property"
         case .saving: "Saving"
         case .spending: "Spending and goals"
-        case .benefits: "Income (CPP, OAS, pensions)"
+        case .benefits: "Benefits and pensions"
         case .assumptions: "Assumptions"
         case .yearByYear: "Year by year"
         case .netWorth: "Net worth"

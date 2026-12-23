@@ -124,7 +124,7 @@ private struct SidebarRow: View {
                 Image(systemName: screen.symbol)
                     .font(.system(size: 14))
                     .frame(width: 18)
-                Text(screen.sidebarTitle)
+                Text(screen.title)
                     .lineLimit(1)
                 Spacer(minLength: 0)
             }

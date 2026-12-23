@@ -20,7 +20,7 @@ struct InvestmentAccountsCard: View {
                 .padding(.top, 2)
                 .padding(.bottom, 10)
             TrackerNotices(read: read)
-            MappedAccountsTable()
+            WideRows { MappedAccountsTable() }
             Button("Add account") { workspace.addAccount() }
                 .buttonStyle(OutlineButtonStyle())
                 .padding(.top, 8)
@@ -143,7 +143,7 @@ private struct MappedAccountsTable: View {
                         set: { if workspace.plan.accounts.indices.contains(i) { workspace.plan.accounts[i].type = $0 } }))
                     MoneyField(label: "\(account.name) balance", value: Binding(
                         get: { account.balance },
-                        set: { workspace.setBalance($0, ofAccount: account.name) }))
+                        set: { workspace.setBalance($0, ofAccount: account.name) }), width: 104)
                         .id("balance \(account.name)")
                     ExpectedReturnField(accountIndex: i)
                         .onHover { hover($0, row: i) }
@@ -153,6 +153,7 @@ private struct MappedAccountsTable: View {
                         Text("")
                     }
                     Text(workspace.roomThisYear(for: accounts[i]))
+                        .fixedSize()
                         .monospacedDigit()
                         .foregroundStyle([.rrif, .lira, .lif].contains(accounts[i].type) ? Theme.ink3 : Theme.ink)
                         .onHover { hover($0, row: i) }
@@ -171,7 +172,7 @@ private struct MappedAccountsTable: View {
                 Text("")
                 Text("")
                 Text("")
-                Text(Money.full(accounts.reduce(0) { $0 + $1.balance })).monospacedDigit()
+                Text(Money.full(accounts.reduce(0) { $0 + $1.balance })).monospacedDigit().fixedSize()
                 Text("")
                 Text("")
                 Text("")
@@ -204,7 +205,7 @@ private struct AccountNameField: View {
         TextField("Account name", text: $draft)
             .focused($focused)
             .fieldBox()
-            .frame(minWidth: 200, maxWidth: .infinity)
+            .frame(minWidth: 150, maxWidth: .infinity)
             .onAppear { draft = name }
             .onSubmit(commit)
             .onChange(of: focused) { if !focused { commit() } }
@@ -225,16 +226,19 @@ private struct AccountSource: View {
     var body: some View {
         HStack(spacing: 6) {
             if let tracker = account.tracker {
-                Text(account.byHand ? "\(tracker.name) (typed by hand)" : tracker.name)
+                let source = account.byHand ? "\(tracker.name) (typed by hand)" : tracker.name
+                Text(source).lineLimit(1).help(source)
                 if account.byHand, workspace.tracker.lastGoodRead != nil {
                     Button("Use tracker") { workspace.followTracker(account: account.name) }
                         .buttonStyle(OutlineButtonStyle())
+                        .fixedSize()
                 }
             } else {
                 Text("By hand")
             }
         }
         .foregroundStyle(Theme.ink3)
+        .frame(width: account.byHand && account.tracker != nil ? 180 : 100, alignment: .leading)
     }
 }
 
@@ -250,7 +254,7 @@ private struct CostBaseField: View {
             MoneyField(label: "\(account.name) Cost Base", value: Binding(
                 get: { account.costBase ?? account.balance },
                 set: { workspace.plan.accounts[accountIndex].costBase = max(0, $0) }
-            ))
+            ), width: 104)
             .help("The part of this account's balance that is not taxable when withdrawn. The rest is capital gain, half of it taxed.")
         }
     }
@@ -273,6 +277,7 @@ private struct NewAccountsTable: View {
                 .foregroundStyle(Theme.ink2)
                 .padding(.top, 2)
                 .padding(.bottom, 8)
+            WideRows {
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 0) {
                 GridRow {
                     HeaderCell("InvestmentTracker name")
@@ -289,6 +294,7 @@ private struct NewAccountsTable: View {
                 }
             }
             .font(.system(size: 13.5))
+            }
         }
     }
 }
@@ -306,9 +312,10 @@ private struct NewAccountRow: View {
         let typeBinding = Binding { type ?? account.suggestedType } set: { type = $0 }
         GridRow {
             HStack(spacing: 8) {
-                Text(account.name)
+                Text(account.name).fixedSize()
                 if let badge {
                     Text(badge)
+                        .fixedSize()
                         .font(.system(size: 10.5, weight: .semibold))
                         .foregroundStyle(Theme.series[6])
                         .padding(.horizontal, 6)
@@ -317,15 +324,18 @@ private struct NewAccountRow: View {
                 }
             }
             Text("\(account.owner), \(account.taxBucket)")
+                .fixedSize()
                 .foregroundStyle(Theme.ink3)
             OwnerPicker(spouses: plan.spouses.map(\.name), selection: ownerBinding)
             TypePicker(selection: typeBinding)
             Text(workspace.tracker.lastGoodRead?.snapshot?.balances[account.id].map(Money.full) ?? "–")
+                .fixedSize()
                 .monospacedDigit()
             Button("Add to plan") {
                 workspace.map(account, owner: ownerBinding.wrappedValue, type: typeBinding.wrappedValue)
             }
             .buttonStyle(OutlineButtonStyle())
+            .fixedSize()
         }
         .padding(.vertical, 6)
     }
@@ -339,7 +349,7 @@ private struct HeaderCell: View {
         Text(title)
             .font(.system(size: 13.5, weight: .medium))
             .foregroundStyle(Theme.ink2)
-            .lineLimit(1)
+            .fixedSize()
             .padding(.vertical, 8)
     }
 }
@@ -360,7 +370,7 @@ private struct TypePicker: View {
 
     var body: some View {
         QuietMenu(label: "Account Type",
-                  options: AccountType.allCases.map { ($0, $0.rawValue) }, selection: $selection)
+                  options: AccountType.allCases.map { ($0, $0.rawValue) }, selection: $selection, width: 130)
     }
 }
 
@@ -383,7 +393,10 @@ enum TrackerMonthName {
     static func long(_ month: String) -> String {
         let parts = month.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 2, (1...12).contains(parts[1]) else { return month }
-        return "\(Calendar(identifier: .gregorian).standaloneMonthSymbols[parts[1] - 1]) \(parts[0])"
+        // With no locale the calendar names December "M12".
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        return "\(calendar.standaloneMonthSymbols[parts[1] - 1]) \(parts[0])"
     }
 }
 

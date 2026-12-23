@@ -391,8 +391,8 @@ enum SavingYears {
         guard let spouse = plan.spouse(named: contribution.spouse) else { return 0 }
         let perYear = contribution.frequency == .monthly ? contribution.amount * 12 : contribution.amount
         let grown = perYear * pow(1 + contribution.yearlyIncrease, Double(year - plan.startYear))
-        let months = months(of: year, before: contribution.end ?? spouse.retirementDate)
-            - (contribution.start.map { months(of: year, before: $0) } ?? 0)
+        let months = Self.months(of: year, before: contribution.end ?? spouse.retirementDate)
+            - (contribution.start.map { Self.months(of: year, before: $0) } ?? 0)
         return grown * Double(max(0, months)) / 12
     }
 
