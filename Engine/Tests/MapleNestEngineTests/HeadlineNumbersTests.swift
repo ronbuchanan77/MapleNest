@@ -1,7 +1,7 @@
 import Testing
 import MapleNestEngine
 
-// Scenarios compared with the baseline: each headline number's change, marked favourable or not.
+// Headline numbers compared with a baseline: each headline number's change, marked favourable or not.
 
 private func numbers(funded: Double? = 1, success: Double? = nil, estate: Double? = 800_000,
                      tax: Double? = 450_000, short: Int = 0) -> HeadlineNumbers {

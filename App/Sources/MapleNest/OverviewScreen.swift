@@ -18,8 +18,10 @@ struct OverviewScreen: View {
                     Text(Headline.title(projection, plan: workspace.plan) ?? "Net worth, year by year")
                         .font(.system(size: 24, weight: .semibold))
                         .tracking(-0.48)
-                    Text(Headline.detail(projection, plan: workspace.plan)
-                         ?? "Every Account from today until the end of the plan, with what you keep saving and your One-time Events. Hover any year for its values.")
+                    // Blank while the affordable amount is worked out, so the chart doesn't move.
+                    Text(workspace.plan.spendingPhases.isEmpty
+                         ? "Add a spending phase to see if your money lasts."
+                         : Headline.detail(projection, plan: workspace.plan) ?? " ")
                         .foregroundStyle(Theme.ink2)
                 }
             }

@@ -40,9 +40,8 @@ struct DepositsCard: View {
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 0) {
                     CardTitle(title: "Where the money goes",
-                          subtitle: filter == .oneTimeEvents
-                              ? "Which Accounts each one-time deposit lands in. MapleNest fills each Account's Contribution Room in the Allocation order, then puts the rest in the next one."
-                              : "Every deposit by Account: savings, reinvested refunds, one-time deposits and any surplus saved in retirement, placed in the Allocation order within Contribution Room.")
+                              subtitle: filter == .oneTimeEvents
+                                  ? nil : "Includes reinvested refunds and any surplus saved in retirement.")
                 }
                 Spacer()
                 Segmented(options: [(DepositFilter.all, "All deposits"), (DepositFilter.oneTimeEvents, "One-time deposits only")],
@@ -60,8 +59,8 @@ struct DepositsCard: View {
                     yearDetail(year, owner: owner, colors: colors)
                 }
             } else {
-                Text(filter == .oneTimeEvents ? "No one-time deposits land in an account in this plan."
-                                              : "Nothing is deposited in this plan.")
+                Text(filter == .oneTimeEvents ? "No one-time deposits."
+                                              : "No deposits.")
                     .foregroundStyle(Theme.ink3)
                     .frame(maxWidth: .infinity, minHeight: 80)
             }

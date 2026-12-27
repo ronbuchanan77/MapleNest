@@ -27,7 +27,7 @@ private struct LedgerSettingsView: View {
                 Text("InvestmentTracker file")
                     .font(.system(size: 24, weight: .semibold))
                     .tracking(-0.4)
-                Text("MapleNest reads your monthly balances from InvestmentTracker's ledger for the Monthly check-in. It only reads the file and never changes it.")
+                Text("MapleNest reads your balances from this file and never changes it.")
                     .foregroundStyle(Theme.ink2)
             }
 
@@ -43,7 +43,7 @@ private struct LedgerSettingsView: View {
                                 .truncationMode(.middle)
                                 .help(path)
                         } else {
-                            Text("Not found yet. Choose the ledger file so the check-in can read it.")
+                            Text("Not found")
                                 .font(.system(size: 12.5))
                                 .foregroundStyle(Theme.ink2)
                         }
@@ -51,10 +51,6 @@ private struct LedgerSettingsView: View {
                             Text("Last read \(readAt.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
                                 .font(.system(size: 12.5))
                                 .foregroundStyle(Theme.ink2)
-                        } else {
-                            Text("Not read yet")
-                                .font(.system(size: 12.5))
-                                .foregroundStyle(Theme.ink3)
                         }
                     }
                     Spacer()
@@ -87,7 +83,7 @@ struct BackupsView: View {
                 Text("Backups")
                     .font(.system(size: 24, weight: .semibold))
                     .tracking(-0.4)
-                Text("A copy of the plan file after each change and once a day. The last \(BackupFolder.defaultKeep) are kept.")
+                Text("Made after each change and once a day. The last \(BackupFolder.defaultKeep) are kept.")
                     .foregroundStyle(Theme.ink2)
             }
 
@@ -104,9 +100,10 @@ struct BackupsView: View {
                                 .truncationMode(.middle)
                                 .help(folder.url.path)
                         } else {
-                            Text("Not chosen yet. Pick your Google Drive folder so the copies leave this Mac.")
+                            Text("Pick a Google Drive folder to keep copies off this Mac.")
                                 .font(.system(size: 12.5))
                                 .foregroundStyle(Theme.ink2)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     Spacer()
@@ -125,9 +122,7 @@ struct BackupsView: View {
             }
 
             Card {
-                Text("History").font(.system(size: 14, weight: .semibold))
-                Text("Newest first").font(.system(size: 12.5)).foregroundStyle(Theme.ink2)
-                    .padding(.bottom, 8)
+                CardTitle(title: "History")
                 if workspace.backups.isEmpty {
                     Text("No Backups yet.")
                         .foregroundStyle(Theme.ink2)

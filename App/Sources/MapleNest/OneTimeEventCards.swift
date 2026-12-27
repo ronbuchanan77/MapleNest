@@ -8,11 +8,9 @@ struct OneTimeDepositsCard: View {
     var body: some View {
         Card {
             CardTitle(title: "One-time deposits",
-                      subtitle: "Lump sums coming in, such as an inheritance, before or after retirement. Pick an account for each, or let MapleNest place it within contribution room. Deposits on Cash flow shows where each one lands.")
+                      subtitle: "Enter amounts after tax, in that year's dollars.")
             if workspace.plan.oneTimeEvents.contains(where: { $0.direction == .moneyIn }) {
                 OneTimeEventRows(direction: .moneyIn)
-            } else {
-                Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             }
             Button("Add one-time deposit") {
                 workspace.plan.oneTimeEvents.append(OneTimeEvent(
@@ -33,7 +31,7 @@ struct OneTimeSpendingCard: View {
         if workspace.plan.oneTimeEvents.contains(where: { $0.direction == .moneyOut }) {
             Card {
                 CardTitle(title: "One-time spending",
-                          subtitle: "Lump sums going out that this plan already had. They still count, and you can change or remove them. Add new spending under Goals.")
+                          subtitle: "Add new spending under Goals.")
                 OneTimeEventRows(direction: .moneyOut)
             }
         }

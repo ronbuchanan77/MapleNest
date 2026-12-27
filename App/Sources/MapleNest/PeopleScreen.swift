@@ -7,7 +7,7 @@ struct PeopleScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ScreenTitle(title: "People", lead: "Who the plan is for: names, birth dates and when each person retires.")
+            ScreenTitle(title: "People")
             HStack(alignment: .top, spacing: 14) {
                 ForEach(workspace.plan.spouses.indices, id: \.self) {
                     SpouseCard(index: $0).frame(maxHeight: .infinity, alignment: .top)
@@ -115,7 +115,7 @@ private struct SpouseCard: View {
                 .confirmationDialog("Remove \(spouse.name) from the plan?", isPresented: $confirmingRemoval) {
                     Button("Remove \(spouse.name)", role: .destructive) { workspace.removeSpouse() }
                 } message: {
-                    Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name), Spousal RRSPs become RRSPs, and their dates, benefits and Contribution Room are deleted. This applies to every Scenario.")
+                    Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name). Spousal RRSPs become RRSPs. Their dates, benefits and Contribution Room are deleted.")
                 }
             }
         }

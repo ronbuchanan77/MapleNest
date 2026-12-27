@@ -181,7 +181,7 @@ private func fundedCouple(accounts: [Account]? = nil) -> Plan {
     // The three goal results are identical, although the candidates are not.
     for goal in OptimizationGoal.allCases { #expect(optimization.best(for: goal) == winner) }
     #expect(Set(optimization.projections.map { $0.afterTaxEstate.rounded() }).count > 1)
-    #expect(optimization.sameResultsNote(for: p)?.hasPrefix("\(winner.strategy.name) does best on all three goals") == true)
+    #expect(optimization.sameResultsNote(for: p) == "\(winner.strategy.name) is best for all three goals.")
 }
 
 @Test func whenThereIsNothingToChooseTheResultsSayEveryStrategyIsTheSame() {

@@ -13,7 +13,7 @@ struct CheckInScreen: View {
         let check = workspace.planVsActual
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
-                ScreenTitle(title: "Monthly check-in", lead: lead(check?.latest))
+                ScreenTitle(title: "Monthly check-in", lead: check?.latest.map { "\(TrackerMonthName.long($0.month)) balances" })
                 Spacer()
                 if let check, check.latest != nil {
                     TrackingStartPicker(check: check)
@@ -22,7 +22,6 @@ struct CheckInScreen: View {
                 }
                 Button("Refresh") { workspace.refreshTracker() }
                     .buttonStyle(OutlineButtonStyle())
-                    .help("Read InvestmentTracker's monthly balances again")
             }
             CheckInNotices(check: check)
             if let check, let latest = check.latest {
@@ -32,11 +31,7 @@ struct CheckInScreen: View {
                     LastTwelveCard(months: check.months)
                 }
                 Card {
-                    Text("Actual against plan").font(.system(size: 14, weight: .semibold))
-                    Text("Every complete month since \(TrackerMonthName.long(check.startMonth ?? latest.month))")
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(Theme.ink2)
-                        .padding(.bottom, 8)
+                    CardTitle(title: "Actual against plan")
                     CheckInChart(months: check.months)
                         .frame(height: 280)
                 }
@@ -54,19 +49,14 @@ struct CheckInScreen: View {
         }
     }
 
-    private func lead(_ latest: CheckInMonth?) -> String {
-        let month = latest.map { "\(TrackerMonthName.long($0.month)) balances" } ?? "Balances"
-        return "\(month) from InvestmentTracker against the baseline plan, \(workspace.baselineName). On track means at or above plan."
-    }
-
     private var emptyText: String {
         if workspace.tracker.lastGoodRead == nil {
-            return "InvestmentTracker hasn't been read yet, so there is nothing to compare."
+            return "Compare your real balances with your plan each month."
         }
         if !workspace.plan.accounts.contains(where: { $0.tracker != nil }) {
-            return "Add your InvestmentTracker accounts to the plan on Accounts and property to start the check-in."
+            return "Add your InvestmentTracker accounts on Accounts and property first."
         }
-        return "No complete month in InvestmentTracker to compare yet."
+        return "InvestmentTracker has no complete month yet."
     }
 }
 
@@ -85,10 +75,6 @@ private struct CheckInEmptyState: View {
                     .foregroundStyle(Theme.ink3)
                 Text(needsFile ? "Check-in isn't set up yet" : "Nothing to compare yet")
                     .font(.system(size: 15, weight: .semibold))
-                Text("Each month, the check-in compares your real balances from InvestmentTracker with the baseline plan and says whether you are on track.")
-                    .foregroundStyle(Theme.ink2)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: 460)
                 Text(text)
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.ink2)
@@ -118,7 +104,7 @@ private struct CheckInNotices: View {
         if !incomplete.isEmpty {
             let names = incomplete.map(TrackerMonthName.long).formatted(.list(type: .and))
             let verb = incomplete.count == 1 ? "is" : "are"
-            notice("\(names) \(verb) incomplete in InvestmentTracker, so \(incomplete.count == 1 ? "it is" : "they are") left out of the check-in.")
+            notice("\(names) \(verb) incomplete in InvestmentTracker and left out.")
         }
     }
 
@@ -166,7 +152,6 @@ private struct TrackingStartPicker: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("The month the baseline plan starts from")
         .accessibilityLabel("Tracking since")
     }
 }

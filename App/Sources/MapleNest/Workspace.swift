@@ -18,32 +18,10 @@ final class Workspace {
     /// Whose Accounts the charts show: one Spouse's name, or nil for both.
     var owner: String?
 
-    /// The main plan. Every change is saved to the plan file straight away, then backed up.
-    private(set) var mainPlan: Plan {
-        didSet { save() }
-    }
-
-    /// The Scenarios and which plan is the baseline for tracking, saved in the plan file like the main plan.
-    private(set) var scenarios = Scenarios() {
-        didSet { saveScenarios() }
-    }
-
-    /// The Scenario the header picker shows and every screen edits, or nil for the main plan.
-    var selectedScenarioID: Scenario.ID?
-
-    /// The plan every screen shows and edits: the selected Scenario, or the main plan.
+    /// The plan every screen shows and edits. Every change is saved to the plan file straight away,
+    /// then backed up.
     var plan: Plan {
-        get {
-            if let id = selectedScenarioID, let scenario = scenarios[id] { return scenario.plan }
-            return mainPlan
-        }
-        set {
-            if let id = selectedScenarioID, let i = scenarios.list.firstIndex(where: { $0.id == id }) {
-                scenarios.list[i].plan = newValue
-            } else {
-                mainPlan = newValue
-            }
-        }
+        didSet { save() }
     }
 
     /// The folder Alex picked for Backups (normally their Google Drive folder), or nil until he picks one.
@@ -71,23 +49,11 @@ final class Workspace {
         self.ledgerLocation = ledgerLocation
         do {
             let opened = try lastPlan.open(orStartWith: { SamplePlan.plan })
-            mainPlan = opened.plan
+            plan = opened.plan
             planFile = opened.file
         } catch {
-            mainPlan = SamplePlan.plan
+            plan = SamplePlan.plan
             fileProblem = "Plan file could not be opened: \(error)"
-        }
-        if let planFile {
-            do {
-                restoring = true
-                scenarios = try planFile.loadScenarios()
-                restoring = false
-            } catch {
-                restoring = false
-                // Leave the plan file unwritable for Scenarios rather than overwrite ones that didn't read.
-                self.planFile = nil
-                fileProblem = "Scenarios could not be read, so changes are not being saved: \(error)"
-            }
         }
         backupFolder = BackupFolder.remembered()
         refreshBackups()
@@ -104,47 +70,43 @@ final class Workspace {
         }
         tracker.refresh(from: url)
         guard tracker.problem == nil, let read = tracker.lastGoodRead else { return }
-        updateEveryPlan { $0.applySnapshot(from: read) }
+        updatePlan { $0.applySnapshot(from: read) }
     }
 
-    /// Applies a Household change, such as a new Snapshot, to the main plan and every Scenario, so a
-    /// Scenario only differs from the main plan by what Alex changed in it.
-    private func updateEveryPlan(_ change: (inout Plan) -> Void) {
-        var main = mainPlan
-        change(&main)
-        if main != mainPlan { mainPlan = main }
-        var updated = scenarios
-        updated.updateEveryPlan(change)
-        if updated != scenarios { scenarios = updated }
+    /// Applies a change, such as a new Snapshot, saving only if it alters the plan.
+    private func updatePlan(_ change: (inout Plan) -> Void) {
+        var updated = plan
+        change(&updated)
+        if updated != plan { plan = updated }
     }
 
     // MARK: Spouses
 
-    /// Renames a Spouse in every plan. False if the plan on screen refuses the name.
+    /// Renames a Spouse. False if the plan refuses the name.
     func renameSpouse(_ name: String, to newName: String) -> Bool {
         var trial = plan
         guard trial.renameSpouse(name, to: newName) else { return false }
-        updateEveryPlan { $0.renameSpouse(name, to: newName) }
+        updatePlan { $0 = trial }
         if owner == name { owner = trial.spouses.first { $0.name.caseInsensitiveCompare(newName.trimmingCharacters(in: .whitespacesAndNewlines)) == .orderedSame }?.name }
         return true
     }
 
-    /// Adds a second Spouse to every plan, named so the user can tell and then rename them.
+    /// Adds a second Spouse, named so the user can tell and then rename them.
     func addSpouse() {
         let name = plan.referenceSpouse.name.caseInsensitiveCompare("Spouse") == .orderedSame ? "Spouse 2" : "Spouse"
-        updateEveryPlan { $0.addSpouse(named: name) }
+        updatePlan { $0.addSpouse(named: name) }
     }
 
     func removeSpouse() {
         owner = nil
-        updateEveryPlan { $0.removeSpouse() }
+        updatePlan { $0.removeSpouse() }
     }
 
     /// Asks Alex where InvestmentTracker's ledger is, for when it is not at its standard location.
     func chooseLedger() {
         let panel = NSOpenPanel()
         panel.title = "Choose InvestmentTracker's Ledger"
-        panel.message = "MapleNest only reads the ledger and never changes it."
+        panel.message = "Choose InvestmentTracker's ledger file, usually ledger-v2.db."
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.directoryURL = TrackerLedgerLocation.standardFile.deletingLastPathComponent()
@@ -156,46 +118,37 @@ final class Workspace {
     /// Confirms the Spouse and Account Type of a tracker account, adding it to the plan.
     func map(_ account: TrackerAccount, owner: String, type: AccountType) {
         guard let read = tracker.lastGoodRead else { return }
-        updateEveryPlan { $0.map(account, owner: owner, type: type, using: read) }
+        updatePlan { $0.map(account, owner: owner, type: type, using: read) }
     }
 
-    /// Hand edits to Accounts are Household facts like a Snapshot, so they apply to every plan.
     func addAccount() {
-        var main = mainPlan
-        let name = main.addAccount(owner: main.referenceSpouse.name, type: .rrsp)
-        // The same name in every plan, so later edits find it.
-        updateEveryPlan { plan in
-            var added = main.accounts.first { $0.name == name }!
-            added.name = plan.unusedAccountName(name)
-            added.expectedReturn = plan.defaultReturn
-            plan.accounts.append(added)
-        }
+        _ = plan.addAccount(owner: plan.referenceSpouse.name, type: .rrsp)
     }
 
     func setBalance(_ balance: Double, ofAccount name: String) {
-        // Only when the plan on screen changes, so a field committing its old value edits nothing.
-        guard plan.accounts.contains(where: { $0.name == name && $0.balance != max(0, balance) }) else { return }
-        updateEveryPlan { $0.setBalance(balance, ofAccount: name) }
+        updatePlan { $0.setBalance(balance, ofAccount: name) }
     }
 
     func renameAccount(_ name: String, to newName: String) {
-        updateEveryPlan { $0.renameAccount(name, to: newName) }
+        updatePlan { $0.renameAccount(name, to: newName) }
     }
 
-    /// Asks to confirm, then removes an Account from every plan.
+    /// Asks to confirm, then removes an Account.
     func removeAccount(named name: String) {
         let alert = NSAlert()
         alert.messageText = "Delete the Account \u{201C}\(name)\u{201D}?"
-        alert.informativeText = "It is removed from the Base plan and every Scenario."
+        let isTracked = plan.accounts.first { $0.name == name }?.tracker != nil
+        alert.informativeText = isTracked ? "You can add it back from Accounts and property."
+            : "Its balance and settings are deleted."
         alert.addButton(withTitle: "Delete")
         alert.addButton(withTitle: "Cancel")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        updateEveryPlan { $0.removeAccount(named: name) }
+        updatePlan { $0.removeAccount(named: name) }
     }
 
     func followTracker(account name: String) {
         guard let read = tracker.lastGoodRead else { return }
-        updateEveryPlan { $0.followTracker(account: name, using: read) }
+        updatePlan { $0.followTracker(account: name, using: read) }
     }
 
     /// True while a restore sets the plan: the plan file already holds it, so nothing to save or back up.
@@ -204,76 +157,13 @@ final class Workspace {
     private func save() {
         guard !restoring, let planFile else { return }
         do {
-            try planFile.save(mainPlan)
+            try planFile.save(plan)
             fileProblem = nil
         } catch {
             fileProblem = "Plan not saved: \(error)"
             return
         }
         backUpSoon()
-    }
-
-    private func saveScenarios() {
-        guard !restoring, let planFile else { return }
-        do {
-            try planFile.saveScenarios(scenarios)
-            fileProblem = nil
-        } catch {
-            fileProblem = "Scenarios not saved: \(error)"
-            return
-        }
-        backUpSoon()
-    }
-
-    // MARK: Scenarios
-
-    /// The Scenario the picker shows, or nil for the main plan.
-    var selectedScenario: Scenario? { selectedScenarioID.flatMap { scenarios[$0] } }
-
-    /// The name the picker shows for the plan on screen.
-    var selectedPlanName: String { selectedScenario?.name ?? Self.mainPlanName }
-
-    static let mainPlanName = "Base plan"
-
-    /// Copies the plan on screen into a new Scenario and shows it, so Alex can change any input.
-    func newScenario() {
-        let id = scenarios.add(named: scenarios.unusedName(), copying: plan)
-        selectedScenarioID = id
-    }
-
-    func renameScenario(_ id: Scenario.ID, to name: String) {
-        scenarios.rename(id, to: name)
-    }
-
-    /// Asks to confirm, then deletes a Scenario. The main plan becomes the baseline if it was.
-    func deleteScenario(_ id: Scenario.ID) {
-        guard let scenario = scenarios[id] else { return }
-        let alert = NSAlert()
-        alert.messageText = "Delete the Scenario \u{201C}\(scenario.name)\u{201D}?"
-        alert.informativeText = scenarios.baselineID == id
-            ? "It is the baseline for tracking, so the Base plan becomes the baseline again. A Backup keeps the old version."
-            : "A Backup keeps the old version, so you can restore it."
-        alert.addButton(withTitle: "Delete")
-        alert.addButton(withTitle: "Cancel")
-        guard alert.runModal() == .alertFirstButtonReturn else { return }
-        if selectedScenarioID == id { selectedScenarioID = nil }
-        scenarios.delete(id)
-    }
-
-    /// Marks a Scenario, or the main plan when nil, as the baseline Plan-vs-Actual compares against.
-    func setBaseline(_ id: Scenario.ID?) {
-        scenarios.baselineID = id
-    }
-
-    /// The plan the Monthly check-in compares against: the baseline Scenario, or the main plan.
-    var baselinePlan: Plan { scenarios.baseline?.plan ?? mainPlan }
-
-    /// The baseline's name, for "compared with" wording.
-    var baselineName: String { scenarios.baseline?.name ?? Self.mainPlanName }
-
-    /// Every plan to compare, main plan first: (id, name, plan), where a nil id is the main plan.
-    var allPlans: [(id: Scenario.ID?, name: String, plan: Plan)] {
-        [(nil, Self.mainPlanName, mainPlan)] + scenarios.list.map { ($0.id, $0.name, $0.plan) }
     }
 
     /// Any plan's Projection, valued in the selected dollars, worked out once per plan.
@@ -332,7 +222,7 @@ final class Workspace {
     func chooseBackupFolder() {
         let panel = NSOpenPanel()
         panel.title = "Choose Backup Folder"
-        panel.message = "MapleNest copies the plan file here after each change and once a day. Pick your Google Drive folder so the copies leave this Mac."
+        panel.message = "Pick a Google Drive folder to keep copies off this Mac."
         panel.prompt = "Choose"
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
@@ -356,7 +246,7 @@ final class Workspace {
         guard let backupFolder, let planFile else { return }
         let alert = NSAlert()
         alert.messageText = "Restore the Backup from \(backup.date.formatted(date: .long, time: .shortened))?"
-        alert.informativeText = "The plan now in MapleNest is backed up first, so you can go back to it."
+        alert.informativeText = "Your current plan is backed up first."
         alert.addButton(withTitle: "Restore")
         alert.addButton(withTitle: "Cancel")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -364,10 +254,8 @@ final class Workspace {
             let restored = try backupFolder.restore(backup, into: planFile)
             pendingBackup?.cancel()
             restoring = true
-            mainPlan = restored
-            scenarios = (try? planFile.loadScenarios()) ?? Scenarios()
+            plan = restored
             restoring = false
-            if let id = selectedScenarioID, scenarios[id] == nil { selectedScenarioID = nil }
             backupProblem = nil
         } catch {
             let failed = NSAlert(error: error)
@@ -385,7 +273,7 @@ final class Workspace {
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            try PlanJSON.encode(mainPlan).write(to: url, options: .atomic)
+            try PlanJSON.encode(plan).write(to: url, options: .atomic)
         } catch {
             let alert = NSAlert(error: error)
             alert.messageText = "The plan could not be exported."
@@ -416,12 +304,12 @@ final class Workspace {
     /// Plan-vs-Actual from the last good read of InvestmentTracker, or nil before any read. Always in
     /// the tracker's own (future) dollars, because Actuals are.
     var planVsActual: PlanVsActual? {
-        tracker.lastGoodRead.map { PlanVsActual(plan: baselinePlan, read: $0, rules: .rules2026) }
+        tracker.lastGoodRead.map { PlanVsActual(plan: plan, read: $0, rules: .rules2026) }
     }
 
-    /// Moves the month Plan-vs-Actual compares from. It belongs to the Household, so every plan moves.
+    /// Moves the month Plan-vs-Actual compares from.
     func setTrackingStart(_ month: String) {
-        updateEveryPlan { $0.trackingStartMonth = month }
+        updatePlan { $0.trackingStartMonth = month }
     }
 
     /// Asks where to save, then writes Plan-vs-Actual as CSV.
@@ -459,13 +347,12 @@ final class Workspace {
     var spendingBands: [ChartPhase] { nominalProjection(of: plan).spendingBands(for: plan) }
 
     /// The Projection in future dollars, worked out once per plan: finding the Funded Percent re-runs
-    /// the engine many times, and several views read it on every redraw. Keeps the last few plans,
-    /// enough for the main plan and its Scenarios side by side.
+    /// the engine many times, and several views read it on every redraw. Keeps the last few plans.
     private func nominalProjection(of plan: Plan) -> Projection {
         if let i = projectionCache.firstIndex(where: { $0.plan == plan }) { return projectionCache[i].projection }
         let fresh = project(plan, rules: .rules2026, goal: plan.optimizationGoal)
         projectionCache.append((plan, fresh))
-        if projectionCache.count > max(8, scenarios.list.count + 2) { projectionCache.removeFirst() }
+        if projectionCache.count > 8 { projectionCache.removeFirst() }
         return fresh
     }
     @ObservationIgnored private var projectionCache: [(plan: Plan, projection: Projection)] = []
@@ -478,8 +365,7 @@ final class Workspace {
 
     /// The Stress Test of `plan` drawn with `strategy`, or nil while it runs.
     func stressTest(of plan: Plan, strategy: WithdrawalStrategy) -> StressTest? {
-        stressTests.capacity = max(8, scenarios.list.count + 4)
-        return stressTests.result(for: StressTestInput(plan: plan, strategy: strategy))?.valued(in: dollars)
+        stressTests.result(for: StressTestInput(plan: plan, strategy: strategy))?.valued(in: dollars)
     }
     @ObservationIgnored private let stressTests = BackgroundResults<StressTestInput, StressTest> {
         MapleNestEngine.stressTest($0.plan, rules: .rules2026, strategy: $0.strategy)
@@ -519,18 +405,18 @@ final class Workspace {
 
     /// The last Opportunity applied, with the plan before it, for one-click undo. Cleared once the plan
     /// on screen changes in any other way.
-    private(set) var appliedOpportunity: (title: String, before: Plan, after: Plan, scenario: Scenario.ID?)?
+    private(set) var appliedOpportunity: (title: String, before: Plan, after: Plan)?
 
     /// The applied Opportunity that can still be undone on the plan on screen, if any.
     var undoableOpportunity: String? {
-        guard let applied = appliedOpportunity, applied.scenario == selectedScenarioID, applied.after == plan
+        guard let applied = appliedOpportunity, applied.after == plan
         else { return nil }
         return applied.title
     }
 
     /// Sets the plan on screen to the plan with the Opportunity's change.
     func apply(_ opportunity: Opportunity) {
-        appliedOpportunity = (opportunity.title, plan, opportunity.plan, selectedScenarioID)
+        appliedOpportunity = (opportunity.title, plan, opportunity.plan)
         plan = opportunity.plan
     }
 
@@ -539,12 +425,6 @@ final class Workspace {
         guard undoableOpportunity != nil, let applied = appliedOpportunity else { return }
         plan = applied.before
         appliedOpportunity = nil
-    }
-
-    /// A new Scenario with the Opportunity's change, shown in the picker; the plan on screen is untouched.
-    func newScenario(from opportunity: Opportunity) {
-        let name = scenarios.list.contains { $0.name == opportunity.title } ? scenarios.unusedName() : opportunity.title
-        selectedScenarioID = scenarios.add(named: name, copying: opportunity.plan)
     }
 
     /// Asks where to save, then writes the Projection as CSV in the selected dollars.
@@ -563,22 +443,21 @@ final class Workspace {
         }
     }
 
-    /// Asks for a folder, then writes the plan on screen's cross-check files (config.json,
-    /// transactions.csv, balances.csv) into a folder named after it, for an outside tool to
+    /// Asks for a folder, then writes the plan's cross-check files (config.json,
+    /// transactions.csv, balances.csv) into a new folder, for an outside tool to
     /// recompute (docs/cross-check.md). Always nominal dollars, whatever the view shows.
     func exportCrossCheckFiles() {
         let panel = NSOpenPanel()
         panel.title = "Export Cross-check Files"
-        panel.message = "MapleNest writes config.json, transactions.csv and balances.csv into a new folder here."
+        panel.message = "The files go into a new folder here."
         panel.prompt = "Export"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let name = selectedPlanName.replacingOccurrences(of: "/", with: "-")
         do {
-            try crossCheckFiles(plan, rules: .rules2026, goal: plan.optimizationGoal, scenario: selectedPlanName)
-                .write(to: url.appendingPathComponent("\(name) cross-check"))
+            try crossCheckFiles(plan, rules: .rules2026, goal: plan.optimizationGoal, scenario: "MapleNest plan")
+                .write(to: url.appendingPathComponent("MapleNest plan cross-check"))
         } catch {
             let alert = NSAlert(error: error)
             alert.messageText = "The cross-check files could not be exported."
@@ -646,7 +525,7 @@ enum SamplePlan {
 enum Screen: String, CaseIterable, Identifiable {
     case overview
     case people, accounts, saving, spending, benefits, assumptions
-    case withdrawals, timing, scenarios
+    case withdrawals, timing
     case netWorth, cashFlow, taxes, stress, yearByYear
     case checkIn, thisYear
 
@@ -671,7 +550,6 @@ enum Screen: String, CaseIterable, Identifiable {
         case .withdrawals: "Withdrawal strategy"
         case .timing: "CPP and OAS timing"
         case .stress: "Stress test"
-        case .scenarios: "Scenarios"
         case .checkIn: "Monthly check-in"
         case .thisYear: "This year's actions"
         }
@@ -693,7 +571,6 @@ enum Screen: String, CaseIterable, Identifiable {
         case .withdrawals: "arrow.down.right.circle"
         case .timing: "calendar"
         case .stress: "waveform.path.ecg"
-        case .scenarios: "square.on.square"
         case .checkIn: "checkmark.circle"
         case .thisYear: "list.bullet"
         }
@@ -703,7 +580,7 @@ enum Screen: String, CaseIterable, Identifiable {
     static let groups: [(title: String?, screens: [Screen])] = [
         (nil, [.overview]),
         ("Your plan", [.people, .accounts, .saving, .spending, .benefits, .assumptions]),
-        ("Decisions", [.withdrawals, .timing, .scenarios]),
+        ("Decisions", [.withdrawals, .timing]),
         ("Results", [.netWorth, .cashFlow, .taxes, .stress, .yearByYear]),
         ("Tracking", [.checkIn, .thisYear]),
     ]

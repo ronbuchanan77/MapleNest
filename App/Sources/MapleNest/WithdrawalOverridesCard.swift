@@ -12,7 +12,7 @@ struct WithdrawalOverridesCard: View {
         let optimized = workspace.projection(of: plan.withoutWithdrawalOverrides)
         Card {
             CardTitle(title: "Withdrawal overrides by spending phase",
-                      subtitle: "How each phase's withdrawals are split, RRIF and LIF minimums included. Customize a phase to set your own shares; if one kind of account runs out, the strategy's order covers the rest.")
+                      subtitle: "If an account type runs out, the strategy's order covers the rest.")
             Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 10) {
                 GridRow {
                     Text("Phase")
@@ -49,7 +49,7 @@ struct WithdrawalOverridesCard: View {
                 }
                 Button("Clear") { workspace.plan.clearWithdrawalOverride(forPhase: phase) }
                     .buttonStyle(OutlineButtonStyle())
-                    .help("Returns \(phase) to MapleNest's split")
+                    .help("Go back to MapleNest's split")
             } else {
                 ForEach(WithdrawalSource.allCases, id: \.self) { _ in Color.clear.frame(width: 1, height: 1) }
                 Button("Customize") {
@@ -58,7 +58,6 @@ struct WithdrawalOverridesCard: View {
                         WithdrawalOverride(phase: phase, shares: split.isEmpty ? [.nonRegistered: 1] : split))
                 }
                 .buttonStyle(OutlineButtonStyle())
-                .help("Sets your own shares for \(phase)")
             }
         }
     }
@@ -78,7 +77,7 @@ struct WithdrawalOverridesCard: View {
         let changes = HeadlineNumbers(workspace.projection).compared(with: HeadlineNumbers(optimized))
             .filter { TimingGrid.measures.contains($0.measure) }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("With your overrides, against the plan without them").font(.system(size: 12.5, weight: .medium))
+            Text("Effect of your overrides").font(.system(size: 12.5, weight: .medium))
                 .padding(.top, 12)
             HStack(spacing: 24) {
                 ForEach(changes, id: \.measure) { change in

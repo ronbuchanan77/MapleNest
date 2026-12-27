@@ -5,8 +5,7 @@ import SwiftUI
 struct SavingScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ScreenTitle(title: "Saving",
-                        lead: "How much room you have in registered accounts, what you keep saving, one-time deposits, and where the savings go.")
+            ScreenTitle(title: "Saving")
             RoomReminder()
             ContributionRoomCard()
             UnplacedSavingsNotice()
@@ -25,11 +24,8 @@ private struct ContributionsCard: View {
         @Bindable var workspace = workspace
         let contributions = workspace.plan.recurringContributions
         Card {
-            CardTitle(title: "What you keep saving",
-                      subtitle: "Household savings, each over its own dates. Add or split entries to save different amounts at different times. MapleNest places them within Contribution Room, in the order set under “Where savings go”.")
-            if contributions.isEmpty {
-                Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
-            } else {
+            CardTitle(title: "What you keep saving")
+            if !contributions.isEmpty {
                 WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(contributions.indices, id: \.self) { i in

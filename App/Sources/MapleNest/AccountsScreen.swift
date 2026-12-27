@@ -8,10 +8,7 @@ struct AccountsScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
-                ScreenTitle(
-                    title: "Accounts and property",
-                    lead: "Accounts come from InvestmentTracker. Map each one to an owner and account type once; new accounts get flagged."
-                )
+                ScreenTitle(title: "Accounts and property")
                 Spacer()
                 Button("Refresh from InvestmentTracker") { workspace.refreshTracker() }
                     .buttonStyle(OutlineButtonStyle())
@@ -38,7 +35,6 @@ struct ExpectedReturnField: View {
                     get: { account.usesDefaultReturn },
                     set: { workspace.plan.setUsesDefaultReturn($0, forAccountAt: accountIndex) }
                 ), width: account.usesDefaultReturn ? RowWidth.expectedReturn : RowWidth.expectedReturn - 8 - 76)
-                .help("Follow the plan-wide default return, or type one for this account")
                 if !account.usesDefaultReturn {
                     PercentField(label: "\(account.name) Expected Return",
                                  value: $workspace.plan.accounts[accountIndex].expectedReturn)

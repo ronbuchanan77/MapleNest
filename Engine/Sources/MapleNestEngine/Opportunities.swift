@@ -79,7 +79,7 @@ public func opportunities(_ plan: Plan, rules: Rules, grids: [TimingGrid]) -> [O
         guard today > 0, future > 0 else { return nil }
         return Opportunity(change: change,
                            title: change == .optimizerWithdrawals
-                               ? "Let the optimizer choose withdrawals: \(alt.strategy.name)" : title,
+                               ? "Clear your withdrawal overrides and use \u{201C}\(alt.strategy.name)\u{201D}" : title,
                            plan: changed, measure: measure, today: today, future: future)
     }
     return found.sorted { a, b in

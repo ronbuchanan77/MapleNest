@@ -195,7 +195,6 @@ MapleNest writes keys in alphabetical order with two-space indents. Readers shou
 
 ## How Plan-vs-Actual compares
 
-- The baseline is the main plan, or the Scenario marked as baseline on the Scenarios screen.
 - The baseline Projection starts from the balances of the tracking start month (`trackingStartMonth`) with the plan's current inputs, so a new Snapshot moves the plan's own Projection on but not the baseline.
 - The baseline's first year is read as that month, its next year as the same month a year later, and so on. Months in between are interpolated in a straight line, per Account.
 - Only Accounts mapped to InvestmentTracker are compared. Each complete month from the start month on gets a status: on track when Actuals are at or above the Projection, behind when below, with the difference in dollars and as a percent of the Projection. Incomplete months are flagged and left out.
@@ -210,4 +209,4 @@ New plan inputs (contributions, Spending Phases, benefits and so on) are added a
 
 The plan file is a SQLite database, `~/Library/Application Support/MapleNest/Plan.maplenest` by default. MapleNest reopens the last file it used on launch and saves after every change. Its `plan` table has one row: `json` holds the document above and `saved_at` holds the time of the last save (ISO 8601, UTC). The mapping from InvestmentTracker accounts to a Spouse and Account Type is the `tracker` field on each Account.
 
-Scenarios are in the `scenarios` table, one row each: `id` (a UUID), `position` (display order from 0), `name`, `json` (the Scenario's whole plan as a document in the format above) and `is_baseline` (`1` on the Scenario Plan-vs-Actual tracks against, `0` elsewhere; when no row has `1`, the main plan in the `plan` table is the baseline). A file written before Scenarios existed has no rows, so it opens with none. The JSON export holds the main plan only. Later versions add a table for cached Actuals.
+Plan files from version 1.0 can also have a `scenarios` table. MapleNest no longer reads or changes it; the rows stay for when scenario planning returns ([issue 17](https://github.com/ronbuchanan77/MapleNest/issues/17)). Later versions add a table for cached Actuals.

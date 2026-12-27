@@ -2,7 +2,7 @@ import MapleNestEngine
 import SwiftUI
 
 /// Overview: changes the engine found that improve the plan on its Optimization Goal, largest first,
-/// each with its dollar effect, a one-click apply (with undo) and a way to try it as a Scenario.
+/// each with its dollar effect and a one-click apply (with undo).
 struct OpportunitiesCard: View {
     @Environment(Workspace.self) private var workspace
 
@@ -10,7 +10,7 @@ struct OpportunitiesCard: View {
         let goal = workspace.plan.optimizationGoal
         Card {
             CardTitle(title: "Opportunities",
-                      subtitle: "Changes that improve the plan for \u{201C}\(goal.title)\u{201D}, in the dollars chosen above")
+                      subtitle: "Goal: \(goal.title)")
             if let title = workspace.undoableOpportunity {
                 HStack {
                     Text("Applied: \(title)").foregroundStyle(Theme.ink2)
@@ -23,7 +23,7 @@ struct OpportunitiesCard: View {
             }
             if let list = workspace.opportunities {
                 if list.isEmpty {
-                    Text("No changes found that would improve the plan. The start ages and withdrawals are already the best the engine can find.")
+                    Text("No improvements found.")
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.ink2)
                 } else {
@@ -37,7 +37,7 @@ struct OpportunitiesCard: View {
             } else {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Text("Trying start ages and withdrawals…").foregroundStyle(Theme.ink2)
+                    Text("Looking for improvements…").foregroundStyle(Theme.ink2)
                 }
                 .font(.system(size: 13))
             }
@@ -53,12 +53,8 @@ struct OpportunitiesCard: View {
                     .monospacedDigit()
             }
             Spacer()
-            Button("Make a Scenario") { workspace.newScenario(from: opportunity) }
-                .buttonStyle(OutlineButtonStyle())
-                .help("Copies the plan into a new Scenario with this change, leaving this plan as it is")
             Button("Apply") { workspace.apply(opportunity) }
                 .buttonStyle(PrimaryButtonStyle())
-                .help("Makes this change to the plan on screen; you can undo it")
         }
         .font(.system(size: 13))
         .padding(.vertical, 9)

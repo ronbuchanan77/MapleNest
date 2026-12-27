@@ -29,7 +29,6 @@ struct WorkspaceView: View {
                         case .cashFlow: CashFlowScreen()
                         case .taxes: TaxesScreen()
                         case .stress: StressTestScreen()
-                        case .scenarios: ScenariosScreen()
                         case .checkIn: CheckInScreen()
                         case .thisYear: ThisYearScreen()
                         case .withdrawals: WithdrawalStrategyScreen()
@@ -55,23 +54,6 @@ struct WorkspaceView: View {
         .foregroundStyle(Theme.ink)
         .font(.system(size: 14))
         .ignoresSafeArea(edges: .top)
-    }
-}
-
-struct PlaceholderScreen: View {
-    let screen: Screen
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(screen.title)
-                .font(.system(size: 24, weight: .semibold))
-                .tracking(-0.4)
-            Card {
-                Text("Coming in a later ticket.")
-                    .foregroundStyle(Theme.ink2)
-                    .frame(maxWidth: .infinity, minHeight: 200)
-            }
-        }
     }
 }
 
