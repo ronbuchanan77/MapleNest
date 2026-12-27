@@ -23,6 +23,9 @@ struct MapleNestApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1400, height: 900)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About MapleNest") { AboutPanel.show() }
+            }
             CommandGroup(after: .saveItem) {
                 Button("Export Plan as JSON…") { workspace.exportJSON() }
                     .keyboardShortcut("e", modifiers: [.command, .shift])

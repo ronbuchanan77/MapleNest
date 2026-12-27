@@ -27,6 +27,10 @@ swiftc -o "$icon/make-icon" App/Sources/MapleNest/IconArt.swift scripts/make-ico
 "$icon/make-icon" "$icon/AppIcon.iconset"
 iconutil -c icns "$icon/AppIcon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
 
+# The build number is the commit count; the About window shows it with the build date.
+build="$(git rev-list --count HEAD)"
+build_date="$(LC_ALL=C date '+%-d %b %Y')"
+
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -39,7 +43,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.1.0</string>
-    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleVersion</key><string>$build</string>
+    <key>BuildDate</key><string>$build_date</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.finance</string>
     <key>NSHighResolutionCapable</key><true/>
