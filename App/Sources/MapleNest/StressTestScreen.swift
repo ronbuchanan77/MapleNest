@@ -12,7 +12,7 @@ struct StressTestScreen: View {
             HStack(alignment: .bottom, spacing: 16) {
                 ScreenTitle(
                     title: "Stress test",
-                    lead: "The plan is run \(StressTest.defaultRuns.formatted()) times with returns that vary each year. Success means all spending is funded."
+                    lead: "\(StressTest.defaultRuns.formatted()) simulated markets. Each year's returns swing around every account's expected return by the volatility (\(workspace.plan.volatility.formatted(.percent.precision(.fractionLength(0...1))))), and the withdrawal strategy stays the same. The same plan always gives the same answer."
                 )
                 Spacer()
                 // UX review B3: volatility is an assumption, so it lives on the Assumptions page.
@@ -26,7 +26,7 @@ struct StressTestScreen: View {
                 Card {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small)
-                        Text("Running the stress test…").foregroundStyle(Theme.ink2)
+                        Text("Running \(StressTest.defaultRuns.formatted()) markets…").foregroundStyle(Theme.ink2)
                     }
                     .frame(maxWidth: .infinity, minHeight: 200)
                 }
@@ -59,7 +59,8 @@ private struct StressResults: View {
         }
         .monospacedDigit()
         Card {
-            CardTitle(title: "Range of net worth")
+            CardTitle(title: "Range of net worth",
+                      subtitle: "Shaded bands hold the middle 50% and 80% of outcomes, in the dollars chosen above")
             FanChart(stress: stress)
                 .containerRelativeFrame(.vertical) { height, _ in max(380, height - 360) }
         }

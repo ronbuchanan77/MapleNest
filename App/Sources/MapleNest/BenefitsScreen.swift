@@ -8,7 +8,10 @@ struct BenefitsScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ScreenTitle(title: "Benefits and pensions")
+            ScreenTitle(
+                title: "Benefits and pensions",
+                lead: "Type the estimates from your Service Canada account. Start ages can be anywhere from 60 to 70 for CPP and 65 to 70 for OAS."
+            )
             HStack(alignment: .top, spacing: 14) {
                 ForEach(workspace.plan.spouses.indices, id: \.self) { BenefitsCard(index: $0) }
             }
@@ -28,7 +31,7 @@ private struct BenefitsCard: View {
         let name = spouse.name
         Card {
             CardTitle(title: name,
-                      subtitle: "CPP estimate from My Service Canada Account. 2026 maximum: \(Money.full(rules.cppMaximumAt65.value)) a year.")
+                      subtitle: "CPP estimate at 65 from My Service Canada Account. The most anyone gets at 65 in 2026 is \(Money.full(rules.cppMaximumAt65.value)) a year.")
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                 GridRow {
                     Text("CPP estimate at 65, a year")
@@ -141,7 +144,7 @@ private struct LifetimeBenefitsCard: View {
         let years = workspace.projection.years
         let benefits = years.flatMap(\.benefits)
         Card {
-            CardTitle(title: "Lifetime government benefits")
+            CardTitle(title: "Lifetime government benefits", subtitle: "With this plan's start ages, in the dollars chosen above")
             Grid(alignment: .leading, horizontalSpacing: 40, verticalSpacing: 6) {
                 row("Lifetime CPP", benefits.reduce(0) { $0 + $1.cpp })
                 row("Lifetime OAS", benefits.reduce(0) { $0 + $1.oas })

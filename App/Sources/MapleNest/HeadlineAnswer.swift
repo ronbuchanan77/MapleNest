@@ -14,9 +14,9 @@ enum Headline {
         return "Your money lasts past \(endAge) with \(Money.short(projection.endingBalance)) left"
     }
 
-    /// "You can afford up to $96,000 a year in the go-go years, …" for the first Spending Phase.
+    /// "Up to $96,000 a year is affordable in the go-go years." for the first Spending Phase.
     static func detail(_ projection: Projection, plan: Plan) -> String? {
         guard let first = plan.spendingPhases.first, let most = projection.mostIncomeSupported(in: first) else { return nil }
-        return "You can afford up to \(Money.full(most)) a year in the \(first.name.lowercased()) years, in today's dollars, with the other phases in proportion."
+        return "Up to \(Money.full(most)) a year in today's dollars is affordable in the \(first.name.lowercased()) years, with the other phases scaled the same way."
     }
 }

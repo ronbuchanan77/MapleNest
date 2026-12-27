@@ -10,7 +10,8 @@ struct NetWorthScreen: View {
         let plan = workspace.plan
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
-                ScreenTitle(title: "Net worth")
+                ScreenTitle(title: "Net worth",
+                            lead: "Every Account, the Home and the Mortgage through retirement. Hover any year for its values, or click it for the detail.")
                 Spacer()
                 WhoFilter()
             }

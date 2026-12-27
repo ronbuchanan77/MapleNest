@@ -48,11 +48,11 @@ public struct DepositSource: Sendable, Equatable {
     /// Why the money is split, when it is: every Account but the last was filled to its Contribution
     /// Room (or a pinned Account took what fitted) before the next took the rest. Nil for one Account.
     public var overflowNote: String? {
-        guard placements.count > 1 else { return nil }
+        guard placements.count > 1, let last = placements.last else { return nil }
         let filled = placements.dropLast().map(\.accountName)
         let list = filled.count == 1 ? filled[0]
             : filled.dropLast().joined(separator: ", ") + " and " + filled[filled.count - 1]
-        return "Filled the room in \(list)."
+        return "Filled the room in \(list), then the rest went to \(last.accountName)."
     }
 }
 

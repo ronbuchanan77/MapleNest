@@ -30,7 +30,7 @@ struct TaxesScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
                 ScreenTitle(title: "Taxes",
-                            lead: "Tax on the final return is not included.")
+                            lead: "Federal and Ontario tax each year, including the Ontario surtax and Health Premium, and OAS recovery (clawback). Click any year for the detail.")
                 Spacer()
                 WhoFilter()
             }
@@ -52,7 +52,7 @@ struct TaxesScreen: View {
                 .containerRelativeFrame(.vertical) { height, _ in max(380, height - 400) }
             }
             Card {
-                CardTitle(title: "Lifetime totals")
+                CardTitle(title: "Lifetime totals", subtitle: "Every year of the Projection, in the dollars chosen above")
                 Grid(alignment: .leading, horizontalSpacing: 40, verticalSpacing: 6) {
                     row("Spending", Money.full(totals.spending))
                     row("Tax", Money.full(totals.tax))

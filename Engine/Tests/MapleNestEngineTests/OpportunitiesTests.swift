@@ -106,7 +106,7 @@ private func expectDollars(_ actual: Double, _ expected: Double, sourceLocation:
     expectDollars(opportunity.effect(in: .future), base.lifetimeTaxWithFinalReturn - alt.lifetimeTaxWithFinalReturn)
     expectDollars(opportunity.effect(in: .today),
                   base.valued(in: .today).lifetimeTaxWithFinalReturn - alt.valued(in: .today).lifetimeTaxWithFinalReturn)
-    #expect(opportunity.title == "Clear your withdrawal overrides and use \u{201C}\(alt.strategy.name)\u{201D}")
+    #expect(opportunity.title == "Let the optimizer choose withdrawals: \(alt.strategy.name)")
 }
 
 @Test func forTheHighestSpendingGoalTheEffectIsTheExtraYearlySpending() {

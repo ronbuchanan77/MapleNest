@@ -57,6 +57,23 @@ struct WorkspaceView: View {
     }
 }
 
+struct PlaceholderScreen: View {
+    let screen: Screen
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(screen.title)
+                .font(.system(size: 24, weight: .semibold))
+                .tracking(-0.4)
+            Card {
+                Text("Coming in a later ticket.")
+                    .foregroundStyle(Theme.ink2)
+                    .frame(maxWidth: .infinity, minHeight: 200)
+            }
+        }
+    }
+}
+
 /// A white rounded panel with a hairline border.
 struct Card<Content: View>: View {
     @ViewBuilder var content: Content

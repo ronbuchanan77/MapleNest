@@ -12,7 +12,7 @@ struct WithdrawalStrategyScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             ScreenTitle(
                 title: "Withdrawal strategy",
-                lead: "Pick a goal. The plan uses the strategy that meets it best."
+                lead: "MapleNest tests several strategies and picks the one that best meets your goal. Pick a goal to use it; the others show what you would trade."
             )
             HStack(alignment: .top, spacing: 10) {
                 ForEach(OptimizationGoal.allCases, id: \.self) { goal in
@@ -28,12 +28,12 @@ struct WithdrawalStrategyScreen: View {
             }
             Card {
                 CardTitle(title: "Strategy in use",
-                          subtitle: projection.strategy.summary(rules: .rules2026))
+                          subtitle: "\(projection.strategy.name): \(projection.strategy.summary(rules: .rules2026))")
                 CandidateTable(optimization: optimization, inUse: projection.strategy, dollars: workspace.dollars)
             }
             WithdrawalOverridesCard()
             Card {
-                CardTitle(title: "Withdrawals by account", subtitle: "Before tax")
+                CardTitle(title: "Withdrawals by account", subtitle: "Each year in retirement, before tax")
                 StackedYearChart(
                     stacks: WithdrawalSeries.years(projection).map { year in
                         YearStack(year: year, up: WithdrawalSeries.amounts(year))
@@ -63,8 +63,7 @@ private struct GoalCard: View {
         Button(action: choose) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(goal.title).font(.system(size: 14, weight: .semibold))
-                // Keeps its line on every card, so the figures line up.
-                Text("In use").foregroundStyle(Theme.ink3).opacity(inUse ? 1 : 0).accessibilityHidden(!inUse)
+                Text(inUse ? "In use" : goal.detail).foregroundStyle(Theme.ink3)
                 if let result {
                     Text(result.strategy.name).font(.system(size: 13, weight: .medium)).padding(.top, 6)
                     Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 5) {

@@ -145,8 +145,6 @@ struct YearTracker: View {
                     hoveredAge = hovered(at: location, in: geometry)
                     hoveredSegment?.wrappedValue = segment(at: location, in: geometry)
                 }
-                // A pointing hand over a bar says it can be clicked.
-                .pointerStyle(onSelect != nil && hoveredAge != nil ? .link : nil)
                 .onTapGesture { location in
                     if let age = age(at: location, in: geometry) { onSelect?(axis.year(age)) }
                 }

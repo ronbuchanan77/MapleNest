@@ -9,7 +9,7 @@ struct ContributionRoomCard: View {
         let spouses = workspace.plan.spouses
         Card {
             CardTitle(title: "Contribution room",
-                      subtitle: "From CRA My Account. New RRSP room is on your Notice of Assessment.")
+                      subtitle: "From CRA My Account: this year's RRSP deduction limit and TFSA room. New RRSP room comes from your Notice of Assessment, never from salary. MapleNest adds the TFSA limit each January and never puts more into an account than its room.")
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
                 GridRow {
                     header("")
@@ -27,7 +27,7 @@ struct ContributionRoomCard: View {
                     Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal)
                 }
             }
-            Text("Set a marginal rate to reinvest RRSP and FHSA refunds the next year.")
+            Text("With a marginal rate, the tax refund on RRSP and FHSA contributions is reinvested the next year. Leave it not set to ignore refunds.")
                 .font(.system(size: 12))
                 .foregroundStyle(Theme.ink3)
                 .padding(.top, 10)
@@ -86,7 +86,7 @@ private struct MarginalRatePicker: View {
     }
 }
 
-/// The Allocation Order, with each Account Type movable up or down.
+/// The Allocation Order, explained, with each Account Type movable up or down.
 struct AllocationOrderCard: View {
     @Environment(Workspace.self) private var workspace
 
@@ -94,10 +94,10 @@ struct AllocationOrderCard: View {
         let order = workspace.plan.allocationOrder
         Card {
             CardTitle(title: "Where savings go",
-                      subtitle: "Each type is filled to its room before the next.")
+                      subtitle: "MapleNest fills each account type up to its room before the next, starting with the Accounts of the Spouse the saving stops with. Move a type up or down to change the order.")
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(order.enumerated()), id: \.element) { i, type in
-                    HStack(spacing: 12) {
+                    HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "line.3.horizontal")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Theme.ink3)
@@ -107,7 +107,12 @@ struct AllocationOrderCard: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Theme.ink3)
                             .frame(width: 16, alignment: .trailing)
-                        Text(type.rawValue).fontWeight(.semibold)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(type.rawValue).fontWeight(.semibold)
+                            Text(Self.reason(type))
+                                .font(.system(size: 12.5))
+                                .foregroundStyle(Theme.ink2)
+                        }
                         Spacer(minLength: 8)
                         moveButton("chevron.up", "Move \(type.rawValue) up", disabled: i == 0) { move(i, by: -1) }
                         moveButton("chevron.down", "Move \(type.rawValue) down", disabled: i == order.count - 1) {
@@ -168,6 +173,20 @@ struct AllocationOrderCard: View {
             .accessibilityLabel(label)
         }
     }
+
+    /// Why each type sits where it does in the default order.
+    static func reason(_ type: AccountType) -> String {
+        switch type {
+        case .fhsa: "Deductible going in and tax-free coming out for a first home. Used only for a Spouse with FHSA room."
+        case .rrsp: "Deductible, so each contribution earns a refund. Stops at the Retirement Date or the year the Spouse turns 71."
+        case .spousalRRSP: "Uses the contributing Spouse's RRSP room and evens out retirement income between Spouses."
+        case .tfsa: "Grows and comes out tax-free. Room grows each January, and withdrawals come back the next year."
+        case .nonRegistered: "No limit, so it takes whatever is left."
+        case .rrif: "Takes no new money."
+        case .lira: "Locked in: takes no new money."
+        case .lif: "Takes no new money."
+        }
+    }
 }
 
 /// The January reminder to type this year's Contribution Room from CRA My Account.
@@ -178,7 +197,7 @@ struct RoomReminder: View {
         let thisYear = CalendarDates.fromDate(.now).year
         if workspace.plan.contributionRoomUpdated.map({ $0.year < thisYear }) ?? true {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
-                Text("Update your RRSP and TFSA room for \(String(thisYear)) from CRA My Account.")
+                Text("It's \(String(thisYear)): update each Spouse's RRSP deduction limit and TFSA room from CRA My Account.")
                 Spacer(minLength: 8)
                 if workspace.screen != .saving {
                     Button("Update room") { workspace.screen = .saving }
@@ -199,7 +218,7 @@ struct UnplacedSavingsNotice: View {
         let unplaced = workspace.projection.years.reduce(0) { $0 + $1.unplaced }
         if unplaced >= 0.5 {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
-                Text("\(Money.full(unplaced)) of savings doesn't fit in any Contribution Room and is left out of the plan. Add a Non-registered Account to hold it.")
+                Text("\(Money.full(unplaced)) of savings and one-time deposits doesn't fit in any Contribution Room and is left out of the Projection. Add a Non-registered Account to take it.")
             }
         }
     }

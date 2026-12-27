@@ -45,18 +45,18 @@ public enum WithdrawalStrategy: Hashable, Sendable {
         }
     }
 
-    /// The order the strategy draws accounts in, for the UI. `rules` gives the bracket ceiling in
+    /// One sentence on what the strategy does, for the UI. `rules` gives the bracket ceiling in
     /// today's dollars.
     public func summary(rules: Rules) -> String {
         switch self {
         case .nonRegisteredFirst:
-            "Non-registered first, then RRSPs and RRIFs, then TFSAs."
+            "Draw non-registered accounts first, then RRSPs and RRIFs, and keep TFSAs for last."
         case .registeredFirst:
-            "RRSPs and RRIFs first, then non-registered, then TFSAs."
+            "Draw RRSPs and RRIFs first, then non-registered accounts, and keep TFSAs for last."
         case .equalizeSpouses:
-            "RRSPs and RRIFs from whoever has less taxable income, then non-registered, then TFSAs."
+            "Draw RRSPs and RRIFs from whichever of you has less taxable income, then non-registered accounts, and keep TFSAs for last."
         case .meltdown(let bracket):
-            "RRSPs and RRIFs up to \(Self.dollars(meltdownCeiling(bracket, rules: rules) ?? 0)) of taxable income each a year, then non-registered, then TFSAs."
+            "Draw RRSPs and RRIFs each year up to \(Self.dollars(meltdownCeiling(bracket, rules: rules) ?? 0)) of taxable income each, then non-registered accounts, and keep TFSAs for last."
         }
     }
 
