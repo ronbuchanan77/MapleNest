@@ -193,7 +193,9 @@ struct BarTooltipMark<Content: View>: ChartContent {
     }
 }
 
-/// A series row in a stacked chart's tooltip, bold and larger when its segment is hovered.
+/// A series row in a stacked chart's tooltip, bold and larger when its segment is hovered. The row always
+/// takes the room of its highlighted form: the chart keeps the tooltip's first size, so a row that grew
+/// on hover would wrap and push the last rows out of the card.
 struct TooltipSeriesRow: View {
     let name: String
     let color: Color
@@ -205,12 +207,25 @@ struct TooltipSeriesRow: View {
         HStack(spacing: 14) {
             HStack(spacing: 6) {
                 RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 8, height: 8)
-                Text(name).foregroundStyle(highlighted ? Theme.ink : nameColor)
+                text(name, weight: .regular, alignment: .leading)
+                    .foregroundStyle(highlighted ? Theme.ink : nameColor)
             }
-            Spacer()
-            Text(Money.full(amount)).fontWeight(highlighted ? .bold : .semibold)
+            Spacer(minLength: 0)
+            text(Money.full(amount), weight: .semibold, alignment: .trailing)
         }
-        .font(.system(size: highlighted ? 14 : 12, weight: highlighted ? .bold : .regular))
+    }
+
+    private func text(_ string: String, weight: Font.Weight, alignment: Alignment) -> some View {
+        Text(string)
+            .font(.system(size: 14, weight: .bold))
+            .hidden()
+            .overlay(alignment: alignment) {
+                Text(string)
+                    .font(.system(size: highlighted ? 14 : 12, weight: highlighted ? .bold : weight))
+                    .fixedSize()
+            }
+            .lineLimit(1)
+            .fixedSize()
     }
 }
 
