@@ -171,24 +171,13 @@ _Avoid_: Tip, recommendation
 Something to do this calendar year to follow the plan, such as a contribution to a specific Account or a RRIF conversion.
 _Avoid_: Task, to-do
 
-**Scenario**:
-A named variation of the plan's inputs: a full copy of a plan that Alex can change freely, compared with the baseline by the change in each headline number (marked favourable or unfavourable) and a list of what it changes. A new Snapshot, tracker mappings and the Tracking Start apply to every Scenario, so a Scenario only differs by what Alex changed in it.
-_Avoid_: Version, what-if (in the UI)
-
-**Base plan**:
-The main plan in the plan file, which the JSON export holds. Scenarios are copied from it or from each other.
-_Avoid_: Default scenario
-
-**Baseline**:
-The one plan, the Base plan or a Scenario, that Scenarios are compared with and Plan-vs-Actual tracks against. The Base plan unless Alex marks a Scenario; deleting that Scenario makes the Base plan the baseline again.
-
 ## Tracking
 
 **Actual**:
 The Household's real balances for one month, read from InvestmentTracker.
 
 **Plan-vs-Actual**:
-The comparison of Actuals with the Projection, summarised as on track (at or above the Projection) or behind (below it). It compares against a baseline Projection that starts from the Tracking Start month, interpolated within each year.
+The comparison of Actuals with the Projection, summarised as on track (at or above the Projection) or behind (below it). It compares against a baseline Projection of the plan that starts from the Tracking Start month, interpolated within each year.
 
 **Tracking Start**:
 The InvestmentTracker month Plan-vs-Actual compares from: the plan's first Snapshot unless Alex picks another.

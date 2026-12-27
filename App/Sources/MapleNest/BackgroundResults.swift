@@ -9,8 +9,8 @@ final class BackgroundResults<Input: Equatable & Sendable, Output: Sendable> {
     @ObservationIgnored private var waiting: [Input] = []
     @ObservationIgnored private var running: Input?
     @ObservationIgnored private let work: @Sendable (Input) -> Output
-    /// How many inputs to remember: enough for the main plan and its Scenarios side by side.
-    @ObservationIgnored var capacity = 8
+    /// How many inputs to remember.
+    @ObservationIgnored let capacity = 8
 
     init(_ work: @escaping @Sendable (Input) -> Output) {
         self.work = work

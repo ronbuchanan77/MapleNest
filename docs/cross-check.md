@@ -1,6 +1,6 @@
 # Cross-checking the Projection with an outside tool
 
-MapleNest can write three files for any plan or Scenario so that another tool (Gemini CLI, a
+MapleNest can write three files for any plan so that another tool (Gemini CLI, a
 spreadsheet, a Python script) can rebuild the Projection's Account balances on its own and say
 where they differ. The outside tool never reads the Swift engine: it works only from these files
 and the rules they state.
@@ -32,8 +32,7 @@ below asks for as Part B.
 ## Getting the files
 
 - **From the app:** File > Export Cross-check Files…, then pick a folder. MapleNest writes a folder
-  named after the plan on screen (`Base plan cross-check`, or the Scenario's name). Switch Scenario
-  and export again for each one. The files are always in nominal dollars, whatever the view shows.
+  named `MapleNest plan cross-check`. The files are always in nominal dollars, whatever the view shows.
 - **From the command line**, for a plan exported with File > Export Plan as JSON…:
 
   ```bash
@@ -78,7 +77,7 @@ few cents over a 50-year plan, well under $1.
 ## The Gemini prompt
 
 Run Gemini CLI from the repository root (so it can read `crosscheck/` and `CONTEXT.md`), and paste
-this. Change the folder list to run it on your own exported Scenarios instead.
+this. Change the folder list to run it on your own exported plans instead.
 
 ````text
 You are checking a retirement planner's projection engine. Build your OWN independent calculator

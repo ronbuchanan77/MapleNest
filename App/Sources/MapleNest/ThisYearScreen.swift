@@ -1,19 +1,19 @@
 import MapleNestEngine
 import SwiftUI
 
-/// Tracking > This year's actions: what to do this year to follow the baseline plan, and a preview of
-/// the first retirement year's income mix. Read from the baseline Projection, so it follows whatever
+/// Tracking > This year's actions: what to do this year to follow the plan, and a preview of
+/// the first retirement year's income mix. Read from the Projection, so it follows whatever
 /// the Allocation and the Withdrawal Strategy do in that year.
 struct ThisYearScreen: View {
     @Environment(Workspace.self) private var workspace
 
     var body: some View {
-        let plan = workspace.baselinePlan
+        let plan = workspace.plan
         let projection = workspace.projection(of: plan)
         if let actions = projection.actions(for: plan) {
             VStack(alignment: .leading, spacing: 14) {
                 ScreenTitle(title: "This year's actions",
-                            lead: "What to do in \(String(actions.year)) to follow the plan, \(workspace.baselineName), and a preview of the first retirement year.")
+                            lead: "What to do in \(String(actions.year)) to follow your plan, and a preview of the first retirement year.")
                 HStack(alignment: .top, spacing: 14) {
                     ToDoCard(actions: actions, plan: plan, year: projection.years[1])
                     FirstRetirementYearCard(preview: actions.firstRetirementYear, plan: plan)

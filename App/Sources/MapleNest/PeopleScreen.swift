@@ -115,7 +115,7 @@ private struct SpouseCard: View {
                 .confirmationDialog("Remove \(spouse.name) from the plan?", isPresented: $confirmingRemoval) {
                     Button("Remove \(spouse.name)", role: .destructive) { workspace.removeSpouse() }
                 } message: {
-                    Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name), Spousal RRSPs become RRSPs, and their dates, benefits and Contribution Room are deleted. This applies to every Scenario.")
+                    Text("Their Accounts and savings move to \(workspace.plan.referenceSpouse.name), Spousal RRSPs become RRSPs, and their dates, benefits and Contribution Room are deleted.")
                 }
             }
         }

@@ -1,4 +1,4 @@
-/// The headline numbers a Scenario is compared on, and each one's change against the baseline.
+/// A plan's headline numbers, and each one's change against another version of the plan (the baseline).
 
 /// One headline number, and which way is better.
 public enum HeadlineMeasure: String, Sendable, CaseIterable {
@@ -71,7 +71,7 @@ public struct HeadlineNumbers: Sendable, Equatable {
     }
 }
 
-/// One headline number of a Scenario against the baseline.
+/// One headline number against the baseline.
 public struct HeadlineChange: Sendable, Equatable {
     public enum Verdict: Sendable, Equatable {
         case favourable, unfavourable, same
@@ -89,7 +89,7 @@ public struct HeadlineChange: Sendable, Equatable {
         self.baseline = baseline
     }
 
-    /// The Scenario's value less the baseline's, or nil when either is missing.
+    /// The value less the baseline's, or nil when either is missing.
     public var change: Double? {
         guard let value, let baseline else { return nil }
         return value - baseline

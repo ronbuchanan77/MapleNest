@@ -4,7 +4,7 @@ import SQLite3
 
 /// The Household's plan in one local SQLite file (ADR 0001). The file holds the plan as one
 /// document in the documented JSON format, so the file and the JSON export never drift apart.
-/// Scenarios live in their own table, each as a plan document in the same format.
+/// Files from version 1.0 can also have a `scenarios` table, which is left as it is.
 public struct PlanFile: Sendable {
     public let url: URL
 
@@ -18,15 +18,6 @@ public struct PlanFile: Sendable {
                     id INTEGER PRIMARY KEY CHECK (id = 1),
                     json TEXT NOT NULL,
                     saved_at TEXT NOT NULL
-                )
-                """)
-            try db.execute("""
-                CREATE TABLE IF NOT EXISTS scenarios (
-                    id TEXT PRIMARY KEY,
-                    position INTEGER NOT NULL,
-                    name TEXT NOT NULL,
-                    json TEXT NOT NULL,
-                    is_baseline INTEGER NOT NULL DEFAULT 0
                 )
                 """)
         }
@@ -48,47 +39,6 @@ public struct PlanFile: Sendable {
                 "INSERT OR REPLACE INTO plan (id, json, saved_at) VALUES (1, ?, ?)",
                 json, ISO8601DateFormatter().string(from: Date())
             )
-        }
-    }
-
-    /// The saved Scenarios and baseline. A file without any has none, and the main plan is the baseline.
-    public func loadScenarios() throws -> Scenarios {
-        try withDatabase { db in
-            var scenarios = Scenarios()
-            var baselineID: UUID?
-            for row in try db.queryRows("SELECT id, name, json, is_baseline FROM scenarios ORDER BY position") {
-                guard let id = UUID(uuidString: row[0]) else {
-                    throw PlanFileError(description: "A Scenario in the plan file has a bad id: \(row[0])")
-                }
-                scenarios.list.append(Scenario(id: id, name: row[1], plan: try PlanJSON.decode(Data(row[2].utf8))))
-                if row[3] == "1" { baselineID = id }
-            }
-            scenarios.baselineID = baselineID
-            return scenarios
-        }
-    }
-
-    /// Replaces the saved Scenarios and baseline. The main plan is left alone.
-    public func saveScenarios(_ scenarios: Scenarios) throws {
-        let rows = try scenarios.list.enumerated().map { position, scenario in
-            [scenario.id.uuidString, String(position), scenario.name,
-             String(decoding: try PlanJSON.encode(scenario.plan), as: UTF8.self),
-             scenario.id == scenarios.baselineID ? "1" : "0"]
-        }
-        try withDatabase { db in
-            try db.execute("BEGIN")
-            do {
-                try db.execute("DELETE FROM scenarios")
-                for row in rows {
-                    try db.execute(
-                        "INSERT INTO scenarios (id, position, name, json, is_baseline) VALUES (?, ?, ?, ?, ?)",
-                        row[0], row[1], row[2], row[3], row[4])
-                }
-                try db.execute("COMMIT")
-            } catch {
-                try? db.execute("ROLLBACK")
-                throw error
-            }
         }
     }
 
@@ -136,23 +86,6 @@ private final class Database {
         case SQLITE_ROW: return sqlite3_column_text(statement, 0).map { String(cString: $0) }
         case SQLITE_DONE: return nil
         default: throw error()
-        }
-    }
-
-    /// Every row of a query, each column as text.
-    func queryRows(_ sql: String) throws -> [[String]] {
-        let statement = try prepare(sql, [])
-        defer { sqlite3_finalize(statement) }
-        var rows: [[String]] = []
-        while true {
-            switch sqlite3_step(statement) {
-            case SQLITE_ROW:
-                rows.append((0..<sqlite3_column_count(statement)).map { column in
-                    sqlite3_column_text(statement, column).map { String(cString: $0) } ?? ""
-                })
-            case SQLITE_DONE: return rows
-            default: throw error()
-            }
         }
     }
 

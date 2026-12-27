@@ -220,3 +220,16 @@ struct QuietMenu<Value: Hashable>: View {
         .accessibilityLabel(label)
     }
 }
+
+/// The prototype's dark primary button.
+struct PrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 34)
+            .background(configuration.isPressed ? Color(hex: 0x26324A) : Theme.ink, in: RoundedRectangle(cornerRadius: 9))
+            .contentShape(Rectangle())
+    }
+}

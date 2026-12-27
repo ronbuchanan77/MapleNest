@@ -2,7 +2,7 @@ import MapleNestEngine
 import MapleNestTracker
 import SwiftUI
 
-/// The header on every screen: plan title, Scenario picker, dollars toggle and the headline strip.
+/// The header on every screen: plan title, dollars toggle and the headline strip.
 struct Header: View {
     @Environment(Workspace.self) private var workspace
 
@@ -14,7 +14,6 @@ struct Header: View {
                     .font(.system(size: 17, weight: .semibold))
                     .tracking(-0.17)
                 Spacer()
-                ScenarioPicker()
                 Segmented(
                     options: [(Dollars.today, "Today's dollars"), (Dollars.future, "Future dollars")],
                     selection: $workspace.dollars,
@@ -28,53 +27,6 @@ struct Header: View {
             Rectangle().fill(Theme.line).frame(height: 1)
         }
         .background(Theme.card)
-    }
-}
-
-/// The Scenario picker: shows the Base plan or one Scenario on every screen, and starts new ones.
-private struct ScenarioPicker: View {
-    @Environment(Workspace.self) private var workspace
-
-    var body: some View {
-        Menu {
-            ForEach(workspace.allPlans, id: \.id) { entry in
-                Button {
-                    workspace.selectedScenarioID = entry.id
-                } label: {
-                    let isBaseline = entry.id == workspace.scenarios.baselineID
-                    let title = entry.name + (isBaseline ? " (baseline)" : "")
-                    if entry.id == workspace.selectedScenarioID {
-                        Label(title, systemImage: "checkmark")
-                    } else {
-                        Text(title)
-                    }
-                }
-            }
-            Divider()
-            Button("New scenario from \(workspace.selectedPlanName)") {
-                workspace.newScenario()
-                workspace.screen = .scenarios
-            }
-            Button("Compare scenarios") { workspace.screen = .scenarios }
-        } label: {
-            HStack(spacing: 10) {
-                Text(workspace.selectedPlanName).font(.system(size: 13.5, weight: .medium))
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(Theme.ink2)
-            }
-            .foregroundStyle(Theme.ink)
-            .padding(.horizontal, 11)
-            .frame(minHeight: 32)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 9))
-            .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Theme.line2))
-        }
-        .menuStyle(.button)
-        .buttonStyle(.plain)
-        .menuIndicator(.hidden)
-        .fixedSize()
-        .accessibilityLabel("Scenario")
-        .accessibilityValue(workspace.selectedPlanName)
     }
 }
 

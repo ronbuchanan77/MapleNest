@@ -56,7 +56,7 @@ struct CheckInScreen: View {
 
     private func lead(_ latest: CheckInMonth?) -> String {
         let month = latest.map { "\(TrackerMonthName.long($0.month)) balances" } ?? "Balances"
-        return "\(month) from InvestmentTracker against the baseline plan, \(workspace.baselineName). On track means at or above plan."
+        return "\(month) from InvestmentTracker against your plan. On track means at or above plan."
     }
 
     private var emptyText: String {
@@ -85,7 +85,7 @@ private struct CheckInEmptyState: View {
                     .foregroundStyle(Theme.ink3)
                 Text(needsFile ? "Check-in isn't set up yet" : "Nothing to compare yet")
                     .font(.system(size: 15, weight: .semibold))
-                Text("Each month, the check-in compares your real balances from InvestmentTracker with the baseline plan and says whether you are on track.")
+                Text("Each month, the check-in compares your real balances from InvestmentTracker with your plan and says whether you are on track.")
                     .foregroundStyle(Theme.ink2)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 460)
@@ -166,7 +166,7 @@ private struct TrackingStartPicker: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("The month the baseline plan starts from")
+        .help("The month the comparison starts from")
         .accessibilityLabel("Tracking since")
     }
 }

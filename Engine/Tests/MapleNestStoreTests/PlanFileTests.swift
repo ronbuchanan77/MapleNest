@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import MapleNestEngine
 import MapleNestStore
+import SQLite3
 
 /// A plan with every input the engine has today, using values that are easy to spot.
 /// Matches the example in docs/plan-json-format.md.
@@ -106,4 +107,31 @@ func temporaryFile(_ name: String = "plan.maplenest") -> URL {
     try PlanFile(url: url).save(plan)
 
     #expect(try PlanFile(url: url).load() == plan)
+}
+
+/// Version 1.0 saved Scenarios in their own table. They must survive until the feature returns.
+@Test func scenariosSavedByAnOlderVersionStayInTheFileAndItsBackups() throws {
+    let url = temporaryFile()
+    try PlanFile(url: url).save(samplePlan())
+    try sqlite(url, "CREATE TABLE scenarios (id TEXT PRIMARY KEY, position INTEGER NOT NULL, name TEXT NOT NULL, json TEXT NOT NULL, is_baseline INTEGER NOT NULL DEFAULT 0)")
+    try sqlite(url, "INSERT INTO scenarios VALUES ('A', 0, 'Retire sooner', '{}', 1)")
+
+    let file = try PlanFile(url: url)
+    try file.save(samplePlan())
+    let copy = url.deletingLastPathComponent().appendingPathComponent("copy.maplenest")
+    try file.writeCopy(to: copy)
+
+    #expect(try file.load() == samplePlan())
+    #expect(try sqlite(url, "SELECT name FROM scenarios") == "Retire sooner")
+    #expect(try sqlite(copy, "SELECT name FROM scenarios") == "Retire sooner")
+}
+
+/// Runs one statement on the file directly and returns the first column of its first row, if any.
+@discardableResult
+private func sqlite(_ url: URL, _ sql: String) throws -> String? {
+    var db: OpaquePointer?, statement: OpaquePointer?
+    defer { sqlite3_finalize(statement); sqlite3_close(db) }
+    try #require(sqlite3_open(url.path, &db) == SQLITE_OK)
+    try #require(sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK)
+    return sqlite3_step(statement) == SQLITE_ROW ? sqlite3_column_text(statement, 0).map { String(cString: $0) } : nil
 }

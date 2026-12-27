@@ -29,7 +29,6 @@ struct WorkspaceView: View {
                         case .cashFlow: CashFlowScreen()
                         case .taxes: TaxesScreen()
                         case .stress: StressTestScreen()
-                        case .scenarios: ScenariosScreen()
                         case .checkIn: CheckInScreen()
                         case .thisYear: ThisYearScreen()
                         case .withdrawals: WithdrawalStrategyScreen()

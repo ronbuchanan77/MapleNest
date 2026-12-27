@@ -2,7 +2,7 @@ import MapleNestEngine
 import SwiftUI
 
 /// Overview: changes the engine found that improve the plan on its Optimization Goal, largest first,
-/// each with its dollar effect, a one-click apply (with undo) and a way to try it as a Scenario.
+/// each with its dollar effect and a one-click apply (with undo).
 struct OpportunitiesCard: View {
     @Environment(Workspace.self) private var workspace
 
@@ -53,12 +53,9 @@ struct OpportunitiesCard: View {
                     .monospacedDigit()
             }
             Spacer()
-            Button("Make a Scenario") { workspace.newScenario(from: opportunity) }
-                .buttonStyle(OutlineButtonStyle())
-                .help("Copies the plan into a new Scenario with this change, leaving this plan as it is")
             Button("Apply") { workspace.apply(opportunity) }
                 .buttonStyle(PrimaryButtonStyle())
-                .help("Makes this change to the plan on screen; you can undo it")
+                .help("Makes this change to your plan; you can undo it")
         }
         .font(.system(size: 13))
         .padding(.vertical, 9)

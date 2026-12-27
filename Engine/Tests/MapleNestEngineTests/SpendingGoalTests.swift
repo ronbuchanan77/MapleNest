@@ -176,7 +176,7 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     expectCents(projection.valued(in: .today).afterTaxEstate, projection.afterTaxEstate / pow(1.02, 27.0))
 }
 
-/// Scenarios compare the estate after the final return.
+/// The headline numbers use the estate after the final return.
 @Test func theHeadlineEstateIsAfterTax() {
     let cash = Account(name: "Joint cash", owner: "Alex", type: .nonRegistered, balance: 1_080_000, expectedReturn: 0)
     let rrsp = Account(name: "Spouse RRSP", owner: "Spouse", type: .rrsp, balance: 300_000, expectedReturn: 0)

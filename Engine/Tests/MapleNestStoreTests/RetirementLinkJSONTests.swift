@@ -26,12 +26,6 @@ private func plan() -> Plan {
     #expect(try PlanJSON.decode(Data(text.utf8)).spendingPhases[0].fromAge == 65)
 }
 
-@Test func aChangedStartIsDescribedInWords() {
-    var fixed = plan()
-    fixed.spendingPhases[0].fromRetirement = nil
-    #expect(plan().changes(from: fixed).contains("Spending Phase \"Go-go\" starts at: none → Alex retires"))
-}
-
 @Test func contributionRangesRoundTripAndAreOptional() throws {
     var original = plan()
     original.recurringContributions = [

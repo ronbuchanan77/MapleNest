@@ -173,7 +173,8 @@ enum TimingFormat {
         case .estate: "After-tax estate"
         case .lifetimeTax: "Lifetime tax"
         case .fundedPercent: "Plan funded"
-        default: ScenarioFormat.title(measure)
+        case .successRate: "Success rate"
+        case .yearsShort: "Years short"
         }
     }
 
