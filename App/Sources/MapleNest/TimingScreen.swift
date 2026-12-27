@@ -15,10 +15,7 @@ struct TimingScreen: View {
         // The pick can be left over from before a Spouse was removed.
         let spouse = min(self.spouse, names.count - 1)
         VStack(alignment: .leading, spacing: 14) {
-            ScreenTitle(
-                title: "CPP and OAS timing",
-                lead: "Each cell re-runs the plan with that CPP and OAS start age, choosing the best withdrawal strategy again, and shows the change against today's start ages. Pick a cell to see it and adopt it."
-            )
+            ScreenTitle(title: "CPP and OAS timing")
             HStack(spacing: 16) {
                 if names.count > 1 {
                     filter("Spouse") {
@@ -36,12 +33,12 @@ struct TimingScreen: View {
                 HStack(alignment: .top, spacing: 14) {
                     Card {
                         CardTitle(title: "\(names[spouse])'s start ages",
-                                  subtitle: "Rows are CPP start ages, columns OAS start ages. The outlined cell is the plan today; ★ is the best for the plan's goal.")
+                                  subtitle: "Change from today's start ages. ★ is best for your goal.")
                         gridTable(grid)
                         colourKey.padding(.top, 12)
                     }
                     if let ages = picked ?? grid.best?.startAges, let cell = grid.cell(ages) {
-                        detail(cell, grid: grid, name: names[spouse])
+                        detail(cell, grid: grid)
                             .frame(width: 320)
                     }
                 }
@@ -49,7 +46,7 @@ struct TimingScreen: View {
                 Card {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small)
-                        Text("Re-running the plan for all 66 pairs of start ages…").foregroundStyle(Theme.ink2)
+                        Text("Comparing start ages…").foregroundStyle(Theme.ink2)
                     }
                     .frame(maxWidth: .infinity, minHeight: 200)
                 }
@@ -132,14 +129,14 @@ struct TimingScreen: View {
         .accessibilityLabel("CPP at \(ages.cpp), OAS at \(ages.oas): \(isCurrent ? "today's start ages" : TimingFormat.change(change))")
     }
 
-    private func detail(_ cell: TimingCell, grid: TimingGrid, name: String) -> some View {
+    private func detail(_ cell: TimingCell, grid: TimingGrid) -> some View {
         let changes = cell.changes(from: grid.baseline, in: workspace.dollars)
         let numbers = cell.numbers(in: workspace.dollars)
         return Card {
             CardTitle(title: "CPP at \(cell.startAges.cpp), OAS at \(cell.startAges.oas)",
                       subtitle: cell.startAges == grid.current
-                          ? "\(name)'s start ages in the plan today."
-                          : "Against \(name)'s start ages today: CPP at \(grid.current.cpp), OAS at \(grid.current.oas).")
+                          ? "In the plan today"
+                          : "Compared with CPP at \(grid.current.cpp), OAS at \(grid.current.oas)")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 ForEach(changes, id: \.measure) { change in
                     GridRow {
@@ -159,7 +156,6 @@ struct TimingScreen: View {
                     picked = nil
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .help("Sets \(name)'s CPP start age to \(cell.startAges.cpp) and OAS Start Age to \(cell.startAges.oas)")
                 .padding(.top, 14)
             }
         }

@@ -156,9 +156,6 @@ private struct SuccessRateHeadline: View {
                     .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(Theme.line2)
             }
-            Text("stress test")
-                .font(.system(size: 12))
-                .foregroundStyle(Theme.ink3)
         }
         .monospacedDigit()
     }
