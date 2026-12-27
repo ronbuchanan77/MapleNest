@@ -106,7 +106,7 @@ final class Workspace {
     func chooseLedger() {
         let panel = NSOpenPanel()
         panel.title = "Choose InvestmentTracker's Ledger"
-        panel.message = "MapleNest only reads the ledger and never changes it."
+        panel.message = "Choose InvestmentTracker's ledger file, usually ledger-v2.db."
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.directoryURL = TrackerLedgerLocation.standardFile.deletingLastPathComponent()
@@ -137,7 +137,9 @@ final class Workspace {
     func removeAccount(named name: String) {
         let alert = NSAlert()
         alert.messageText = "Delete the Account \u{201C}\(name)\u{201D}?"
-        alert.informativeText = "It is removed from your plan."
+        let isTracked = plan.accounts.first { $0.name == name }?.tracker != nil
+        alert.informativeText = isTracked ? "You can add it back from Accounts and property."
+            : "Its balance and settings are deleted."
         alert.addButton(withTitle: "Delete")
         alert.addButton(withTitle: "Cancel")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -220,7 +222,7 @@ final class Workspace {
     func chooseBackupFolder() {
         let panel = NSOpenPanel()
         panel.title = "Choose Backup Folder"
-        panel.message = "MapleNest copies the plan file here after each change and once a day. Pick your Google Drive folder so the copies leave this Mac."
+        panel.message = "Pick a Google Drive folder to keep copies off this Mac."
         panel.prompt = "Choose"
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
@@ -244,7 +246,7 @@ final class Workspace {
         guard let backupFolder, let planFile else { return }
         let alert = NSAlert()
         alert.messageText = "Restore the Backup from \(backup.date.formatted(date: .long, time: .shortened))?"
-        alert.informativeText = "The plan now in MapleNest is backed up first, so you can go back to it."
+        alert.informativeText = "Your current plan is backed up first."
         alert.addButton(withTitle: "Restore")
         alert.addButton(withTitle: "Cancel")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -447,7 +449,7 @@ final class Workspace {
     func exportCrossCheckFiles() {
         let panel = NSOpenPanel()
         panel.title = "Export Cross-check Files"
-        panel.message = "MapleNest writes config.json, transactions.csv and balances.csv into a new folder here."
+        panel.message = "The files go into a new folder here."
         panel.prompt = "Export"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true

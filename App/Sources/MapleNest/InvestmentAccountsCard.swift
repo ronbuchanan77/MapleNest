@@ -12,13 +12,8 @@ struct InvestmentAccountsCard: View {
         let newAccounts = read?.newAccounts(for: workspace.plan) ?? []
         let removed = read?.removedAccounts(for: workspace.plan) ?? []
         Card {
-            Text("Investment accounts")
-                .font(.system(size: 14, weight: .semibold))
-            Text(subtitle)
-                .font(.system(size: 12.5))
-                .foregroundStyle(Theme.ink2)
-                .padding(.top, 2)
-                .padding(.bottom, 10)
+            CardTitle(title: "Investment accounts",
+                      subtitle: workspace.plan.snapshotMonth.map { "InvestmentTracker balances from \(TrackerMonthName.long($0))" })
             TrackerNotices(read: read)
             WideRows { MappedAccountsTable() }
             Button("Add account") { workspace.addAccount() }
@@ -26,24 +21,16 @@ struct InvestmentAccountsCard: View {
                 .padding(.top, 8)
             if !newAccounts.isEmpty {
                 NewAccountsTable(title: "New in InvestmentTracker",
-                                 lead: "Not in the plan yet. Confirm each one's owner and account type to add it.",
+                                 lead: "Check the owner and type before adding.",
                                  badge: "New", accounts: newAccounts)
                     .padding(.top, 18)
             }
             if !removed.isEmpty {
                 NewAccountsTable(title: "Removed from the plan",
-                                 lead: "You deleted these. They stay out unless you add them back.",
                                  badge: nil, accounts: removed)
                     .padding(.top, 18)
             }
         }
-    }
-
-    private var subtitle: String {
-        if let month = workspace.plan.snapshotMonth {
-            return "Snapshot from the \(TrackerMonthName.long(month)) month-end in InvestmentTracker"
-        }
-        return "No Snapshot from InvestmentTracker yet"
     }
 }
 
@@ -81,8 +68,8 @@ private struct TrackerNotices: View {
     private func incompleteText(_ months: [String], snapshot: String?) -> String {
         let names = months.map(TrackerMonthName.long).formatted(.list(type: .and))
         let verb = months.count == 1 ? "is" : "are"
-        guard let snapshot else { return "\(names) \(verb) incomplete in InvestmentTracker, so there is no Snapshot yet." }
-        return "\(names) \(verb) incomplete in InvestmentTracker, so the Snapshot uses \(TrackerMonthName.long(snapshot))."
+        guard let snapshot else { return "\(names) \(verb) incomplete in InvestmentTracker, so there are no balances to read yet." }
+        return "\(names) \(verb) incomplete in InvestmentTracker. Balances are from \(TrackerMonthName.long(snapshot))."
     }
 }
 
@@ -255,7 +242,7 @@ private struct CostBaseField: View {
                 get: { account.costBase ?? account.balance },
                 set: { workspace.plan.accounts[accountIndex].costBase = max(0, $0) }
             ), width: 104)
-            .help("The part of this account's balance that is not taxable when withdrawn. The rest is capital gain, half of it taxed.")
+            .help("The part of the balance that isn't taxed when withdrawn. Until you change it, it equals the balance, so no gain is taxed.")
         }
     }
 }
@@ -264,19 +251,13 @@ private struct CostBaseField: View {
 private struct NewAccountsTable: View {
     @Environment(Workspace.self) private var workspace
     let title: String
-    let lead: String
+    var lead: String?
     let badge: String?
     let accounts: [TrackerAccount]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.system(size: 14, weight: .semibold))
-            Text(lead)
-                .font(.system(size: 12.5))
-                .foregroundStyle(Theme.ink2)
-                .padding(.top, 2)
-                .padding(.bottom, 8)
+            CardTitle(title: title, subtitle: lead)
             WideRows {
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 0) {
                 GridRow {

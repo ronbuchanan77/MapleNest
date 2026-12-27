@@ -17,12 +17,11 @@ public struct Optimization: Sendable, Equatable {
         let winners = Set(OptimizationGoal.allCases.map { best(for: $0).strategy })
         guard winners.count == 1, let winner = winners.first else { return nil }
         guard projections.allSatisfy({ Optimizer.tie($0, projections[0]) }) else {
-            return "\(winner.name) does best on all three goals, so the three cards show the same figures and switching goals changes nothing. The table below shows how the other strategies compare."
+            return "\(winner.name) is best for all three goals."
         }
-        let reason = plan.withdrawalOverrides.isEmpty
-            ? "the plan leaves them no choice that changes the result, for example when there is only one kind of account to draw on, or nothing to draw"
-            : "your Withdrawal Overrides below decide what is drawn. Clear them to compare the strategies"
-        return "Every strategy gives the same results, because \(reason)."
+        return plan.withdrawalOverrides.isEmpty
+            ? "Every strategy gives the same results for this plan."
+            : "Every strategy gives the same results because of your Withdrawal Overrides. Clear them to compare."
     }
 }
 

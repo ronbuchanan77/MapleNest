@@ -513,13 +513,4 @@ public enum OptimizationGoal: String, Sendable, CaseIterable, Codable {
         case .highestSpending: "Spend the most"
         }
     }
-
-    /// What the goal maximizes, in a few words.
-    public var detail: String {
-        switch self {
-        case .largestEstate: "Largest after-tax estate"
-        case .leastLifetimeTax: "Lowest lifetime tax"
-        case .highestSpending: "Highest income the plan supports"
-        }
-    }
 }

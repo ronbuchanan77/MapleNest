@@ -11,8 +11,7 @@ struct YearByYearScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
-                ScreenTitle(title: "Year by year",
-                            lead: "Every year of the plan, in the dollars chosen above. Click an account group to see its accounts.")
+                ScreenTitle(title: "Year by year")
                 Spacer()
                 WhoFilter()
             }

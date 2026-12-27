@@ -9,10 +9,7 @@ struct SpendingScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ScreenTitle(
-                title: "Spending and goals",
-                lead: "Spending phases are after tax, in today's dollars, keyed to the age \(workspace.plan.referenceSpouse.name) reaches each year. Goals sit on top."
-            )
+            ScreenTitle(title: "Spending and goals")
             SpendingPhasesCard()
             SpendingGoalsCard()
             OneTimeSpendingCard()
@@ -32,12 +29,12 @@ private struct SpendingPhasesCard: View {
         let reference = plan.referenceSpouse.name
         Card {
             CardTitle(title: "Spending phases",
-                      subtitle: "After tax, in today's dollars, keyed to the age \(reference) reaches each year (both ages included). Add as many as you like.")
+                      subtitle: "After tax, in today's dollars. Ages are \(reference)'s.")
             ForEach(plan.spendingPhaseIssues.indices, id: \.self) { i in
                 issueRow(plan.spendingPhaseIssues[i], plan: plan)
             }
             if plan.spendingPhases.isEmpty {
-                Text("No spending phases yet, so the plan has nothing to fund.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
+                Text("Add a spending phase to see if your money lasts.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {
                 WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
@@ -187,14 +184,11 @@ private struct SpendingGoalsCard: View {
 
     var body: some View {
         let plan = workspace.plan
-        let reference = plan.referenceSpouse.name
         let firstSpendingAge = plan.spendingAges?.lowerBound
         Card {
             CardTitle(title: "Goals",
-                      subtitle: "Recurring or one-off spending on top of the phases, after tax, in today's dollars, keyed to the age \(reference) reaches each year.")
-            if plan.spendingGoals.isEmpty {
-                Text("Nothing yet.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
-            } else {
+                      subtitle: "On top of the phases. After tax, in today's dollars.")
+            if !plan.spendingGoals.isEmpty {
                 WideRows {
                     Rectangle().fill(Theme.line2).frame(height: 1)
                     ForEach(plan.spendingGoals.indices, id: \.self) { i in
@@ -254,9 +248,9 @@ private struct GoalRow: View {
         HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
                 TextField("Name", text: $goal.name).fieldBox(width: 120)
-                Text(summary).font(.system(size: 12)).foregroundStyle(Theme.ink3)
+                if let times { Text(times).font(.system(size: 12)).foregroundStyle(Theme.ink3) }
                 if let first = firstSpendingAge, goal.ages.contains(where: { $0 < first }) {
-                    Text("Before retirement at \(first) it is left out.")
+                    Text("Years before retirement at \(first) aren't counted.")
                         .font(.system(size: 12)).foregroundStyle(CheckInFormat.bad)
                 }
             }
@@ -292,12 +286,11 @@ private struct GoalRow: View {
         }
     }
 
-    /// The caption under the name: "At 66", "16 times" or "Every 8 years, 3 times".
-    private var summary: String {
-        guard let every = goal.everyYears else { return "Once, at \(goal.fromAge)" }
+    /// How often an "Every N years" goal lands, such as "3 times". Nil for the others: their row says it all.
+    private var times: String? {
+        guard let every = goal.everyYears, every > 1 else { return nil }
         let count = goal.ages.count
-        let landing = count == 1 ? "once" : "\(count) times"
-        return every == 1 ? landing : "Every \(every) years, \(landing)"
+        return count == 1 ? "Once" : "\(count) times"
     }
 }
 
@@ -315,7 +308,7 @@ private struct LegacyCard: View {
         let endAge = projection.years.last?.ages.first ?? workspace.plan.spouses.first?.planEndAge ?? 95
         Card {
             CardTitle(title: "Legacy",
-                      subtitle: "The after-tax estate to leave at the end of the plan, in today's dollars. Registered money left is taxed on the final return; leave it at $0 for no target.")
+                      subtitle: "The target is in today's dollars. Probate fees are not taken off.")
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 10) {
                 GridRow {
                     Text("After-tax estate target")
@@ -340,9 +333,6 @@ private struct LegacyCard: View {
                 }
             }
             .font(.system(size: 13.5))
-            .padding(.bottom, 4)
-            Text("In the dollars chosen above. Before Cost Base is entered, non-registered money passes on untaxed; probate is not taken off.")
-                .font(.system(size: 12)).foregroundStyle(Theme.ink3).padding(.top, 6)
         }
     }
 }

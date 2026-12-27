@@ -54,7 +54,7 @@ private func year(_ y: Int) -> ProjectionYear {
 }
 
 /// The inheritance shows on its own under the One-time Events filter, adds up to the event, and
-/// says which Accounts filled up before the rest went to Joint cash.
+/// says which Accounts filled up before Joint cash took the rest.
 @Test func anInheritanceShowsWhereEachPartLandedAndWhy() {
     let sources = year(2029).depositSources(owner: nil, filter: .oneTimeEvents)
     #expect(sources.map(\.label) == ["Inheritance"])
@@ -62,7 +62,7 @@ private func year(_ y: Int) -> ProjectionYear {
     #expect(abs(inheritance.total - 150_000) < 0.001)
     #expect(inheritance.placements.count > 1)
     #expect(inheritance.placements.last?.accountName == "Joint cash")
-    #expect(inheritance.overflowNote?.hasSuffix("then the rest went to Joint cash.") == true)
+    #expect(inheritance.overflowNote?.hasPrefix("Filled the room in ") == true)
     #expect(inheritance.overflowNote?.contains("TFSA") == true)
 }
 
@@ -78,7 +78,7 @@ private func year(_ y: Int) -> ProjectionYear {
         .init(accountName: "Alex TFSA", owner: "Alex", type: .tfsa, amount: 1),
         .init(accountName: "Joint cash", owner: "Alex", type: .nonRegistered, amount: 1),
     ])
-    #expect(split.overflowNote == "Filled the room in Sam RRSP, Sam TFSA and Alex TFSA, then the rest went to Joint cash.")
+    #expect(split.overflowNote == "Filled the room in Sam RRSP, Sam TFSA and Alex TFSA.")
 }
 
 /// One Spouse's view keeps only the deposits into their own Accounts, in `balances` order.

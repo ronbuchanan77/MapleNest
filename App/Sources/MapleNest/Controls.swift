@@ -145,31 +145,36 @@ struct RemoveButton: View {
     }
 }
 
-/// A heading and a grey line under it, as at the top of each prototype card.
+/// A card's heading. Give it a subtitle only when someone would misread a number, type the wrong one
+/// or miss a consequence without it.
 struct CardTitle: View {
     let title: String
-    let subtitle: String
+    var subtitle: String?
 
     var body: some View {
-        Text(title).font(.system(size: 14, weight: .semibold))
-        Text(subtitle)
-            .font(.system(size: 12.5))
-            .foregroundStyle(Theme.ink2)
-            .padding(.bottom, 10)
+        Text(title)
+            .font(.system(size: 14, weight: .semibold))
+            .padding(.bottom, subtitle == nil ? 10 : 0)
+        if let subtitle {
+            Text(subtitle)
+                .font(.system(size: 12.5))
+                .foregroundStyle(Theme.ink2)
+                .padding(.bottom, 10)
+        }
     }
 }
 
-/// A screen's title and lead paragraph.
+/// A screen's title, with a lead line only where the screen needs one (see `CardTitle`).
 struct ScreenTitle: View {
     let title: String
-    let lead: String
+    var lead: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.system(size: 24, weight: .semibold))
                 .tracking(-0.48)
-            Text(lead).foregroundStyle(Theme.ink2)
+            if let lead { Text(lead).foregroundStyle(Theme.ink2) }
         }
         .padding(.bottom, 2)
     }

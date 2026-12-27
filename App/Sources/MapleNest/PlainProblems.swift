@@ -7,9 +7,9 @@ enum PlainProblem {
     /// file could fix it.
     static func tracker(_ raw: String) -> (text: String, canChooseFile: Bool) {
         if raw.contains("not found") {
-            return ("MapleNest couldn't find the InvestmentTracker file. Your plan still works; balances stay as you typed them.", true)
+            return ("MapleNest couldn't find the InvestmentTracker file. Balances haven't changed.", true)
         }
-        return ("MapleNest couldn't open the InvestmentTracker file you picked. Your plan still works; balances stay as you typed them.", true)
+        return ("MapleNest couldn't open the InvestmentTracker file. Balances haven't changed.", true)
     }
 
     /// A problem with the plan file, shown in the sidebar.

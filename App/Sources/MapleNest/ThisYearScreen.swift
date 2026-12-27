@@ -12,15 +12,14 @@ struct ThisYearScreen: View {
         let projection = workspace.projection(of: plan)
         if let actions = projection.actions(for: plan) {
             VStack(alignment: .leading, spacing: 14) {
-                ScreenTitle(title: "This year's actions",
-                            lead: "What to do in \(String(actions.year)) to follow your plan, and a preview of the first retirement year.")
+                ScreenTitle(title: "This year's actions")
                 HStack(alignment: .top, spacing: 14) {
                     ToDoCard(actions: actions, plan: plan, year: projection.years[1])
                     FirstRetirementYearCard(preview: actions.firstRetirementYear, plan: plan)
                 }
             }
         } else {
-            ScreenTitle(title: "This year's actions", lead: "The plan ends in its Snapshot year, so there is nothing to do.")
+            ScreenTitle(title: "This year's actions", lead: "Nothing to do: the plan ends this year.")
         }
     }
 }
@@ -35,11 +34,11 @@ private struct ToDoCard: View {
 
     var body: some View {
         Card {
-            CardTitle(title: "\(String(actions.year)) to-do", subtitle: "Tick them off as you go")
+            CardTitle(title: "\(String(actions.year)) to-do")
             VStack(spacing: 0) {
                 let roomDone = plan.contributionRoomUpdated.map { $0.year >= actions.year } ?? false
                 row("room", "Update contribution room",
-                    "Enter RRSP deduction limits and TFSA room from CRA My Account in January", done: roomDone) {
+                    "RRSP and TFSA room, from CRA My Account", done: roomDone) {
                     TagPill(text: "January")
                 }
                 ForEach(actions.conversions, id: \.accountName) { c in
@@ -56,13 +55,13 @@ private struct ToDoCard: View {
                 }
                 if year.mortgagePayments > 0 {
                     row("mortgage", "Mortgage",
-                        "\(Money.full(year.mortgagePayments)) a year, balance \(Money.full(year.mortgageBalance)) at year end") {
+                        "Balance \(Money.full(year.mortgageBalance)) at year end") {
                         perMonth(year.mortgagePayments)
                     }
                 }
             }
             if year.unplaced > 0.5 {
-                Text("\(Money.full(year.unplaced)) of this year's savings finds no Contribution Room and the plan has no Non-registered Account to hold it.")
+                Text("\(Money.full(year.unplaced)) of this year's savings doesn't fit in any Contribution Room. Add a Non-registered Account to hold it.")
                     .font(.system(size: 12.5))
                     .foregroundStyle(Theme.ink2)
                     .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
@@ -75,12 +74,12 @@ private struct ToDoCard: View {
 
     private func conversionDetail(_ c: AccountConversion) -> String {
         c.to == .rrif
-            ? "\(c.owner) turns 71 this year, so the \(c.from.rawValue) must become a RRIF"
-            : "The plan starts drawing on the LIRA, so it becomes a LIF"
+            ? "Required: \(c.owner) turns 71 this year"
+            : "A LIRA can't pay you until it is a LIF"
     }
 
     private func withdrawalDetail(_ w: AccountWithdrawal) -> String {
-        guard w.minimum > 0 else { return "\(w.owner)'s \(w.type.rawValue), as the Withdrawal Strategy plans" }
+        guard w.minimum > 0 else { return "\(w.owner)'s \(w.type.rawValue)" }
         return "Includes the \(Money.full(w.minimum)) \(w.type.rawValue) minimum"
     }
 
@@ -140,7 +139,7 @@ private struct FirstRetirementYearCard: View {
         Card {
             if let preview {
                 CardTitle(title: "First retirement year, \(String(preview.year))",
-                          subtitle: "\(ages(preview)). Income the plan expects, by source")
+                          subtitle: ages(preview))
                 let totals = CashFlowSeries.totals(preview.income, out: false)
                 let total = totals.reduce(0) { $0 + $1.amount }
                 if total > 0 {
@@ -167,16 +166,9 @@ private struct FirstRetirementYearCard: View {
                 }
                 .monospacedDigit()
             } else {
-                CardTitle(title: "First retirement year", subtitle: "Not in the plan")
+                CardTitle(title: "First retirement year")
                 Text("\(plan.referenceSpouse.name) retires after the plan ends.").foregroundStyle(Theme.ink2)
             }
-            Text("Convert RRSPs to RRIFs by the end of the year the owner turns 71. MapleNest lists it here that year.")
-                .font(.system(size: 12.5))
-                .foregroundStyle(Theme.ink2)
-                .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.background, in: RoundedRectangle(cornerRadius: 8))
-                .padding(.top, 12)
         }
     }
 

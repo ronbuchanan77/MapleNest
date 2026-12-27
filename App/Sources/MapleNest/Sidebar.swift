@@ -31,14 +31,10 @@ struct Sidebar: View {
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: 0) {
                 Rectangle().fill(Theme.line2).frame(height: 1)
-                Group {
-                    if let problem = workspace.fileProblem {
-                        Text(PlainProblem.planFile(problem)).foregroundStyle(.red).help(problem)
-                    } else if let file = workspace.planFile {
-                        Text("Saved in \(file.url.lastPathComponent)").help(file.url.path)
-                    }
+                    .padding(.bottom, 12)
+                if let problem = workspace.fileProblem {
+                    Text(PlainProblem.planFile(problem)).foregroundStyle(.red).help(problem)
                 }
-                .padding(.top, 12)
                 TrackerStatusLine()
                 BackupStatus()
             }

@@ -80,15 +80,16 @@ struct CashFlowScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 16) {
                 ScreenTitle(title: "Cash flow",
-                            lead: "Money in by source above the line, spending and tax below. Before retirement only savings show, because MapleNest never asks for salary.")
+                            lead: "Salary isn't included, so only savings show before retirement.")
                 Spacer()
                 WhoFilter()
                 Segmented(options: [(Showing.chart, "Chart"), (Showing.deposits, "Deposits"), (Showing.table, "Table")],
                           selection: $showing,
                           label: "Show as")
             }
-            if workspace.owner != nil {
-                Text("Showing one person's benefits, withdrawals and tax. Spending, the Mortgage, savings and One-time Events belong to the Household, so they show under Both.")
+            // Deposits do split by person, so the note would be wrong there.
+            if workspace.owner != nil && showing != .deposits {
+                Text("Spending, the Mortgage, savings and One-time Events show only under Both.")
                     .font(.system(size: 12.5))
                     .foregroundStyle(Theme.ink2)
             }

@@ -8,8 +8,7 @@ struct PropertyCard: View {
 
     var body: some View {
         Card {
-            CardTitle(title: "Property and debts",
-                      subtitle: "Counted in net worth and estate; the mortgage payment comes off cash flow")
+            CardTitle(title: "Property and debts")
             HStack(alignment: .top, spacing: 28) {
                 HomeSection()
                 MortgageSection()
@@ -75,15 +74,8 @@ private struct HomeSection: View {
                         }
                     }
                 }
-                if home.downsizing != nil {
-                    Text("Placed in your Accounts like a one-time deposit; the Home's value drops by the same amount.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Theme.ink3)
-                        .frame(maxWidth: 320, alignment: .leading)
-                }
                 Button("Remove home") { workspace.plan.home = nil }.buttonStyle(OutlineButtonStyle())
             } else {
-                Text("No home entered.").foregroundStyle(Theme.ink3)
                 Button("Add home") { workspace.plan.home = Home(value: 0, growthRate: 0.03) }
                     .buttonStyle(OutlineButtonStyle())
             }
@@ -122,23 +114,25 @@ private struct MortgageSection: View {
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.ink3)
                     .monospacedDigit()
+                Text("Leave the mortgage payment out of your spending phases. It is counted separately.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.ink3)
+                    .frame(maxWidth: 320, alignment: .leading)
                 Button("Remove mortgage") { workspace.plan.mortgage = nil }.buttonStyle(OutlineButtonStyle())
             } else {
-                Text("No mortgage entered.").foregroundStyle(Theme.ink3)
                 Button("Add mortgage") { workspace.plan.mortgage = Mortgage(balance: 0, rate: 0.045, monthlyPayment: 0) }
                     .buttonStyle(OutlineButtonStyle())
             }
         }
     }
 
-    /// "$36,000 a year, paid off in 2031".
+    /// "Paid off in 2031".
     private func summary(_ mortgage: Mortgage) -> String {
-        let yearly = "\(Money.full(mortgage.monthlyPayment * 12)) a year"
         guard mortgage.balance > 0 else { return "Nothing owed" }
         guard let year = mortgage.payoffYear(from: workspace.plan.startYear) else {
-            return "\(yearly), which does not cover the interest"
+            return "The payment doesn't cover the interest"
         }
-        return "\(yearly), paid off in \(year)"
+        return "Paid off in \(String(year))"
     }
 
     private func bind(_ keyPath: WritableKeyPath<Mortgage, Double>) -> Binding<Double> {
