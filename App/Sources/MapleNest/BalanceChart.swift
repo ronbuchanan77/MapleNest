@@ -13,12 +13,14 @@ enum NetWorthSeries: String, CaseIterable {
     case registered = "RRSP, RRIF and LIRA"
     case tfsa = "TFSA"
     case nonRegistered = "Non-registered"
+    case cash = "Cash"
 
     init(_ type: AccountType) {
         switch type {
         case .rrsp, .spousalRRSP, .rrif, .lira, .lif: self = .registered
         case .tfsa, .fhsa: self = .tfsa
         case .nonRegistered: self = .nonRegistered
+        case .cash: self = .cash
         }
     }
 
@@ -27,6 +29,7 @@ enum NetWorthSeries: String, CaseIterable {
         case .registered: Theme.series[0]
         case .tfsa: Theme.series[1]
         case .nonRegistered: Theme.series[2]
+        case .cash: Theme.cash
         }
     }
 }

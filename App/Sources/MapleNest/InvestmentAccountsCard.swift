@@ -127,7 +127,7 @@ private struct MappedAccountsTable: View {
                         set: { if workspace.plan.accounts.indices.contains(i) { workspace.plan.accounts[i].owner = $0 } }))
                     TypePicker(selection: Binding(
                         get: { account.type },
-                        set: { if workspace.plan.accounts.indices.contains(i) { workspace.plan.accounts[i].type = $0 } }))
+                        set: { workspace.plan.setType($0, ofAccountAt: i) }))
                     MoneyField(label: "\(account.name) balance", value: Binding(
                         get: { account.balance },
                         set: { workspace.setBalance($0, ofAccount: account.name) }), width: 104)

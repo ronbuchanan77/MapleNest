@@ -5,59 +5,75 @@ year,date,account,owner,account_type,type,amount,affects_balance,label
 2028,2028-03-15,Riley TFSA,Riley,TFSA,one_time_event_in,21500.00,yes,Inheritance
 2028,2028-03-15,Riley cash,Riley,Non-registered,one_time_event_in,84500.00,yes,Inheritance
 2029,2029-01-01,Riley RRSP,Riley,RRSP,contribution,13750.00,yes,Riley's savings
-2029,2029-12-31,Riley cash,Riley,Non-registered,withdrawal,-13972.57,yes,Withdrawal
+2029,2029-12-31,Riley RRSP,Riley,RRSP,withdrawal,-29713.82,yes,Withdrawal
+2029,2029-12-31,Riley TFSA,Riley,TFSA,surplus_saved,7500.00,yes,Surplus saved
+2029,2029-12-31,Riley cash,Riley,Non-registered,surplus_saved,5421.12,yes,Surplus saved
+2029,2029-12-31,,Riley,,federal_tax,-1715.68,no,Federal tax
+2029,2029-12-31,,Riley,,ontario_tax,-1104.45,no,Ontario tax
 2029,2029-12-31,,,,spending,-5482.91,no,Spending
 2029,2029-12-31,,,,spending_goal,-8489.66,no,Spending Goals
-2030,2030-12-31,Riley cash,Riley,Non-registered,withdrawal,-75770.25,yes,Withdrawal
+2030,2030-12-31,Riley RRSP,Riley,RRSP,withdrawal,-30308.10,yes,Withdrawal
+2030,2030-12-31,Riley cash,Riley,Non-registered,withdrawal,-49303.88,yes,Withdrawal
+2030,2030-12-31,,Riley,,federal_tax,-2463.73,no,Federal tax
+2030,2030-12-31,,Riley,,ontario_tax,-1378.00,no,Ontario tax
 2030,2030-12-31,,,,spending,-67110.79,no,Spending
 2030,2030-12-31,,,,spending_goal,-8659.46,no,Spending Goals
 2031,2031-06-01,Riley cash,Riley,Non-registered,one_time_event_out,-40000.00,yes,New car
-2031,2031-12-31,Riley cash,Riley,Non-registered,withdrawal,-46302.92,yes,Withdrawal
-2031,2031-12-31,Riley RRSP,Riley,RRSP,withdrawal,-36115.35,yes,Withdrawal
-2031,2031-12-31,,Riley,,federal_tax,-3299.39,no,Federal tax
-2031,2031-12-31,,Riley,,ontario_tax,-1833.22,no,Ontario tax
+2031,2031-12-31,Riley RRSP,Riley,RRSP,withdrawal,-30914.26,yes,Withdrawal
+2031,2031-12-31,Riley cash,Riley,Non-registered,withdrawal,-50488.89,yes,Withdrawal
+2031,2031-12-31,,Riley,,federal_tax,-2623.70,no,Federal tax
+2031,2031-12-31,,Riley,,ontario_tax,-1493.79,no,Ontario tax
 2031,2031-12-31,,,,spending,-68453.01,no,Spending
 2031,2031-12-31,,,,spending_goal,-8832.65,no,Spending Goals
-2032,2032-12-31,Riley RRSP,Riley,RRSP,withdrawal,-98758.49,yes,Withdrawal
-2032,2032-12-31,,Riley,,federal_tax,-13367.71,no,Federal tax
-2032,2032-12-31,,Riley,,ontario_tax,-6559.41,no,Ontario tax
+2032,2032-12-31,Riley RRSP,Riley,RRSP,withdrawal,-31532.55,yes,Withdrawal
+2032,2032-12-31,Riley cash,Riley,Non-registered,withdrawal,-46087.88,yes,Withdrawal
+2032,2032-12-31,Riley TFSA,Riley,TFSA,withdrawal,-5456.49,yes,Withdrawal
+2032,2032-12-31,,Riley,,federal_tax,-2680.93,no,Federal tax
+2032,2032-12-31,,Riley,,ontario_tax,-1564.62,no,Ontario tax
 2032,2032-12-31,,,,spending,-69822.07,no,Spending
 2032,2032-12-31,,,,spending_goal,-9009.30,no,Spending Goals
-2033,2033-12-31,Riley RRSP,Riley,RRSP,withdrawal,-99399.81,yes,Withdrawal
-2033,2033-12-31,,Riley,,federal_tax,-12568.17,no,Federal tax
-2033,2033-12-31,,Riley,,ontario_tax,-6423.64,no,Ontario tax
+2033,2033-12-31,Riley RRSP,Riley,RRSP,withdrawal,-32163.20,yes,Withdrawal
+2033,2033-12-31,Riley TFSA,Riley,TFSA,withdrawal,-48749.28,yes,Withdrawal
+2033,2033-12-31,,Riley,,federal_tax,-96.31,no,Federal tax
+2033,2033-12-31,,Riley,,ontario_tax,-408.18,no,Ontario tax
 2033,2033-12-31,,,,spending,-71218.51,no,Spending
 2033,2033-12-31,,,,spending_goal,-9189.49,no,Spending Goals
-2034,2034-12-31,Riley RRSP,Riley,RRSP,withdrawal,-101373.88,yes,Withdrawal
-2034,2034-12-31,,Riley,,federal_tax,-12821.99,no,Federal tax
-2034,2034-12-31,,Riley,,ontario_tax,-6535.74,no,Ontario tax
+2034,2034-12-31,Riley RRSP,Riley,RRSP,withdrawal,-32806.46,yes,Withdrawal
+2034,2034-12-31,Riley TFSA,Riley,TFSA,withdrawal,-49723.87,yes,Withdrawal
+2034,2034-12-31,,Riley,,federal_tax,-103.84,no,Federal tax
+2034,2034-12-31,,Riley,,ontario_tax,-410.34,no,Ontario tax
 2034,2034-12-31,,,,spending,-72642.88,no,Spending
 2034,2034-12-31,,,,spending_goal,-9373.28,no,Spending Goals
-2035,2035-12-31,Riley RRSP,Riley,RRSP,withdrawal,-103387.43,yes,Withdrawal
-2035,2035-12-31,,Riley,,federal_tax,-13080.88,no,Federal tax
-2035,2035-12-31,,Riley,,ontario_tax,-6650.07,no,Ontario tax
+2035,2035-12-31,Riley RRSP,Riley,RRSP,withdrawal,-33462.59,yes,Withdrawal
+2035,2035-12-31,Riley TFSA,Riley,TFSA,withdrawal,-50717.95,yes,Withdrawal
+2035,2035-12-31,,Riley,,federal_tax,-111.51,no,Federal tax
+2035,2035-12-31,,Riley,,ontario_tax,-412.55,no,Ontario tax
 2035,2035-12-31,,,,spending,-74095.74,no,Spending
 2035,2035-12-31,,,,spending_goal,-9560.74,no,Spending Goals
-2036,2036-12-31,Riley RRSP,Riley,RRSP,withdrawal,-88896.96,yes,Withdrawal
-2036,2036-12-31,Riley TFSA,Riley,TFSA,withdrawal,-11166.15,yes,Withdrawal
-2036,2036-12-31,,Riley,,federal_tax,-9605.94,no,Federal tax
-2036,2036-12-31,,Riley,,ontario_tax,-5127.57,no,Ontario tax
+2036,2036-12-31,Riley RRSP,Riley,RRSP,withdrawal,-77474.06,yes,Withdrawal
+2036,2036-12-31,Riley TFSA,Riley,TFSA,withdrawal,-18875.76,yes,Withdrawal
+2036,2036-12-31,,Riley,,federal_tax,-7024.36,no,Federal tax
+2036,2036-12-31,,Riley,,ontario_tax,-3995.84,no,Ontario tax
 2036,2036-12-31,,,,spending,-75577.65,no,Spending
 2036,2036-12-31,,,,spending_goal,-9751.96,no,Spending Goals
-2037,2037-12-31,Riley TFSA,Riley,TFSA,withdrawal,-87036.20,yes,Withdrawal
+2037,2037-12-31,Riley RRSP,Riley,RRSP,withdrawal,-107536.15,yes,Withdrawal
+2037,2037-12-31,,Riley,,federal_tax,-13614.30,no,Federal tax
+2037,2037-12-31,,Riley,,ontario_tax,-6885.65,no,Ontario tax
 2037,2037-12-31,,,,spending,-77089.21,no,Spending
 2037,2037-12-31,,,,spending_goal,-9946.99,no,Spending Goals
-2038,2038-12-31,Riley TFSA,Riley,TFSA,withdrawal,-85435.74,yes,Withdrawal
+2038,2038-12-31,Riley RRSP,Riley,RRSP,withdrawal,-106331.76,yes,Withdrawal
 2038,2038-12-31,,Riley,,cpp,2026.02,no,CPP
 2038,2038-12-31,,Riley,,oas,1315.17,no,OAS
+2038,2038-12-31,,Riley,,federal_tax,-13889.04,no,Federal tax
+2038,2038-12-31,,Riley,,ontario_tax,-7006.98,no,Ontario tax
 2038,2038-12-31,,,,spending,-78630.99,no,Spending
 2038,2038-12-31,,,,spending_goal,-10145.93,no,Spending Goals
-2039,2039-12-31,Riley TFSA,Riley,TFSA,withdrawal,-6181.47,yes,Withdrawal
+2039,2039-12-31,Riley RRSP,Riley,RRSP,withdrawal,-52484.92,yes,Withdrawal
 2039,2039-12-31,,Riley,,cpp,24798.44,no,CPP
 2039,2039-12-31,,Riley,,oas,16097.64,no,OAS
-2039,2039-12-31,,Riley,,federal_tax,-1078.30,no,Federal tax
-2039,2039-12-31,,Riley,,ontario_tax,-1252.41,no,Ontario tax
-2039,2039-12-31,,,,spending,-44746.84,no,Spending
+2039,2039-12-31,,Riley,,federal_tax,-9994.72,no,Federal tax
+2039,2039-12-31,,Riley,,ontario_tax,-5300.68,no,Ontario tax
+2039,2039-12-31,,,,spending,-78085.60,no,Spending
 2040,2040-12-31,,Riley,,cpp,25294.41,no,CPP
 2040,2040-12-31,,Riley,,oas,16419.59,no,OAS
 2040,2040-12-31,,Riley,,federal_tax,-1099.86,no,Federal tax

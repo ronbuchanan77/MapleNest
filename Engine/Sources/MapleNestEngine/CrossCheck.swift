@@ -67,6 +67,8 @@ enum CrossCheck {
         var accounts: [AccountAssumption]
         var optimizationGoal: OptimizationGoal
         var withdrawalStrategy: String
+        /// What every Spending Phase and Spending Goal was multiplied by, when the goal raised spending.
+        var spendingScale: Double?
         var taxRulesYear: Int
         var conventions: [String]
         /// Every plan input, as in MapleNest's plan JSON (docs/plan-json-format.md).
@@ -98,6 +100,7 @@ enum CrossCheck {
             },
             optimizationGoal: goal,
             withdrawalStrategy: projection.strategy.name,
+            spendingScale: projection.spendingScale == 1 ? nil : projection.spendingScale,
             taxRulesYear: rules.taxYear,
             conventions: conventions,
             plan: plan,

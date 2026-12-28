@@ -90,9 +90,9 @@ private func growingRRSPPlan() -> Plan {
     let cashFirst = project(p, rules: .rules2026, strategy: .nonRegisteredFirst)
 
     // Spending from cash first leaves the RRSP to grow to about $293,000, all of it income on the final
-    // return, mostly taxed at 43% and more. Melting it down to the first bracket each year pays about
-    // 20% instead, so more is left even after giving up some of the RRSP's growth.
-    #expect(chosen.strategy == .meltdown(bracket: 1))
+    // return, mostly taxed at 43% and more. Drawing it down evenly each year pays about 20% instead, so
+    // more is left even after giving up some of the RRSP's growth.
+    #expect(chosen.strategy == .steadyIncome(28_000))
     #expect(chosen.afterTaxEstate > cashFirst.afterTaxEstate + 40_000)
     // The chosen Projection carries its Funded Percent like any other.
     #expect(chosen.fundedPercent != nil)
@@ -109,8 +109,56 @@ private func growingRRSPPlan() -> Plan {
         #expect(chosen.fundedPercent! >= other.fundedPercent! - 0.0005, "\(strategy.name) spends more")
     }
     #expect(chosen.fundedPercent! >= meltdown.fundedPercent! - 0.0005)
-    // The Projection still shows the planned spending, not the most the plan could spend.
-    #expect(chosen.years.first { $0.year == 2027 }!.target == 20_000)
+}
+
+@Test func theHighestSpendingGoalSpendsTheMostThePlanSupports() {
+    let p = growingRRSPPlan()
+    let planned = project(p, rules: .rules2026, goal: .largestEstate)
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+
+    #expect(planned.spendingScale == 1)
+    #expect(planned.years.first { $0.year == 2027 }!.target == 20_000)
+    // Spending rises to the Funded Percent, still a share of the plan's own $20,000, and stays funded.
+    #expect(most.spendingScale == most.fundedPercent!)
+    #expect(most.spendingScale > 1.5)
+    #expect(abs(most.years.first { $0.year == 2027 }!.target - 20_000 * most.spendingScale) < 0.01)
+    #expect(abs(most.spendingPaid(in: p.spendingPhases[0])! - 20_000 * most.spendingScale) < 0.01)
+    #expect(most.moneyLasts)
+    #expect(most.afterTaxEstate < planned.afterTaxEstate / 20)
+    let compared = optimize(p, rules: .rules2026)
+    #expect(compared.result(for: .highestSpending) == most)
+    #expect(compared.result(for: .largestEstate) == planned)
+
+    // The Stress Test runs at the raised spending, so it succeeds less often.
+    func successRate(_ projection: Projection) -> Double {
+        stressTest(p, rules: .rules2026, strategy: projection.strategy, spendingScale: projection.spendingScale,
+                   runs: 200).successRate!
+    }
+    #expect(successRate(most) < successRate(planned))
+}
+
+@Test func theHighestSpendingGoalNeverLowersSpendingThatFallsShort() {
+    var p = growingRRSPPlan()
+    p.spendingPhases[0].yearlyTarget = 300_000
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+    #expect(most.fundedPercent! < 1)
+    #expect(most.spendingScale == 1)
+    #expect(most.totalShortfall > 0)
+}
+
+@Test func theHighestSpendingGoalStillLeavesTheLegacyTarget() {
+    var p = growingRRSPPlan()
+    let free = project(p, rules: .rules2026, goal: .highestSpending)
+    p.legacyTarget = 100_000
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+    #expect(most.legacyTargetMet == true)
+    #expect(most.spendingScale > 1)
+    #expect(most.spendingScale < free.spendingScale)
+    #expect(most.valued(in: .today).afterTaxEstate < 102_000)
+
+    // A target the planned spending already misses leaves spending as planned.
+    p.legacyTarget = 5_000_000
+    #expect(project(p, rules: .rules2026, goal: .highestSpending).spendingScale == 1)
 }
 
 @Test func theLeastLifetimeTaxGoalCanLeaveLessThanTheLargestEstateGoal() {
@@ -123,18 +171,21 @@ private func growingRRSPPlan() -> Plan {
     let leastTax = results.best(for: .leastLifetimeTax)
     let largestEstate = results.best(for: .largestEstate)
 
-    // Melting the RRSP down to the first bracket taxes it at the lowest rates before it grows, but
-    // moves it into 0% cash: less tax, smaller estate. Drawing the RRSP only as needed keeps the 15%.
-    #expect(leastTax.strategy == .meltdown(bracket: 1))
-    #expect(largestEstate.strategy == .nonRegisteredFirst)
-    #expect(leastTax.lifetimeTaxWithFinalReturn < largestEstate.lifetimeTaxWithFinalReturn - 5_000)
-    #expect(leastTax.afterTaxEstate < largestEstate.afterTaxEstate - 10_000)
+    // Drawing the RRSP a little faster empties it before any of it is taxed, but moves it into 0% cash
+    // sooner: no tax, smaller estate. A slightly lower income keeps more of the RRSP's 15%.
+    #expect(leastTax.strategy == .steadyIncome(20_000))
+    #expect(largestEstate.strategy == .steadyIncome(17_000))
+    #expect(leastTax.lifetimeTaxWithFinalReturn < largestEstate.lifetimeTaxWithFinalReturn - 200)
+    #expect(leastTax.afterTaxEstate < largestEstate.afterTaxEstate - 5_000)
     // Every candidate is there to show side by side, each with its Funded Percent.
     #expect(results.projections.map(\.strategy) == WithdrawalStrategy.family)
+    for goal in OptimizationGoal.allCases {
+        #expect(results.candidates(for: goal).map(\.strategy).dropLast() == WithdrawalStrategy.family[...])
+    }
     #expect(results.projections.allSatisfy { $0.fundedPercent != nil })
 }
 
-@Test func evenOutTaxableIncomeWinsWhenOneSpouseHasMostOfTheRRSPs() {
+@Test func evenOutTaxableIncomeIsTheBestFixedStrategyWhenOneSpouseHasMostOfTheRRSPs() {
     // Alex has $400,000 in his RRSP, the Spouse $50,000; $40,000 a year of spending from 2027 to 2029.
     // Both are 60, too young to split RRSP income as pension income.
     var p = plan(accounts: [account("Alex RRSP", .rrsp, 400_000),
@@ -147,7 +198,8 @@ private func growingRRSPPlan() -> Plan {
     let results = optimize(p, rules: .rules2026)
 
     // Drawing the Spouse's RRSP alongside Alex's uses two sets of low brackets instead of one.
-    #expect(results.best(for: .largestEstate).strategy == .equalizeSpouses)
+    let fixed = results.projections.max { $0.afterTaxEstate < $1.afterTaxEstate }!
+    #expect(fixed.strategy == .equalizeSpouses)
     // With no non-registered account a meltdown's savings would have nowhere to go, so none is tried.
     #expect(results.projections.map(\.strategy) == [.nonRegisteredFirst, .registeredFirst, .equalizeSpouses])
 }
@@ -174,7 +226,10 @@ private func fundedCouple(accounts: [Account]? = nil) -> Plan {
 }
 
 @Test func whenOneStrategyWinsEveryGoalTheResultsSayWhy() {
-    let p = fundedCouple()
+    // A small RRSP that fits under the tax-free amounts, and cash. Any strategy that empties the RRSP
+    // before the final return pays no tax, so the first of them wins every goal.
+    let p = plan(accounts: [account("RRSP", .rrsp, 30_000), account("Cash", .nonRegistered, 200_000)],
+                 spending: 20_000, endAge: 74)
     let optimization = optimize(p, rules: .rules2026)
     let winner = optimization.best(for: .largestEstate)
 

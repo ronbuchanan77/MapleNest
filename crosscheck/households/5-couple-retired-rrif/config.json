@@ -1205,5 +1205,5 @@
   "scenario" : "5-couple-retired-rrif",
   "startYear" : 2026,
   "taxRulesYear" : 2026,
-  "withdrawalStrategy" : "Non-registered first"
+  "withdrawalStrategy" : "Steady taxable income, $52,000"
 }

@@ -15,6 +15,9 @@ public struct Projection: Sendable, Equatable {
     public var legacyTarget: Double?
     /// The Withdrawal Strategy every year's withdrawals follow.
     public var strategy: WithdrawalStrategy = .nonRegisteredFirst
+    /// What every year's spending is multiplied by: above 1 only when the highest-spending goal raises
+    /// it past the plan's own targets (Optimizer.swift). `fundedPercent` stays a share of those targets.
+    public var spendingScale: Double = 1
 
     /// The Projection in today's or future (nominal) dollars. A view setting, not an engine input.
     public func valued(in dollars: Dollars) -> Projection {
@@ -83,7 +86,7 @@ public struct ProjectionYear: Sendable, Equatable, Identifiable {
     /// After-tax income above the target, saved back into an Account.
     public var surplus: Double = 0
     /// Savings and incoming One-time Events that did not fit in any Contribution Room because the
-    /// plan has no Non-registered Account. Not in any balance.
+    /// plan has no Non-registered or Cash Account. Not in any balance.
     public var unplaced: Double = 0
     /// Money in by source against money out, and what was saved.
     public var cashFlow = CashFlow()
@@ -228,7 +231,8 @@ public struct AccountBalance: Sendable, Equatable {
 /// The Withdrawal Strategy is the candidate that best meets `goal` (Optimizer.swift); the Projection
 /// says which in `strategy`.
 public func project(_ plan: Plan, rules: Rules, goal: OptimizationGoal) -> Projection {
-    Optimizer.project(Optimizer.Context(plan, rules: rules), goal: goal)
+    let context = Optimizer.Context(plan, rules: rules)
+    return Optimizer.meeting(goal, Optimizer.project(context, goal: goal), context)
 }
 
 /// The Projection with one fixed Withdrawal Strategy instead of the optimizer's choice.
@@ -409,8 +413,9 @@ enum SavingYears {
     }
 
     /// An unpinned One-time Event out of the Household comes from the first Non-registered Account,
-    /// or the first Account if there is none.
+    /// or else the first Cash Account, or the first Account if there is neither.
     static func accountForMoneyOut(in plan: Plan) -> Int? {
-        plan.accounts.firstIndex { $0.type == .nonRegistered } ?? plan.accounts.indices.first
+        plan.accounts.firstIndex { $0.type == .nonRegistered }
+            ?? plan.accounts.firstIndex { $0.type == .cash } ?? plan.accounts.indices.first
     }
 }

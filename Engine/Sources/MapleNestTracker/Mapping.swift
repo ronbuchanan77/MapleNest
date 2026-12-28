@@ -27,14 +27,15 @@ extension Plan {
     public mutating func map(_ account: TrackerAccount, owner: String, type: AccountType, using read: LedgerRead) {
         if let i = accounts.firstIndex(where: { $0.tracker?.id == account.id }) {
             accounts[i].owner = owner
-            accounts[i].type = type
+            setType(type, ofAccountAt: i)
         } else {
             removedTrackerIDs.removeAll { $0 == account.id }
             accounts.append(Account(
-                // A newly mapped Account follows the plan-wide default return until Alex sets its own.
-                name: unusedAccountName(account.name), owner: owner, type: type, balance: 0,
+                // A newly mapped Account follows the plan-wide default return until Alex sets its own; Cash starts at 0%.
+                name: unusedAccountName(account.name), owner: owner, type: .nonRegistered, balance: 0,
                 expectedReturn: defaultReturn, usesDefaultReturn: true,
                 tracker: TrackerAccountRef(id: account.id, name: account.name)))
+            setType(type, ofAccountAt: accounts.count - 1)
         }
         applySnapshot(from: read)
     }

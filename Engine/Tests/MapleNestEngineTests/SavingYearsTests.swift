@@ -34,7 +34,7 @@ private func balance(_ projection: Projection, _ year: Int, _ account: String) -
     let plan = savingPlan(contributions: [
         RecurringContribution(name: "Alex's savings", amount: 1_000, frequency: .monthly, spouse: "Alex")
     ])
-    let projection = project(plan, rules: .rules2026, goal: .largestEstate)
+    let projection = project(plan, rules: .rules2026, strategy: .nonRegisteredFirst)
 
     // The Snapshot year shows the Snapshot. Each later year adds 12 × 1,000 until 2030.
     #expect(balance(projection, 2026, "Alex RRSP") == 100_000)
@@ -101,7 +101,7 @@ private func balance(_ projection: Projection, _ year: Int, _ account: String) -
         OneTimeEvent(name: "Inheritance", date: CalendarDate(2034, 11, 20), amount: 200_000, direction: .moneyIn),
         OneTimeEvent(name: "New roof", date: CalendarDate(2029, 3, 1), amount: 25_000, direction: .moneyOut),
     ])
-    let projection = project(plan, rules: .rules2026, goal: .largestEstate)
+    let projection = project(plan, rules: .rules2026, strategy: .nonRegisteredFirst)
     let year = { (y: Int) in projection.years.first { $0.year == y }! }
 
     // Without a pinned Account, money lands by the Allocation order: here Non-registered first.

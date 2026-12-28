@@ -390,6 +390,12 @@ public enum AccountType: String, Sendable, CaseIterable, Codable {
     case lira = "LIRA"
     /// An Ontario life income fund: a converted LIRA, with the RRIF minimum and a yearly maximum.
     case lif = "LIF"
+    /// Money in a bank account: no limit, no Cost Base, and never taxed going in, growing or coming out.
+    case cash = "Cash"
+
+    /// Whether a new Account of this type follows the plan's default return. Cash isn't invested, so it
+    /// starts at 0% of its own.
+    var startsAtDefaultReturn: Bool { self != .cash }
 }
 
 public struct Account: Sendable, Equatable, Codable {

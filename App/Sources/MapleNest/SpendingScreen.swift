@@ -33,6 +33,10 @@ private struct SpendingPhasesCard: View {
             ForEach(plan.spendingPhaseIssues.indices, id: \.self) { i in
                 issueRow(plan.spendingPhaseIssues[i], plan: plan)
             }
+            if projection.spendingScale > 1 {
+                Text("Your goal is \u{201C}\(OptimizationGoal.highestSpending.title)\u{201D}, so the plan spends \(Headline.percent(projection.spendingScale)) of these targets.")
+                    .font(.system(size: 13, weight: .medium)).padding(.bottom, 10)
+            }
             if plan.spendingPhases.isEmpty {
                 Text("Add a spending phase to see if your money lasts.").foregroundStyle(Theme.ink3).padding(.bottom, 10)
             } else {

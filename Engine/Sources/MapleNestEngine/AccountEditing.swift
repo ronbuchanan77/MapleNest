@@ -7,10 +7,25 @@ extension Plan {
     public mutating func addAccount(owner: String, type: AccountType) -> String {
         let name = unusedAccountName("New account")
         var account = Account(name: name, owner: owner, type: type, balance: 0,
-                              expectedReturn: defaultReturn, usesDefaultReturn: true)
+                              expectedReturn: type.startsAtDefaultReturn ? defaultReturn : 0,
+                              usesDefaultReturn: type.startsAtDefaultReturn)
         account.byHand = true
         accounts.append(account)
         return name
+    }
+
+    /// Changes an Account's type. Becoming Cash replaces the default return with 0%, and leaving Cash
+    /// takes the default return back if the 0% was never changed. A return Alex typed is kept.
+    public mutating func setType(_ type: AccountType, ofAccountAt i: Int) {
+        guard accounts.indices.contains(i), accounts[i].type != type else { return }
+        if type == .cash, accounts[i].usesDefaultReturn {
+            accounts[i].usesDefaultReturn = false
+            accounts[i].expectedReturn = 0
+        } else if accounts[i].type == .cash, !accounts[i].usesDefaultReturn, accounts[i].expectedReturn == 0 {
+            accounts[i].usesDefaultReturn = true
+            accounts[i].expectedReturn = defaultReturn
+        }
+        accounts[i].type = type
     }
 
     /// `base`, or "base 2", "base 3" and so on if an Account already has that name.

@@ -1239,5 +1239,5 @@
   "scenario" : "4-couple-lump-sum-lira",
   "startYear" : 2026,
   "taxRulesYear" : 2026,
-  "withdrawalStrategy" : "Even out taxable income"
+  "withdrawalStrategy" : "Steady taxable income, $47,000"
 }

@@ -103,3 +103,26 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     let older = try JSONDecoder().decode(Plan.self, from: JSONEncoder().encode(plan()))
     #expect(older.withdrawalOverrides.isEmpty)
 }
+
+@Test func overriddenPhasesAreThoseInThePlanWithAnOverride() {
+    var p = plan()
+    #expect(p.overriddenPhases.isEmpty)
+    p.setWithdrawalOverride(WithdrawalOverride(phase: "Slow-go", shares: [.tfsa: 1]))
+    p.setWithdrawalOverride(WithdrawalOverride(phase: "Go-go", shares: [.tfsa: 1]))
+    // Left behind by a phase that was renamed: it changes nothing.
+    p.setWithdrawalOverride(WithdrawalOverride(phase: "Old name", shares: [.tfsa: 1]))
+    #expect(p.overriddenPhases == ["Go-go", "Slow-go"])
+}
+
+@Test func overridesOnEveryPhaseLeaveTheGoalsNothingToChoose() {
+    // Taxable RRSP money beside Non-registered money, so the strategies differ until they are overridden.
+    var p = plan()
+    p.accounts.append(Account(name: "RRSP", owner: "Alex", type: .rrsp, balance: 200_000, expectedReturn: 0))
+    #expect(!optimize(p, rules: .rules2026).everyStrategyTies)
+
+    p.setWithdrawalOverride(WithdrawalOverride(phase: "Go-go", shares: [.registered: 1]))
+    p.setWithdrawalOverride(WithdrawalOverride(phase: "Slow-go", shares: [.registered: 1]))
+    let overridden = optimize(p, rules: .rules2026)
+    #expect(overridden.everyStrategyTies)
+    #expect(overridden.sameResultsNote(for: p) == nil)
+}

@@ -191,7 +191,7 @@ struct RoomReminder: View {
     }
 }
 
-/// Shown when some savings fit in no room and the plan has no Non-registered Account to take them.
+/// Shown when some savings fit in no room and the plan has no Non-registered or Cash Account to take them.
 struct UnplacedSavingsNotice: View {
     @Environment(Workspace.self) private var workspace
 
@@ -199,7 +199,7 @@ struct UnplacedSavingsNotice: View {
         let unplaced = workspace.projection.years.reduce(0) { $0 + $1.unplaced }
         if unplaced >= 0.5 {
             Notice(tint: Theme.warn, background: Theme.warnBackground) {
-                Text("\(Money.full(unplaced)) of savings doesn't fit in any Contribution Room and is left out of the plan. Add a Non-registered Account to hold it.")
+                Text("\(Money.full(unplaced)) of savings doesn't fit in any Contribution Room and is left out of the plan. Add a Non-registered or Cash Account to hold it.")
             }
         }
     }
@@ -241,7 +241,7 @@ extension Workspace {
             return "No new money"
         case .lira:
             return "Locked in"
-        case .nonRegistered:
+        case .nonRegistered, .cash:
             return "No limit"
         }
     }

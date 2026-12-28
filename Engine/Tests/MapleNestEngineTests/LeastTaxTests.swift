@@ -42,7 +42,7 @@ private func todaysTax(_ projection: Projection) -> Double {
 
     // Adding up future dollars weighs a dollar of tax at 90 more than a dollar at 60, so the goal
     // compares every year in today's dollars, the way the cards and the table show it.
-    #expect(abs(todaysTax(chosen) - lowest) < 1, "picked \(chosen.strategy.name)")
+    #expect(todaysTax(chosen) < lowest + 1, "picked \(chosen.strategy.name)")
 }
 
 @Test func lifetimeTaxIsComparedInTodaysDollars() {

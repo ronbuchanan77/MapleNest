@@ -360,15 +360,16 @@ final class Workspace {
     /// Any plan's Stress Test with the Withdrawal Strategy of its Projection, valued in the selected
     /// dollars, or nil while it is still running in the background. Each plan runs once.
     func stressTest(of plan: Plan) -> StressTest? {
-        stressTest(of: plan, strategy: nominalProjection(of: plan).strategy)
+        let projection = nominalProjection(of: plan)
+        return stressTest(of: plan, strategy: projection.strategy, spendingScale: projection.spendingScale)
     }
 
-    /// The Stress Test of `plan` drawn with `strategy`, or nil while it runs.
-    func stressTest(of plan: Plan, strategy: WithdrawalStrategy) -> StressTest? {
-        stressTests.result(for: StressTestInput(plan: plan, strategy: strategy))?.valued(in: dollars)
+    /// The Stress Test of `plan` drawn with `strategy` at `spendingScale` times its spending, or nil while it runs.
+    func stressTest(of plan: Plan, strategy: WithdrawalStrategy, spendingScale: Double) -> StressTest? {
+        stressTests.result(for: StressTestInput(plan: plan, strategy: strategy, spendingScale: spendingScale))?.valued(in: dollars)
     }
     @ObservationIgnored private let stressTests = BackgroundResults<StressTestInput, StressTest> {
-        MapleNestEngine.stressTest($0.plan, rules: .rules2026, strategy: $0.strategy)
+        MapleNestEngine.stressTest($0.plan, rules: .rules2026, strategy: $0.strategy, spendingScale: $0.spendingScale)
     }
 
     /// Every candidate Withdrawal Strategy projected on the plan on screen, in future dollars, or nil
