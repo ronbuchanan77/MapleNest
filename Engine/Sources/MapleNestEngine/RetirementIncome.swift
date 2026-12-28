@@ -65,7 +65,7 @@ struct IncomeYear {
 ///    funds its share of what is still needed, and the strategy's order funds whatever a share could
 ///    not. Otherwise a meltdown strategy draws each retired Spouse's RRSPs and RRIFs up to its bracket ceiling.
 ///    If after-tax income is still short of the target, the strategy draws on the Accounts of Spouses
-///    who have reached their Retirement Date in its order (for `nonRegisteredFirst`: Non-registered,
+///    who have reached their Retirement Date in its order, Cash just before Non-registered (for `nonRegisteredFirst`: Non-registered,
 ///    then RRSP, Spousal RRSP, RRIF, LIF up to its maximum and FHSA, then TFSA last); Accounts of the
 ///    same kind in plan order, or for `equalizeSpouses` the lower-income Spouse's first. LIRAs are
 ///    locked. Withdrawals are grossed up so the money left after the Household's extra tax meets the
@@ -131,7 +131,7 @@ enum RetirementIncome {
             case .rrsp, .spousalRRSP, .rrif, .lif: return (1, ages[o] >= 65 ? 1 : 0)
             case .fhsa, .lira: return (1, 0)
             case .nonRegistered: return (balances[i].gainShare * inclusion, 0)
-            case .tfsa: return (0, 0)
+            case .tfsa, .cash: return (0, 0)
             }
         }
         /// The contributing Spouse of a Spousal RRSP, and how much of a withdrawal is still theirs to be taxed on.

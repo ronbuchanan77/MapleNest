@@ -46,10 +46,11 @@ final class BackgroundResults<Input: Equatable & Sendable, Output: Sendable> {
     }
 }
 
-/// What a Stress Test runs: the plan and the Withdrawal Strategy its Projection follows.
+/// What a Stress Test runs: the plan, and the Withdrawal Strategy and spending its Projection follows.
 struct StressTestInput: Equatable, Sendable {
     let plan: Plan
     let strategy: WithdrawalStrategy
+    let spendingScale: Double
 }
 
 /// One Spouse's CPP and OAS timing grid is keyed by the plan and which Spouse.

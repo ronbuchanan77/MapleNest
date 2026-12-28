@@ -10,7 +10,7 @@ public enum AccountGroup: String, Sendable, CaseIterable {
         switch type {
         case .rrsp, .spousalRRSP, .rrif, .lira, .lif: self = .rrsp
         case .tfsa: self = .tfsa
-        case .fhsa, .nonRegistered: self = .other
+        case .fhsa, .nonRegistered, .cash: self = .other
         }
     }
 }

@@ -5,6 +5,20 @@ import Foundation
 public struct Optimization: Sendable, Equatable {
     /// One Projection per candidate, in `WithdrawalStrategy.candidates(for:)` order, each with its Funded Percent.
     public var projections: [Projection]
+    /// The same candidates with spending raised to the most each supports, in the same order: what the
+    /// highest-spending goal does with them.
+    public var raised: [Projection]
+
+    /// Every candidate as `goal` would use it.
+    public func candidates(for goal: OptimizationGoal) -> [Projection] {
+        goal == .highestSpending ? raised : projections
+    }
+
+    /// What the plan becomes under `goal`: the best strategy, with spending raised for the highest-spending goal.
+    public func result(for goal: OptimizationGoal) -> Projection {
+        let strategy = best(for: goal).strategy
+        return candidates(for: goal).first { $0.strategy == strategy }!
+    }
 
     /// The Projection of the strategy that best meets `goal`.
     public func best(for goal: OptimizationGoal) -> Projection {
@@ -12,16 +26,18 @@ public struct Optimization: Sendable, Equatable {
     }
 
     /// Why the three goals show the same results, for the UI; nil when they pick different strategies.
+    /// Also nil when Withdrawal Overrides are the reason (`everyStrategyTies`), which the app says itself.
     /// `plan` is the plan these Projections were made from.
     public func sameResultsNote(for plan: Plan) -> String? {
         let winners = Set(OptimizationGoal.allCases.map { best(for: $0).strategy })
         guard winners.count == 1, let winner = winners.first else { return nil }
-        guard projections.allSatisfy({ Optimizer.tie($0, projections[0]) }) else {
-            return "\(winner.name) is best for all three goals."
-        }
-        return plan.withdrawalOverrides.isEmpty
-            ? "Every strategy gives the same results for this plan."
-            : "Every strategy gives the same results because of your Withdrawal Overrides. Clear them to compare."
+        guard everyStrategyTies else { return "\(winner.name) is best for all three goals." }
+        return plan.overriddenPhases.isEmpty ? "Every strategy gives the same results for this plan." : nil
+    }
+
+    /// Whether no goal can tell any two strategies apart, so choosing a goal changes nothing.
+    public var everyStrategyTies: Bool {
+        projections.allSatisfy { Optimizer.tie($0, projections[0]) }
     }
 }
 
@@ -29,7 +45,8 @@ public struct Optimization: Sendable, Equatable {
 /// Funded Percent search per candidate, so the app runs it off the main thread.
 public func optimize(_ plan: Plan, rules: Rules) -> Optimization {
     let context = Optimizer.Context(plan, rules: rules)
-    return Optimization(projections: Optimizer.evaluateAll(context, withFundedPercent: true))
+    let projections = Optimizer.evaluateAll(context, withFundedPercent: true)
+    return Optimization(projections: projections, raised: projections.map { Optimizer.raised($0, context) })
 }
 
 extension Projection {
@@ -45,7 +62,8 @@ extension Projection {
 /// beats one that does not. Among those, the goal decides:
 /// - largest estate: the highest after-tax estate at the end of the plan;
 /// - least lifetime tax: the lowest tax over every year plus the final return, in today's dollars;
-/// - highest spending: the highest Funded Percent (uniform scaling of every Spending Phase).
+/// - highest spending: the highest Funded Percent (uniform scaling of every Spending Phase). The plan
+///   then spends that much, unless it would miss the Legacy Target.
 /// When two strategies are within a dollar (or a tenth of a percent) the earlier candidate wins.
 enum Optimizer {
     /// Differences smaller than these are ties.
@@ -67,7 +85,33 @@ enum Optimizer {
         }
     }
 
-    /// The Projection with the strategy that best meets `goal`. The Funded Percent search runs for every
+    /// `winner` as `goal` uses it: with spending raised for the highest-spending goal, unchanged otherwise.
+    static func meeting(_ goal: OptimizationGoal, _ winner: Projection, _ context: Context) -> Projection {
+        goal == .highestSpending ? raised(winner, context) : winner
+    }
+
+    /// `planned` with spending raised to the most its strategy supports while still leaving the Legacy
+    /// Target. Never lowers spending: a plan that falls short keeps its targets and shows the Shortfall.
+    static func raised(_ planned: Projection, _ context: Context) -> Projection {
+        guard let most = planned.fundedPercent, most > 1, planned.legacyTargetMet != false else { return planned }
+        let at = { (scale: Double) in
+            var projection = evaluate(context, strategy: planned.strategy, withFundedPercent: false, spendingScale: scale)
+            projection.fundedPercent = most
+            return projection
+        }
+        var best = at(most)
+        guard best.legacyTargetMet == false else { return best }
+        best = planned
+        var low = 1.0, high = most
+        while high - low > percentTolerance {
+            let middle = at((low + high) / 2)
+            if middle.legacyTargetMet == false { high = middle.spendingScale } else { (low, best) = (middle.spendingScale, middle) }
+        }
+        return best
+    }
+
+    /// The Projection with the strategy that best meets `goal`, at the planned spending, which is where
+    /// strategies are ranked (see `meeting` for what the goal then does). The Funded Percent search runs for every
     /// candidate only when the goal needs it, otherwise just for the winner.
     static func project(_ context: Context, goal: OptimizationGoal) -> Projection {
         let needsFunded = goal == .highestSpending
@@ -87,16 +131,17 @@ enum Optimizer {
         return results.values
     }
 
-    static func evaluate(_ context: Context, strategy: WithdrawalStrategy, withFundedPercent: Bool) -> Projection {
+    static func evaluate(_ context: Context, strategy: WithdrawalStrategy, withFundedPercent: Bool,
+                         spendingScale: Double = 1) -> Projection {
         let plan = context.plan
-        let years = projectYears(plan, rules: context.rules, yearRules: context.yearRules, spendingScale: 1,
+        let years = projectYears(plan, rules: context.rules, yearRules: context.yearRules, spendingScale: spendingScale,
                                  strategy: strategy)
         return Projection(
             years: years, inflationRate: plan.inflationRate,
             fundedPercent: withFundedPercent ? FundedPercent.search(context, strategy: strategy, planned: years) : nil,
             estateTax: Estate.finalTax(years, plan: plan, rules: context.yearRules[context.yearRules.count - 1]),
             legacyTarget: plan.legacyTarget.map { $0 * pow(1 + plan.inflationRate, Double(context.endYear - plan.startYear)) },
-            strategy: strategy
+            strategy: strategy, spendingScale: spendingScale
         )
     }
 

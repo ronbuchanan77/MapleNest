@@ -121,10 +121,10 @@ private func expectDollars(_ actual: Double, _ expected: Double, sourceLocation:
     #expect(opportunity.measure == .yearlySpending)
     let gained = alt.fundedPercent! - base.fundedPercent!
     #expect(gained > 0)
-    // The first retirement year's target: 55,000 in today's dollars.
-    let firstTarget = base.years.first { $0.target > 0 }!
-    expectDollars(opportunity.effect(in: .future), gained * firstTarget.target)
-    expectDollars(opportunity.effect(in: .today), gained * base.valued(in: .today).years.first { $0.target > 0 }!.target)
+    // The first retirement year's target as planned, before the goal raises it: 55,000 in today's dollars.
+    func firstTarget(_ p: Projection) -> Double { p.years.first { $0.target > 0 }!.target / p.spendingScale }
+    expectDollars(opportunity.effect(in: .future), gained * firstTarget(base))
+    expectDollars(opportunity.effect(in: .today), gained * firstTarget(base.valued(in: .today)))
 }
 
 @Test func withNoOverridesThereIsNoWithdrawalOpportunity() {

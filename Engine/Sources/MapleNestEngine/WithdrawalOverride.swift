@@ -1,11 +1,12 @@
 /// A kind of Account a Withdrawal Override sets a share for. Registered covers every registered
 /// Account Type that can be drawn on (RRSP, Spousal RRSP, RRIF, LIF and FHSA); LIRAs are locked.
 public enum WithdrawalSource: String, Sendable, CaseIterable, Codable, CodingKeyRepresentable {
-    case nonRegistered, registered, tfsa
+    case cash, nonRegistered, registered, tfsa
 
     /// The Account Types this source draws from.
     public var types: Set<AccountType> {
         switch self {
+        case .cash: [.cash]
         case .nonRegistered: [.nonRegistered]
         case .registered: WithdrawalStrategy.registered
         case .tfsa: [.tfsa]
@@ -41,6 +42,20 @@ public struct WithdrawalOverride: Sendable, Equatable, Codable {
 extension Plan {
     public func withdrawalOverride(forPhase phase: String) -> WithdrawalOverride? {
         withdrawalOverrides.first { $0.phase == phase }
+    }
+
+    /// The names of the Spending Phases with an override, in plan order and each once. An override left
+    /// behind by a renamed or removed phase does nothing, so it does not count.
+    public var overriddenPhases: [String] {
+        spendingPhases.map(\.name).reduce(into: []) { names, name in
+            if !names.contains(name), withdrawalOverride(forPhase: name) != nil { names.append(name) }
+        }
+    }
+
+    /// The sources worth showing: Cash only when the plan has a Cash Account or an override that uses one.
+    public var withdrawalSources: [WithdrawalSource] {
+        let usesCash = accounts.contains { $0.type == .cash } || withdrawalOverrides.contains { ($0.shares[.cash] ?? 0) > 0 }
+        return WithdrawalSource.allCases.filter { $0 != .cash || usesCash }
     }
 
     /// Sets the override for its phase, replacing any earlier one.

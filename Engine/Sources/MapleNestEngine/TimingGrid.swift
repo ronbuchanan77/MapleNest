@@ -75,13 +75,17 @@ public struct TimingGrid: Sendable, Equatable {
 /// parallel; the app runs it off the main thread.
 public func timingGrid(_ plan: Plan, spouse index: Int, rules: Rules) -> TimingGrid {
     let ages = (60...70).flatMap { cpp in (65...70).map { StartAges(cpp: cpp, oas: $0) } }
-    let results = Slots<Projection>(count: ages.count)
+    // Ranked at the planned spending, shown as the plan would be at those ages.
+    let results = Slots<Projection>(count: ages.count), shown = Slots<Projection>(count: ages.count)
     DispatchQueue.concurrentPerform(iterations: ages.count) { i in
         let cellPlan = plan.withStartAges(ages[i], forSpouse: index)
-        results.set(i, Optimizer.project(Optimizer.Context(cellPlan, rules: rules), goal: plan.optimizationGoal))
+        let context = Optimizer.Context(cellPlan, rules: rules)
+        let ranked = Optimizer.project(context, goal: plan.optimizationGoal)
+        results.set(i, ranked)
+        shown.set(i, Optimizer.meeting(plan.optimizationGoal, ranked, context))
     }
     let projections = results.values
-    let cells = zip(ages, projections).map { ages, projection in
+    let cells = zip(ages, shown.values).map { ages, projection in
         TimingCell(startAges: ages, today: HeadlineNumbers(projection.valued(in: .today)),
                    future: HeadlineNumbers(projection))
     }

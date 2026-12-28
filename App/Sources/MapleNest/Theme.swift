@@ -18,6 +18,8 @@ enum Theme {
         Color(hex: 0x257DE0), Color(hex: 0xF47230), Color(hex: 0x00B894), Color(hex: 0xF2A600),
         Color(hex: 0xEE7FAC), Color(hex: 0x008A17), Color(hex: 0x6A4CE2), Color(hex: 0xEC4647),
     ]
+    /// Cash, the same in every chart.
+    static let cash = Color(hex: 0xA3C644)
 }
 
 extension Color {

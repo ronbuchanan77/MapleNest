@@ -23,7 +23,7 @@ A single investment account owned by one Spouse, with one Account Type.
 _Avoid_: Holding, position
 
 **Account Type**:
-The tax treatment of an Account: RRSP, Spousal RRSP, TFSA, FHSA, RRIF, Non-registered, LIRA or LIF. A LIRA is a locked-in RRSP-like Account that takes no new money and cannot be drawn on until it becomes a LIF, which pays between the RRIF minimum and Ontario's LIF maximum each year. RRSPs become RRIFs by the end of the year their owner turns 71.
+The tax treatment of an Account: RRSP, Spousal RRSP, TFSA, FHSA, RRIF, Non-registered, LIRA, LIF or Cash. Cash has no Contribution Room limit, no Cost Base and is never taxed, not even on its growth. A LIRA is a locked-in RRSP-like Account that takes no new money and cannot be drawn on until it becomes a LIF, which pays between the RRIF minimum and Ontario's LIF maximum each year. RRSPs become RRIFs by the end of the year their owner turns 71.
 _Avoid_: Tax bucket (InvestmentTracker's term), wrapper
 
 **Recurring Contribution**:
@@ -77,7 +77,7 @@ The age of each Spouse at which the Projection stops. Defaults to 95. The Projec
 The yearly nominal growth rate assumed for one Account. An Account can follow the plan-wide default return instead of its own rate.
 
 **Volatility**:
-How far a year's return can swing around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, one rate for the whole plan. Every Account swings together each year. Defaults to 10%.
+How far a year's return can swing around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, one rate for the whole plan. Every Account but Cash swings together each year. Defaults to 10%.
 _Avoid_: Risk, standard deviation (in the UI)
 
 **Inflation Rate**:
@@ -109,7 +109,7 @@ _Avoid_: Forecast, simulation
 How the app splits a Recurring Contribution or an incoming One-time Event across Accounts within Contribution Room, filling Account Types in the Allocation Order.
 
 **Allocation Order**:
-The order in which the Allocation fills Account Types: FHSA, RRSP, Spousal RRSP, TFSA, then Non-registered, unless Alex changes it.
+The order in which the Allocation fills Account Types: FHSA, RRSP, Spousal RRSP, TFSA, then Non-registered, unless Alex changes it. Cash is not in the order: it takes only what fits nowhere else.
 _Avoid_: Priority, waterfall
 
 **Withdrawal Strategy**:
@@ -134,7 +134,7 @@ Also called the OAS clawback.
 A withdrawal from a Spousal RRSP taxed to the contributing Spouse, up to what they put into Spousal RRSPs that year and the two before.
 
 **Optimization Goal**:
-What the Withdrawal Strategy maximizes once every Spending Phase is funded: largest after-tax estate (the default), least lifetime tax (every year's tax plus the final return), or highest sustainable spending (the highest Funded Percent). Saved with each plan; the app shows all three side by side.
+What the Withdrawal Strategy maximizes once every Spending Phase is funded: largest after-tax estate (the default), least lifetime tax (every year's tax plus the final return), or highest sustainable spending (the highest Funded Percent), which also raises every Spending Phase and Spending Goal in the Projection to that level, unless it would miss the Legacy Target. The targets Alex typed are kept. Saved with each plan; the app shows all three side by side.
 _Avoid_: Objective, mode
 
 **Withdrawal Override**:

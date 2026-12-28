@@ -37,7 +37,8 @@ public enum DefaultAllocationOrder: DefaultValue {
 }
 
 extension AccountType {
-    /// The Account Types an Allocation can fill. RRIFs, LIRAs and LIFs take no new money.
+    /// The Account Types Alex can put in order. RRIFs, LIRAs and LIFs take no new money, and Cash only
+    /// takes what fits nowhere else.
     public static let allocatable: [AccountType] = DefaultAllocationOrder.defaultValue
 }
 
@@ -54,7 +55,8 @@ extension Plan {
         for type in allocationOrder + AccountType.allocatable where AccountType.allocatable.contains(type) && !order.contains(type) {
             order.append(type)
         }
-        return order
+        // Cash has no limit either, so it holds what is left when there is no Non-registered Account.
+        return order + [.cash]
     }
 }
 
@@ -121,7 +123,7 @@ struct Allocation {
     /// Places money coming into the Household on `date`. Each Account Type in the Allocation order
     /// is filled up to its room before the next; within a type, `spouse`'s Accounts come first.
     /// A pinned Account takes what fits in its room first. Returns how much each Account received;
-    /// anything left over when there is no Non-registered Account is not placed.
+    /// anything left over when there is no Non-registered or Cash Account is not placed.
     mutating func place(_ amount: Double, on date: CalendarDate, tiedTo spouse: String?, pinnedTo pinned: Int? = nil)
         -> [(account: Int, amount: Double)] {
         var left = amount
@@ -165,7 +167,7 @@ struct Allocation {
         let account = plan.accounts[i]
         let ledger = ledgers[contributor(to: account)]
         switch account.type {
-        case .nonRegistered:
+        case .nonRegistered, .cash:
             return .infinity
         case .rrif, .lira, .lif:
             return 0
@@ -209,7 +211,7 @@ struct Allocation {
             if let rate = plan.room(for: name).marginalRate, rate > 0 {
                 refundsEarned[name, default: 0] += amount * rate
             }
-        case .nonRegistered, .rrif, .lira, .lif:
+        case .nonRegistered, .cash, .rrif, .lira, .lif:
             break
         }
     }

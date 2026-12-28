@@ -12,6 +12,7 @@ enum CashFlowSeries {
     static let registered = ChartSeries(name: "RRSP and RRIF", color: Theme.series[2])
     static let tfsa = ChartSeries(name: "TFSA", color: Theme.series[3])
     static let nonRegistered = ChartSeries(name: "Non-registered", color: Theme.series[4])
+    static let cash = ChartSeries(name: "Cash", color: Theme.cash)
     static let eventIn = ChartSeries(name: "One-time in", color: Theme.series[6])
     static let spending = ChartSeries(name: "Spending", color: Color(hex: 0x5B7088))
     static let goals = ChartSeries(name: "Goals", color: Color(hex: 0x8A6B8F))
@@ -19,7 +20,7 @@ enum CashFlowSeries {
     static let tax = ChartSeries(name: "Tax", color: Color(hex: 0x8F6F52))
     static let eventOut = ChartSeries(name: "One-time out", color: Color(hex: 0xA7ADBA))
 
-    static let moneyIn = [savings, cpp, oas, pension, registered, tfsa, nonRegistered, eventIn]
+    static let moneyIn = [savings, cpp, oas, pension, registered, tfsa, nonRegistered, cash, eventIn]
     static let moneyOut = [spending, goals, mortgage, tax, eventOut]
 
     /// The series an item belongs to.
@@ -33,6 +34,7 @@ enum CashFlowSeries {
             switch item.accountType.map(NetWorthSeries.init) {
             case .tfsa: tfsa
             case .nonRegistered: nonRegistered
+            case .cash: cash
             default: registered
             }
         case .oneTimeEvent: out ? eventOut : eventIn

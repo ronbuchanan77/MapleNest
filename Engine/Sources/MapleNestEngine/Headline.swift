@@ -26,6 +26,12 @@ extension Projection {
     public func mostIncomeSupported(in phase: SpendingPhase) -> Double? {
         fundedPercent.map { phase.yearlyTarget * $0 }
     }
+
+    /// The after-tax spending a year this Projection pays for in `phase`, in today's dollars: its target,
+    /// raised by the highest-spending goal, or cut to what the plan supports. Nil without a Funded Percent.
+    public func spendingPaid(in phase: SpendingPhase) -> Double? {
+        fundedPercent.map { phase.yearlyTarget * min($0, spendingScale) }
+    }
 }
 
 /// Finds the Funded Percent by re-running the Projection with every Spending Phase target scaled.

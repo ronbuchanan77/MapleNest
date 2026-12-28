@@ -109,8 +109,56 @@ private func growingRRSPPlan() -> Plan {
         #expect(chosen.fundedPercent! >= other.fundedPercent! - 0.0005, "\(strategy.name) spends more")
     }
     #expect(chosen.fundedPercent! >= meltdown.fundedPercent! - 0.0005)
-    // The Projection still shows the planned spending, not the most the plan could spend.
-    #expect(chosen.years.first { $0.year == 2027 }!.target == 20_000)
+}
+
+@Test func theHighestSpendingGoalSpendsTheMostThePlanSupports() {
+    let p = growingRRSPPlan()
+    let planned = project(p, rules: .rules2026, goal: .largestEstate)
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+
+    #expect(planned.spendingScale == 1)
+    #expect(planned.years.first { $0.year == 2027 }!.target == 20_000)
+    // Spending rises to the Funded Percent, still a share of the plan's own $20,000, and stays funded.
+    #expect(most.spendingScale == most.fundedPercent!)
+    #expect(most.spendingScale > 1.5)
+    #expect(abs(most.years.first { $0.year == 2027 }!.target - 20_000 * most.spendingScale) < 0.01)
+    #expect(abs(most.spendingPaid(in: p.spendingPhases[0])! - 20_000 * most.spendingScale) < 0.01)
+    #expect(most.moneyLasts)
+    #expect(most.afterTaxEstate < planned.afterTaxEstate / 20)
+    let compared = optimize(p, rules: .rules2026)
+    #expect(compared.result(for: .highestSpending) == most)
+    #expect(compared.result(for: .largestEstate) == planned)
+
+    // The Stress Test runs at the raised spending, so it succeeds less often.
+    func successRate(_ projection: Projection) -> Double {
+        stressTest(p, rules: .rules2026, strategy: projection.strategy, spendingScale: projection.spendingScale,
+                   runs: 200).successRate!
+    }
+    #expect(successRate(most) < successRate(planned))
+}
+
+@Test func theHighestSpendingGoalNeverLowersSpendingThatFallsShort() {
+    var p = growingRRSPPlan()
+    p.spendingPhases[0].yearlyTarget = 300_000
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+    #expect(most.fundedPercent! < 1)
+    #expect(most.spendingScale == 1)
+    #expect(most.totalShortfall > 0)
+}
+
+@Test func theHighestSpendingGoalStillLeavesTheLegacyTarget() {
+    var p = growingRRSPPlan()
+    let free = project(p, rules: .rules2026, goal: .highestSpending)
+    p.legacyTarget = 100_000
+    let most = project(p, rules: .rules2026, goal: .highestSpending)
+    #expect(most.legacyTargetMet == true)
+    #expect(most.spendingScale > 1)
+    #expect(most.spendingScale < free.spendingScale)
+    #expect(most.valued(in: .today).afterTaxEstate < 102_000)
+
+    // A target the planned spending already misses leaves spending as planned.
+    p.legacyTarget = 5_000_000
+    #expect(project(p, rules: .rules2026, goal: .highestSpending).spendingScale == 1)
 }
 
 @Test func theLeastLifetimeTaxGoalCanLeaveLessThanTheLargestEstateGoal() {

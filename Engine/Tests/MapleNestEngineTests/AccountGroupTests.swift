@@ -24,7 +24,7 @@ private let mixed = year([
         let expected: AccountGroup = switch type {
         case .rrsp, .spousalRRSP, .rrif, .lira, .lif: .rrsp
         case .tfsa: .tfsa
-        case .fhsa, .nonRegistered: .other
+        case .fhsa, .nonRegistered, .cash: .other
         }
         #expect(AccountGroup(type) == expected, "\(type.rawValue)")
     }

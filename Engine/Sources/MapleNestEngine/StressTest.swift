@@ -47,13 +47,14 @@ public struct StressTestYear: Sendable, Equatable, Identifiable {
     public var p90: Double { netWorth[4] }
 }
 
-/// Runs the plan `runs` times. Each year every Account earns its Expected Return plus the same
+/// Runs the plan `runs` times. Each year every Account but Cash, which has no market risk, earns its Expected Return plus the same
 /// market swing, drawn from a normal distribution with the plan's volatility as its standard
 /// deviation, so Accounts rise and fall together. The Withdrawal Strategy and every other input
-/// stay as in the Projection. Run `n` draws from its own stream of `seed`, so the result does not
+/// stay as in the Projection; pass its `spendingScale` for spending the goal raised. Run `n` draws from its own stream of `seed`, so the result does not
 /// depend on the order runs finish in. The Home grows at its own rate in every run, and each run's net
 /// worth (the fan chart) includes it less any Mortgage.
 public func stressTest(_ plan: Plan, rules: Rules, strategy: WithdrawalStrategy = .nonRegisteredFirst,
+                       spendingScale: Double = 1,
                        runs: Int = StressTest.defaultRuns, seed: UInt64 = StressTest.defaultSeed) -> StressTest {
     let endYear = plan.spouses.map(\.planEndYear).max() ?? plan.startYear
     let yearRules = (plan.startYear...endYear).map { rules.indexed(to: $0, inflationRate: plan.inflationRate) }
@@ -63,9 +64,9 @@ public func stressTest(_ plan: Plan, rules: Rules, strategy: WithdrawalStrategy 
         let returns = yearRules.indices.map { _ in
             let swing = plan.volatility * random.nextNormal()
             // A year can lose everything but never more.
-            return plan.accounts.map { max(-1, $0.expectedReturn + swing) }
+            return plan.accounts.map { max(-1, $0.expectedReturn + ($0.type == .cash ? 0 : swing)) }
         }
-        let years = projectYears(plan, rules: rules, yearRules: yearRules, spendingScale: 1, strategy: strategy,
+        let years = projectYears(plan, rules: rules, yearRules: yearRules, spendingScale: spendingScale, strategy: strategy,
                                 returns: returns)
         results.set(run, RunResult(netWorth: years.map(\.netWorth), funded: years.allSatisfy(\.isFunded),
                                    hasTarget: years.contains { $0.target > 0 }))

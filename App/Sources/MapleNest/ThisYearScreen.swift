@@ -61,7 +61,7 @@ private struct ToDoCard: View {
                 }
             }
             if year.unplaced > 0.5 {
-                Text("\(Money.full(year.unplaced)) of this year's savings doesn't fit in any Contribution Room. Add a Non-registered Account to hold it.")
+                Text("\(Money.full(year.unplaced)) of this year's savings doesn't fit in any Contribution Room. Add a Non-registered or Cash Account to hold it.")
                     .font(.system(size: 12.5))
                     .foregroundStyle(Theme.ink2)
                     .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
