@@ -105,6 +105,8 @@ public struct ProjectionYear: Sendable, Equatable, Identifiable {
     public var netWorth: Double { accountsTotal + homeValue - mortgageBalance }
     /// Every Account's balance added up.
     public var accountsTotal: Double { balances.reduce(0) { $0 + $1.amount } }
+    /// Whether every Account is empty, to the dollar, but there is still a Home.
+    public var hasOnlyHome: Bool { homeValue > 0 && accountsTotal < 1 }
     /// Whether this year's target is met in full.
     public var isFunded: Bool { shortfall == 0 }
 

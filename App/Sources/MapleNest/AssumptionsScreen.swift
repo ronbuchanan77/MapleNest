@@ -20,14 +20,22 @@ struct AssumptionsScreen: View {
                     row("Province", "Only Ontario is supported.") {
                         Text("Ontario").foregroundStyle(Theme.ink2)
                     }
-                    row("Volatility", "How much returns swing in the stress test. About 10% for a balanced portfolio, 15% to 16% for all stocks.") {
-                        PercentField(label: "Volatility", value: $workspace.plan.volatility)
-                    }
-                    row("Stocks", "The rest is bonds. Used for bad markets in the stress test.") {
+                    row("Stocks", "The rest is bonds. Used for the stress test's bad markets.") {
                         PercentField(label: "Stocks", value: Binding(
                             get: { workspace.plan.stockShare },
                             set: { workspace.plan.stockShare = min(1, max(0, $0)) }
                         ))
+                    }
+                    row("Volatility", "How much returns swing in the stress test.") {
+                        HStack(spacing: 12) {
+                            PercentField(label: "Volatility", value: $workspace.plan.volatility)
+                            if workspace.plan.volatilityMatchesStocks {
+                                Text("Matches stocks").foregroundStyle(Theme.ink2)
+                            } else {
+                                Button("Match stocks") { workspace.plan.matchVolatilityToStocks() }
+                                    .buttonStyle(OutlineButtonStyle())
+                            }
+                        }
                     }
                 }
             }

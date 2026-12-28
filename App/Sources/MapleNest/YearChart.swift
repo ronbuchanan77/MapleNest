@@ -334,7 +334,7 @@ struct StackedYearChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Legend(items: presentSeries.map { ($0.name, $0.color) }, lines: lineLabel.map { [($0, [])] } ?? [])
+            Legend(items: presentSeries.map { ($0.name, $0.color) }, lines: lineLabel.map { [LegendLine(name: $0)] } ?? [])
             chart
             Text("Click a bar to see that year")
                 .font(.system(size: 12))
@@ -449,6 +449,10 @@ enum YearText {
 
     /// "Alex 65, Spouse 63".
     static func ages(_ year: ProjectionYear, spouseNames: [String]) -> String {
-        zip(spouseNames, year.ages).map { "\($0) \($1)" }.joined(separator: ", ")
+        ages(year.ages, spouseNames: spouseNames)
+    }
+
+    static func ages(_ ages: [Int], spouseNames: [String]) -> String {
+        zip(spouseNames, ages).map { "\($0) \($1)" }.joined(separator: ", ")
     }
 }

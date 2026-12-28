@@ -28,8 +28,13 @@ public struct Plan: Sendable, Equatable, Codable {
     /// How far a year's return can swing around each Account's Expected Return in the Stress Test:
     /// the standard deviation of yearly returns, e.g. 0.10 for 10%. Plan-wide.
     @Defaulted<DefaultVolatility> public var volatility: Double = DefaultVolatility.defaultValue
-    /// The share of investments in stocks, the rest in bonds, e.g. 0.60 for 60%. Only for Bad Markets. Plan-wide.
-    @Defaulted<DefaultStockShare> public var stockShare: Double = DefaultStockShare.defaultValue
+    /// The share of investments in stocks, the rest in bonds, e.g. 0.60 for 60%. Plan-wide.
+    /// Changing it moves a `volatility` that matched it to match again.
+    @Defaulted<DefaultStockShare> public var stockShare: Double = DefaultStockShare.defaultValue {
+        didSet {
+            if abs(volatility - Self.volatility(ofStockShare: oldValue)) < 1e-9 { matchVolatilityToStocks() }
+        }
+    }
     @Defaulted<Empty<RecurringContribution>> public var recurringContributions: [RecurringContribution] {
         didSet { applyRetirementLinks() }
     }
@@ -98,6 +103,17 @@ public struct Plan: Sendable, Equatable, Codable {
     /// it the Projection only saves, with no withdrawals, benefits or tax, even for a Spouse who retired
     /// earlier, because MapleNest never models work income (ADR 0003).
     public var firstSpendingYear: Int { spouses.isEmpty ? startYear : referenceSpouse.retirementDate.year }
+
+    /// How far a portfolio's yearly returns swing with `share` in stocks and the rest in bonds: stocks swing 16%,
+    /// bonds 7%, independently of each other. To a tenth of a percent, so 60% is the default 10%.
+    public static func volatility(ofStockShare share: Double) -> Double {
+        let (stocks, bonds) = (share * 0.16, (1 - share) * 0.07)
+        return ((stocks * stocks + bonds * bonds).squareRoot() * 1000).rounded() / 1000
+    }
+
+    public var volatilityMatchesStocks: Bool { abs(volatility - Self.volatility(ofStockShare: stockShare)) < 1e-9 }
+
+    public mutating func matchVolatilityToStocks() { volatility = Self.volatility(ofStockShare: stockShare) }
 
     public func spouse(named name: String) -> Spouse? { spouses.first { $0.name == name } }
 

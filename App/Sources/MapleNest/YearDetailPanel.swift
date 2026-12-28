@@ -120,6 +120,18 @@ struct YearDetailPanel: View {
             if year.mortgageBalance > 0 {
                 line(PropertySeries.mortgage.name, -year.mortgageBalance(owner: owner), color: PropertySeries.mortgage.color)
             }
+            if let estate = workspace.estateValues.first(where: { $0.year == year.year }) {
+                section(BalanceChart.estateLabel, estate.amount)
+                if year.year < workspace.plan.firstSpendingYear {
+                    GridRow {
+                        Text("High, because salary isn't counted in the tax.")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Theme.ink2)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .gridCellColumns(2)
+                    }
+                }
+            }
             section("Money in", flow.totalIn)
             ForEach(Array(flow.moneyIn.enumerated()), id: \.offset) { _, item in
                 line(CashFlowSeries.label(item, showOwner: household), item.amount,

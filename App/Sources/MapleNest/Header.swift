@@ -75,7 +75,7 @@ private struct HeadlineStrip: View {
     @Environment(Workspace.self) private var workspace
     private let labels = [
         "Money lasts", "Plan funded", "Success rate",
-        "Estate at 95, after tax", "Lifetime tax", "Check-in",
+        "Estate value, end of plan", "Lifetime tax", "Check-in",
     ]
 
     private var projection: Projection { workspace.projection }
@@ -101,7 +101,7 @@ private struct HeadlineStrip: View {
                         Text(lasts.text)
                             .font(.system(size: 19, weight: .semibold))
                             .foregroundStyle(lasts.good ? CheckInFormat.good : CheckInFormat.bad)
-                    } else if labels[i] == "Estate at 95, after tax", !projection.years.isEmpty {
+                    } else if labels[i] == "Estate value, end of plan", !projection.years.isEmpty {
                         Text(Money.short(projection.afterTaxEstate))
                             .font(.system(size: 19, weight: .semibold))
                             .monospacedDigit()

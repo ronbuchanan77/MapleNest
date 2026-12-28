@@ -39,9 +39,10 @@ private struct StressResults: View {
     @Environment(Workspace.self) private var workspace
     let stress: StressTest
     let hasSpending: Bool
-    @State private var selectedMarket: BadMarket?
 
     var body: some View {
+        let markets = workspace.badMarkets
+        let selected = markets.flatMap { workspace.marketPick.result(in: $0) }
         let last = stress.years.last
         // UX review C12: name the end of the plan by its year, not one person's age.
         let end = last.map { "end of plan (\(String($0.year)))" } ?? "the end of the plan"
@@ -65,17 +66,36 @@ private struct StressResults: View {
         .monospacedDigit()
         Card {
             CardTitle(title: "Range of net worth")
-            FanChart(stress: stress, badMarket: workspace.badMarkets?.first { $0.market == selectedMarket })
+            FanChart(stress: stress, spouseNames: workspace.plan.spouses.map(\.name), badMarket: selected)
                 // Leaves room for the Bad Markets, so a row and the line it draws are on screen together.
-                .containerRelativeFrame(.vertical) { height, _ in max(300, height - 660) }
+                .containerRelativeFrame(.vertical) { height, _ in max(240, height - 694) }
         }
-        BadMarketsCard(results: workspace.badMarkets, hasSpending: hasSpending, selection: $selectedMarket)
+        BadMarketsCard(results: markets, plan: workspace.projection, hasSpending: hasSpending,
+                       selected: selected?.market) { market in
+            workspace.marketPick = market.map(MarketPick.market) ?? .none
+        }
     }
 
     private func stat(_ label: String, _ amount: Double?) -> some View {
         Card {
             Text(label).foregroundStyle(Theme.ink3)
             Text(amount.map(Money.short) ?? "—").font(.system(size: 30, weight: .semibold))
+        }
+    }
+}
+
+/// Which Bad Market the fan chart draws: the hardest on the plan until one is clicked, and none once that is
+/// clicked again.
+enum MarketPick: Equatable {
+    case worst
+    case none
+    case market(BadMarket)
+
+    func result(in results: [BadMarketResult]) -> BadMarketResult? {
+        switch self {
+        case .worst: results.worst
+        case .none: nil
+        case .market(let market): results.first { $0.market == market }
         }
     }
 }
@@ -101,6 +121,7 @@ private struct StrengthPill: View {
 /// Net worth percentiles by the Reference Spouse's age: the 10th to 90th and 25th to 75th bands and the median.
 struct FanChart: View {
     let stress: StressTest
+    let spouseNames: [String]
     /// The Bad Market drawn over the bands, if one is picked.
     var badMarket: BadMarketResult?
     @State private var hoveredAge: Int?
@@ -108,7 +129,9 @@ struct FanChart: View {
     static let outer = Color(hex: 0xCCE3FD)
     static let inner = Color(hex: 0x84B9F3)
     static let typical = Color(hex: 0x0E3D7E)
-    static let badMarket = Theme.series[1]
+    /// Dark enough to follow across both bands, and dashed to stand apart from the typical line.
+    static let badMarket = Color(hex: 0x9E3D00)
+    static let badMarketDash: [CGFloat] = [5, 4]
     static let warn = Color(hex: 0x9A6200)
     static let warnBackground = Color(hex: 0xFFF3D6)
 
@@ -116,8 +139,9 @@ struct FanChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Legend(items: [("80% of outcomes", Self.outer), ("50% of outcomes", Self.inner), ("Typical", Self.typical)]
-                   + (badMarket.map { [($0.market.title, Self.badMarket)] } ?? []))
+            Legend(items: [("80% of outcomes", Self.outer), ("50% of outcomes", Self.inner)],
+                   lines: [LegendLine(name: "Typical", color: Self.typical)]
+                       + (badMarket.map { [LegendLine(name: $0.market.title, dash: Self.badMarketDash, color: Self.badMarket)] } ?? []))
             chart
         }
     }
@@ -146,7 +170,7 @@ struct FanChart: View {
                     LineMark(x: .value("Age", Double(year.age)), y: .value("Bad market", year.netWorth),
                              series: .value("Line", "Bad market"))
                         .foregroundStyle(Self.badMarket)
-                        .lineStyle(StrokeStyle(lineWidth: 2))
+                        .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round, dash: Self.badMarketDash))
                 }
             }
             hover
@@ -157,7 +181,7 @@ struct FanChart: View {
         .chartOverlay { proxy in
             YearTracker(proxy: proxy, axis: axis, hoveredAge: $hoveredAge, onSelect: nil)
         }
-        .accessibilityLabel("Range of net worth by year")
+        .accessibilityLabel("Range of net worth by year" + (badMarket.map { ", with \($0.market.spokenTitle)" } ?? ""))
     }
 
     @ChartContentBuilder private var hover: some ChartContent {
@@ -167,7 +191,7 @@ struct FanChart: View {
                 .annotation(position: .top, alignment: .center, spacing: 0,
                             overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(String(year.year)), age \(hoveredAge)").fontWeight(.semibold)
+                        Text("\(String(year.year)), \(YearText.ages(year.ages, spouseNames: spouseNames))").fontWeight(.semibold)
                         row("Best 10%", year.p90)
                         row("Typical", year.median)
                         row("Worst 10%", year.p10)

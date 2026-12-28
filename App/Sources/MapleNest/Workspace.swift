@@ -385,6 +385,8 @@ final class Workspace {
         return badMarketRuns.result(for: StressTestInput(plan: plan, strategy: projection.strategy,
                                                          spendingScale: projection.spendingScale))?.map { $0.valued(in: dollars) }
     }
+    /// The Bad Market drawn on the fan chart. Kept here so it survives a visit to the Assumptions page.
+    var marketPick = MarketPick.worst
     @ObservationIgnored private let badMarketRuns = BackgroundResults<StressTestInput, [BadMarketResult]> {
         MapleNestEngine.badMarkets($0.plan, rules: .rules2026, strategy: $0.strategy, spendingScale: $0.spendingScale)
     }

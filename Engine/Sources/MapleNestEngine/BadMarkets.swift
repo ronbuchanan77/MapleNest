@@ -4,7 +4,8 @@ import Foundation
 public enum BadMarket: Sendable, Hashable, CaseIterable, Identifiable {
     /// The US markets that followed the start of the given year, in order.
     case from1929, from1966, from1973, from2000, from2008
-    /// Stocks lose `crashDrop` in the first year and never bounce back: returns are normal from then on.
+    /// Stocks lose `crashDrop` in the first year, while bonds earn nothing, and never bounce back: returns are
+    /// normal from then on.
     case earlyCrash
     /// `lostYears` years of no growth at all, then normal returns.
     case lostDecade
@@ -27,7 +28,7 @@ public enum BadMarket: Sendable, Hashable, CaseIterable, Identifiable {
     }
 
     /// The return in the year `index` years after spending starts for a portfolio with `stockShare` in stocks
-    /// and the rest in bonds, or nil once the bad stretch is over (or history runs out).
+    /// and the rest in bonds, rebalanced every year, or nil once the bad stretch is over (or history runs out).
     ///
     /// Replayed years keep their return after inflation and swap in the plan's own `inflationRate`, since every
     /// other amount in the plan grows by that rate.
@@ -53,6 +54,8 @@ public struct BadMarketResult: Sendable, Equatable, Identifiable {
     public var firstShortAge: Int?
     /// Net worth in each year of the Projection.
     public var years: [BadMarketYear]
+    /// True when every Account is empty at the end of the plan, so the net worth left is only the Home.
+    public var endsWithOnlyHome: Bool
     public var inflationRate: Double
 
     public var id: BadMarket { market }
@@ -66,6 +69,17 @@ public struct BadMarketResult: Sendable, Equatable, Identifiable {
             copy.years[i].netWorth /= pow(1 + inflationRate, Double(copy.years[i].year - startYear))
         }
         return copy
+    }
+}
+
+extension [BadMarketResult] {
+    /// The market hardest on the plan: the first to leave spending short, or if none does, the one that ends
+    /// with the least.
+    public var worst: BadMarketResult? {
+        self.min {
+            let (a, b) = ($0.firstShortYear ?? .max, $1.firstShortYear ?? .max)
+            return a == b ? ($0.years.last?.netWorth ?? 0) < ($1.years.last?.netWorth ?? 0) : a < b
+        }
     }
 }
 
@@ -99,6 +113,7 @@ public func badMarkets(_ plan: Plan, rules: Rules, strategy: WithdrawalStrategy 
         let short = years.first { !$0.isFunded }
         return BadMarketResult(market: market, firstShortYear: short?.year, firstShortAge: short?.ages.first,
                                years: years.map { BadMarketYear(year: $0.year, age: $0.ages.first ?? 0, netWorth: $0.netWorth) },
+                               endsWithOnlyHome: years.last?.hasOnlyHome ?? false,
                                inflationRate: plan.inflationRate)
     }
 }

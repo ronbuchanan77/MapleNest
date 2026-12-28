@@ -153,8 +153,8 @@ struct BalanceChart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Legend(items: presentSeries.map { ($0.id, $0.color) },
-                   lines: (hasProperty ? [("Net worth", [])] : [])
-                       + (estate.isEmpty ? [] : [(Self.estateLabel, Self.estateDash)]))
+                   lines: (hasProperty ? [LegendLine(name: "Net worth")] : [])
+                       + (estate.isEmpty ? [] : [LegendLine(name: Self.estateLabel, dash: Self.estateDash)]))
             chart
         }
     }

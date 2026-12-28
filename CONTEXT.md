@@ -57,7 +57,7 @@ The after-tax estate the Household wants to leave at the end of the plan, in tod
 _Avoid_: Inheritance goal, bequest
 
 **Estate Value**:
-What heirs would receive if both Spouses died at the end of a given year: that year's net worth less the tax on the final return. In the last year it is the after-tax estate. A Household figure, so it is not shown for one Spouse.
+What heirs would receive if both Spouses died at the end of a given year: that year's net worth less the tax on their final returns, one each. A Spouse past their Plan End Age has already left everything to the other. In the last year it is the after-tax estate. Before the First Spending Year it is high, because salary is not modelled and so not counted in that tax. A Household figure, so it is not shown for one Spouse.
 _Avoid_: Inheritance (that is money coming in), estate balance
 
 **Home**:
@@ -81,11 +81,11 @@ The age of each Spouse at which the Projection stops. Defaults to 95. The Projec
 The yearly nominal growth rate assumed for one Account. An Account can follow the plan-wide default return instead of its own rate.
 
 **Volatility**:
-How far a year's return can swing around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, one rate for the whole plan. Every Account but Cash swings together each year. Defaults to 10%.
+How far a year's return can swing around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, one rate for the whole plan. Every Account but Cash swings together each year. Follows the Stock Share until it is set by hand: 7% for all bonds, 10% at 60% stocks (the default), 16% for all stocks.
 _Avoid_: Risk, standard deviation (in the UI)
 
 **Stock Share**:
-The share of the Household's investments in stocks, the rest in bonds. One rate for the whole plan, used only by the Bad Markets. Defaults to 60%.
+The share of the Household's investments in stocks, the rest in bonds. One rate for the whole plan, used by the Bad Markets and to match the Volatility. Defaults to 60%.
 _Avoid_: Asset allocation, equity mix
 
 **Inflation Rate**:
@@ -158,7 +158,7 @@ Many runs of the Projection (1,000 in the app) with yearly returns varied around
 _Avoid_: Monte Carlo (in the UI), simulation
 
 **Bad Market**:
-A bad stretch of returns that starts in the First Spending Year: US markets replayed from 1929, 1966, 1973, 2000 or 2008, an early crash (stocks lose 40%, then normal returns), or a lost decade (ten years of no growth). The plan runs once through each. Every Account but Cash earns the market's return for the Stock Share, then its Expected Return once the stretch or the history ends. Replays keep the return after inflation and use the plan's Inflation Rate.
+A bad stretch of returns that starts in the First Spending Year: US markets replayed from 1929, 1966, 1973, 2000 or 2008, an early crash (stocks lose 40%, then normal returns), or a lost decade (ten years of no growth). The plan runs once through each. Every Account but Cash earns the market's return for the Stock Share, rebalanced every year (in an early crash bonds earn nothing that year), then its Expected Return once the stretch or the history ends. Replays keep the return after inflation and use the plan's Inflation Rate.
 _Avoid_: Scenario, historical simulation
 
 **Success Rate**:

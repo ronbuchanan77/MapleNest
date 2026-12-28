@@ -93,3 +93,71 @@ private func result(_ market: BadMarket, _ plan: Plan) -> BadMarketResult {
     #expect(abs(today.years[10].netWorth - future.years[10].netWorth / pow(1.02, 10)) < 0.01)
     #expect(future.valued(in: .future) == future)
 }
+
+@Test func replaysStartInTheirOwnYear() throws {
+    let years: [BadMarket: Int] = [.from1929: 1929, .from1966: 1966, .from1973: 1973, .from2000: 2000, .from2008: 2008]
+    for (market, firstYear) in years {
+        let first = try #require(MarketYear.history.first { $0.year == firstYear })
+        let real = (1 + 0.6 * first.stocks + 0.4 * first.bonds) / (1 + first.inflation)
+        let replay = result(market, plan()).years
+        // 2028, the First Spending Year, earns the first year replayed.
+        #expect(abs(replay[2].netWorth - (1_050_000 * real * 1.02 - 30_000 * pow(1.02, 2))) < 0.01, "\(market)")
+    }
+}
+
+@Test func badMarketsUseTheProjectionsStrategyAndSpending() {
+    var p = plan(target: 40_000, type: .nonRegistered)
+    p.accounts.append(Account(name: "RRSP", owner: "Alex", type: .rrsp, balance: 500_000, expectedReturn: 0.05))
+    let usual = badMarkets(p, rules: .rules2026)
+    let registeredFirst = badMarkets(p, rules: .rules2026, strategy: .registeredFirst)
+    #expect(usual[0].years.last != registeredFirst[0].years.last)
+
+    let raised = badMarkets(plan(), rules: .rules2026, spendingScale: 1.5).first { $0.market == .lostDecade }!
+    #expect(abs(raised.years[2].netWorth - (1_050_000 - 45_000 * pow(1.02, 2))) < 0.01)
+}
+
+@Test func theShortYearIsTheFirstOne() {
+    // No growth from 2028: 210,000 pays 100,000 in 2028 and 2029, and falls short in 2030, when Alex is 70.
+    var p = plan(balance: 200_000, target: 100_000)
+    p.inflationRate = 0
+    let lost = result(.lostDecade, p)
+    #expect(lost.firstShortYear == 2030)
+    #expect(lost.firstShortAge == 70)
+}
+
+@Test func aPlanThatRunsOutCanStillHaveItsHome() {
+    var p = plan(balance: 200_000, target: 100_000)
+    #expect(!result(.lostDecade, p).endsWithOnlyHome)
+    p.home = Home(value: 800_000, growthRate: 0.02)
+    let lost = result(.lostDecade, p)
+    #expect(lost.endsWithOnlyHome)
+    #expect(abs(lost.valued(in: .today).years.last!.netWorth - 800_000) < 1)
+
+    p.accounts[0].balance = 5_000_000
+    #expect(!result(.lostDecade, p).endsWithOnlyHome)
+}
+
+@Test func theWorstMarketRunsOutFirstOrEndsWithTheLeast() throws {
+    let short = badMarkets(plan(balance: 500_000, target: 40_000), rules: .rules2026)
+    #expect(short.worst?.firstShortYear == short.compactMap(\.firstShortYear).min())
+
+    let funded = badMarkets(plan(balance: 5_000_000), rules: .rules2026)
+    #expect(funded.allSatisfy { $0.isFunded })
+    #expect(funded.worst?.years.last?.netWorth == funded.compactMap { $0.years.last?.netWorth }.min())
+}
+
+@Test func volatilityFollowsTheStockShareUntilItIsSetByHand() {
+    #expect(Plan.volatility(ofStockShare: DefaultStockShare.defaultValue) == DefaultVolatility.defaultValue)
+    #expect(Plan.volatility(ofStockShare: 1) == 0.16)
+    #expect(Plan.volatility(ofStockShare: 0) == 0.07)
+
+    var p = plan()
+    p.stockShare = 1
+    #expect(p.volatility == 0.16)
+    p.volatility = 0.12
+    p.stockShare = 0.5
+    #expect(p.volatility == 0.12)
+    #expect(!p.volatilityMatchesStocks)
+    p.matchVolatilityToStocks()
+    #expect(p.volatilityMatchesStocks)
+}

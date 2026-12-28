@@ -63,8 +63,8 @@ struct WhoFilter: View {
 /// A chart's colours, then its lines, wrapping onto another row when they don't fit.
 struct Legend: View {
     let items: [(String, Color)]
-    /// Lines drawn over the bars, each with its dash pattern (empty for a solid line).
-    var lines: [(String, [CGFloat])] = []
+    /// Lines drawn over the chart.
+    var lines: [LegendLine] = []
 
     var body: some View {
         WrappingRow(spacing: 14, lineSpacing: 6) {
@@ -76,18 +76,36 @@ struct Legend: View {
             }
             ForEach(lines.indices, id: \.self) { i in
                 HStack(spacing: 6) {
-                    Path { path in
-                        path.move(to: CGPoint(x: 0, y: 1))
-                        path.addLine(to: CGPoint(x: 14, y: 1))
-                    }
-                    .stroke(Theme.ink, style: StrokeStyle(lineWidth: 2, dash: lines[i].1))
-                    .frame(width: 14, height: 2)
-                    Text(lines[i].0).lineLimit(1)
+                    LineSample(color: lines[i].color, dash: lines[i].dash)
+                    Text(lines[i].name).lineLimit(1)
                 }
             }
         }
         .font(.system(size: 12.5))
         .foregroundStyle(Theme.ink2)
+    }
+}
+
+struct LegendLine {
+    let name: String
+    /// Empty for a solid line.
+    var dash: [CGFloat] = []
+    var color = Theme.ink
+}
+
+/// A short piece of a chart line, for its legend or the row that draws it.
+struct LineSample: View {
+    let color: Color
+    var dash: [CGFloat] = []
+
+    var body: some View {
+        Path { path in
+            path.move(to: CGPoint(x: 0, y: 1))
+            path.addLine(to: CGPoint(x: 14, y: 1))
+        }
+        .stroke(color, style: StrokeStyle(lineWidth: 2, dash: dash))
+        .frame(width: 14, height: 2)
+        .accessibilityHidden(true)
     }
 }
 

@@ -195,6 +195,9 @@ private func growingRRSPPlan() -> Plan {
         p.spouses[i].birthDate = CalendarDate(1966, 1, 10)
         p.spouses[i].planEndAge = 63
     }
+    // The Spouse dies a year before Alex, so what is left is all on Alex's final return. Dying together, the
+    // Spouse's $50,000 would have a cheap return of its own, and drawing Alex's RRSP first would win.
+    p.spouses[1].planEndAge = 62
     let results = optimize(p, rules: .rules2026)
 
     // Drawing the Spouse's RRSP alongside Alex's uses two sets of low brackets instead of one.
