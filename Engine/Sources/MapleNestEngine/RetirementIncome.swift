@@ -63,7 +63,8 @@ struct IncomeYear {
 ///    first, see `convert`). A minimum above what the target needs becomes surplus.
 /// 4. A Withdrawal Override for the year's Spending Phase replaces the strategy: each kind of Account
 ///    funds its share of what is still needed, and the strategy's order funds whatever a share could
-///    not. Otherwise a meltdown strategy draws each retired Spouse's RRSPs and RRIFs up to its bracket ceiling.
+///    not. Otherwise a meltdown strategy draws each retired Spouse's RRSPs and RRIFs up to its bracket ceiling,
+///    and a steady-income strategy up to its level.
 ///    If after-tax income is still short of the target, the strategy draws on the Accounts of Spouses
 ///    who have reached their Retirement Date in its order, Cash just before Non-registered (for `nonRegisteredFirst`: Non-registered,
 ///    then RRSP, Spousal RRSP, RRIF, LIF up to its maximum and FHSA, then TFSA last); Accounts of the
@@ -208,6 +209,20 @@ enum RetirementIncome {
         }
 
         var need = target + mortgage - afterTax
+        if override == nil, case .steadyIncome(let level) = strategy {
+            // Once both Spouses can split RRIF income, what counts is the Household's taxable income:
+            // the tax evens it out between them whoever's Account it comes from.
+            let splits = ages.count > 1 && ages.allSatisfy { $0 >= 65 }
+            let ceiling = level * inflation
+            for i in balances.indices where [.rrsp, .spousalRRSP, .rrif].contains(balances[i].type) {
+                guard let o = drawableOwner(of: balances[i], in: year, plan: plan) else { continue }
+                let room = splits ? ceiling * Double(ages.count) - taxable.reduce(0, +) : ceiling - taxable[o]
+                let amount = min(balances[i].amount, max(0, room))
+                // Money beyond the target is saved, so without an Account to hold it only the target is drawn.
+                need -= plan.holdsSurplus ? take(amount, from: i, owner: o)
+                    : draw(upTo: need > tolerance ? amount : 0, from: i, owner: o, toward: need)
+            }
+        }
         if let override {
             // Each source funds its share of what is needed; a source that runs dry leaves the rest
             // to the strategy's order below.
@@ -338,13 +353,27 @@ enum RetirementIncome {
         return payments.enumerated().filter { $0.offset + 1 >= first }.reduce(0) { $0 + $1.element }
     }
 
-    /// The withdrawal whose after-tax amount is `need`, found by bisection. `net` rises with the
-    /// amount drawn because no marginal rate reaches 100%.
+    /// The withdrawal whose after-tax amount is `need`, to a hundredth of a cent and never short of it.
+    /// `net` rises with the amount drawn because no marginal rate reaches 100%, and it is made of straight
+    /// stretches, so a straight line between two known points usually lands on the answer. Each round also
+    /// halves the range, so it ends as surely as a bisection would.
     private static func grossUp(_ need: Double, upTo available: Double, net: (Double) -> Double) -> Double {
+        let precision = 0.0001
         var low = need, high = available
-        for _ in 0..<60 where high - low > 0.0001 {
-            let mid = (low + high) / 2
-            if net(mid) < need { low = mid } else { high = mid }
+        guard high - low > precision else { return high }
+        var netLow = net(low), netHigh = net(high)
+        func narrow(to x: Double) {
+            guard x > low, x < high else { return }
+            let got = net(x)
+            if got < need { (low, netLow) = (x, got) } else { (high, netHigh) = (x, got) }
+        }
+        for _ in 0..<60 where high - low > precision {
+            if netHigh > netLow {
+                let guess = low + (need - netLow) * (high - low) / (netHigh - netLow)
+                narrow(to: guess + precision * 0.4)
+                narrow(to: guess - precision * 0.4)
+            }
+            if high - low > precision { narrow(to: (low + high) / 2) }
         }
         return high
     }

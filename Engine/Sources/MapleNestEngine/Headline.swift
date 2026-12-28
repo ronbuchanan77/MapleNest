@@ -40,12 +40,15 @@ enum FundedPercent {
     /// The search stops at ten times the planned spending; a plan funding more than that reports 10.
     static let ceiling = 10.0
 
+    /// Whether the plan has no Shortfall in any year with its spending multiplied by `scale`.
+    static func isFunded(_ context: Optimizer.Context, strategy: WithdrawalStrategy, at scale: Double) -> Bool {
+        projectYears(context.plan, rules: context.rules, yearRules: context.yearRules, spendingScale: scale,
+                     strategy: strategy).allSatisfy(\.isFunded)
+    }
+
     static func search(_ context: Optimizer.Context, strategy: WithdrawalStrategy, planned: [ProjectionYear]) -> Double? {
         guard planned.contains(where: { $0.target > 0 }) else { return nil }
-        let funded = { (scale: Double) in
-            projectYears(context.plan, rules: context.rules, yearRules: context.yearRules, spendingScale: scale,
-                         strategy: strategy).allSatisfy(\.isFunded)
-        }
+        let funded = { (scale: Double) in isFunded(context, strategy: strategy, at: scale) }
         var low = 0.0, high = 1.0
         if planned.allSatisfy(\.isFunded) {
             low = 1

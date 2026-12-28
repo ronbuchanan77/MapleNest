@@ -1198,5 +1198,5 @@
   "scenario" : "3-couple-saving",
   "startYear" : 2026,
   "taxRulesYear" : 2026,
-  "withdrawalStrategy" : "Early RRSP meltdown to the first bracket"
+  "withdrawalStrategy" : "Steady taxable income, $57,000"
 }

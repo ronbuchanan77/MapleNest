@@ -3,15 +3,22 @@ import Foundation
 /// Every candidate Withdrawal Strategy projected on one plan, ranked by each Optimization Goal, so the
 /// results of all three goals can be shown side by side.
 public struct Optimization: Sendable, Equatable {
-    /// One Projection per candidate, in `WithdrawalStrategy.candidates(for:)` order, each with its Funded Percent.
+    /// One Projection per fixed strategy, in `WithdrawalStrategy.candidates(for:)` order, each with its Funded Percent.
     public var projections: [Projection]
-    /// The same candidates with spending raised to the most each supports, in the same order: what the
-    /// highest-spending goal does with them.
+    /// The steady-income Projection that best meets each goal, with its Funded Percent.
+    public var steady: [OptimizationGoal: Projection]
+    /// The highest-spending goal's candidates with spending raised to the most each supports, in the
+    /// order of `ranked(for:)`: what that goal does with them.
     public var raised: [Projection]
 
     /// Every candidate as `goal` would use it.
     public func candidates(for goal: OptimizationGoal) -> [Projection] {
-        goal == .highestSpending ? raised : projections
+        goal == .highestSpending ? raised : ranked(for: goal)
+    }
+
+    /// The candidates `goal` chooses from, at the planned spending: the fixed strategies, then its steady income.
+    func ranked(for goal: OptimizationGoal) -> [Projection] {
+        projections + [steady[goal]].compactMap { $0 }
     }
 
     /// What the plan becomes under `goal`: the best strategy, with spending raised for the highest-spending goal.
@@ -22,7 +29,7 @@ public struct Optimization: Sendable, Equatable {
 
     /// The Projection of the strategy that best meets `goal`.
     public func best(for goal: OptimizationGoal) -> Projection {
-        Optimizer.best(of: projections, for: goal)
+        Optimizer.best(of: ranked(for: goal), for: goal)
     }
 
     /// Why the three goals show the same results, for the UI; nil when they pick different strategies.
@@ -37,16 +44,20 @@ public struct Optimization: Sendable, Equatable {
 
     /// Whether no goal can tell any two strategies apart, so choosing a goal changes nothing.
     public var everyStrategyTies: Bool {
-        projections.allSatisfy { Optimizer.tie($0, projections[0]) }
+        (projections + steady.values).allSatisfy { Optimizer.tie($0, projections[0]) }
     }
 }
 
-/// Projects `plan` with every candidate Withdrawal Strategy. Candidates run in parallel. Costs a
+/// Projects `plan` with every fixed Withdrawal Strategy and searches for each goal's steady income. Candidates run in parallel. Costs a
 /// Funded Percent search per candidate, so the app runs it off the main thread.
 public func optimize(_ plan: Plan, rules: Rules) -> Optimization {
     let context = Optimizer.Context(plan, rules: rules)
-    let projections = Optimizer.evaluateAll(context, withFundedPercent: true)
-    return Optimization(projections: projections, raised: projections.map { Optimizer.raised($0, context) })
+    let projections = Optimizer.evaluateAll(WithdrawalStrategy.candidates(for: plan), context, withFundedPercent: true)
+    var result = Optimization(projections: projections,
+                              steady: SteadyIncome.best(for: OptimizationGoal.allCases, context, withFundedPercent: true),
+                              raised: [])
+    result.raised = result.ranked(for: .highestSpending).map { Optimizer.raised($0, context) }
+    return result
 }
 
 extension Projection {
@@ -55,8 +66,8 @@ extension Projection {
     public var lifetimeTaxWithFinalReturn: Double { lifetimeTotals(for: nil).tax + estateTax }
 }
 
-/// The optimizer behind `project(plan, rules:, goal:)`. Internal to the engine; a smarter search can
-/// replace the candidate family here without changing the seam.
+/// The optimizer behind `project(plan, rules:, goal:)`. Internal to the engine. It ranks the
+/// fixed strategies and the steady income that best meets the goal (SteadyIncome.swift).
 ///
 /// A strategy that funds every Spending Phase and Spending Goal (a smaller total Shortfall) always
 /// beats one that does not. Among those, the goal decides:
@@ -115,15 +126,16 @@ enum Optimizer {
     /// candidate only when the goal needs it, otherwise just for the winner.
     static func project(_ context: Context, goal: OptimizationGoal) -> Projection {
         let needsFunded = goal == .highestSpending
-        var winner = best(of: evaluateAll(context, withFundedPercent: needsFunded), for: goal)
+        let fixed = evaluateAll(WithdrawalStrategy.candidates(for: context.plan), context, withFundedPercent: needsFunded)
+        let steady = SteadyIncome.best(for: [goal], context, withFundedPercent: false)
+        var winner = best(of: fixed + steady.values, for: goal)
         if !needsFunded {
             winner.fundedPercent = FundedPercent.search(context, strategy: winner.strategy, planned: winner.years)
         }
         return winner
     }
 
-    static func evaluateAll(_ context: Context, withFundedPercent: Bool) -> [Projection] {
-        let candidates = WithdrawalStrategy.candidates(for: context.plan)
+    static func evaluateAll(_ candidates: [WithdrawalStrategy], _ context: Context, withFundedPercent: Bool) -> [Projection] {
         let results = Slots<Projection>(count: candidates.count)
         DispatchQueue.concurrentPerform(iterations: candidates.count) { i in
             results.set(i, evaluate(context, strategy: candidates[i], withFundedPercent: withFundedPercent))

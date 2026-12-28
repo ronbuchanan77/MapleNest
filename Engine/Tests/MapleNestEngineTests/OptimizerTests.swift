@@ -90,9 +90,9 @@ private func growingRRSPPlan() -> Plan {
     let cashFirst = project(p, rules: .rules2026, strategy: .nonRegisteredFirst)
 
     // Spending from cash first leaves the RRSP to grow to about $293,000, all of it income on the final
-    // return, mostly taxed at 43% and more. Melting it down to the first bracket each year pays about
-    // 20% instead, so more is left even after giving up some of the RRSP's growth.
-    #expect(chosen.strategy == .meltdown(bracket: 1))
+    // return, mostly taxed at 43% and more. Drawing it down evenly each year pays about 20% instead, so
+    // more is left even after giving up some of the RRSP's growth.
+    #expect(chosen.strategy == .steadyIncome(28_000))
     #expect(chosen.afterTaxEstate > cashFirst.afterTaxEstate + 40_000)
     // The chosen Projection carries its Funded Percent like any other.
     #expect(chosen.fundedPercent != nil)
@@ -171,18 +171,21 @@ private func growingRRSPPlan() -> Plan {
     let leastTax = results.best(for: .leastLifetimeTax)
     let largestEstate = results.best(for: .largestEstate)
 
-    // Melting the RRSP down to the first bracket taxes it at the lowest rates before it grows, but
-    // moves it into 0% cash: less tax, smaller estate. Drawing the RRSP only as needed keeps the 15%.
-    #expect(leastTax.strategy == .meltdown(bracket: 1))
-    #expect(largestEstate.strategy == .nonRegisteredFirst)
-    #expect(leastTax.lifetimeTaxWithFinalReturn < largestEstate.lifetimeTaxWithFinalReturn - 5_000)
-    #expect(leastTax.afterTaxEstate < largestEstate.afterTaxEstate - 10_000)
+    // Drawing the RRSP a little faster empties it before any of it is taxed, but moves it into 0% cash
+    // sooner: no tax, smaller estate. A slightly lower income keeps more of the RRSP's 15%.
+    #expect(leastTax.strategy == .steadyIncome(20_000))
+    #expect(largestEstate.strategy == .steadyIncome(17_000))
+    #expect(leastTax.lifetimeTaxWithFinalReturn < largestEstate.lifetimeTaxWithFinalReturn - 200)
+    #expect(leastTax.afterTaxEstate < largestEstate.afterTaxEstate - 5_000)
     // Every candidate is there to show side by side, each with its Funded Percent.
     #expect(results.projections.map(\.strategy) == WithdrawalStrategy.family)
+    for goal in OptimizationGoal.allCases {
+        #expect(results.candidates(for: goal).map(\.strategy).dropLast() == WithdrawalStrategy.family[...])
+    }
     #expect(results.projections.allSatisfy { $0.fundedPercent != nil })
 }
 
-@Test func evenOutTaxableIncomeWinsWhenOneSpouseHasMostOfTheRRSPs() {
+@Test func evenOutTaxableIncomeIsTheBestFixedStrategyWhenOneSpouseHasMostOfTheRRSPs() {
     // Alex has $400,000 in his RRSP, the Spouse $50,000; $40,000 a year of spending from 2027 to 2029.
     // Both are 60, too young to split RRSP income as pension income.
     var p = plan(accounts: [account("Alex RRSP", .rrsp, 400_000),
@@ -195,7 +198,8 @@ private func growingRRSPPlan() -> Plan {
     let results = optimize(p, rules: .rules2026)
 
     // Drawing the Spouse's RRSP alongside Alex's uses two sets of low brackets instead of one.
-    #expect(results.best(for: .largestEstate).strategy == .equalizeSpouses)
+    let fixed = results.projections.max { $0.afterTaxEstate < $1.afterTaxEstate }!
+    #expect(fixed.strategy == .equalizeSpouses)
     // With no non-registered account a meltdown's savings would have nowhere to go, so none is tried.
     #expect(results.projections.map(\.strategy) == [.nonRegisteredFirst, .registeredFirst, .equalizeSpouses])
 }
@@ -222,7 +226,10 @@ private func fundedCouple(accounts: [Account]? = nil) -> Plan {
 }
 
 @Test func whenOneStrategyWinsEveryGoalTheResultsSayWhy() {
-    let p = fundedCouple()
+    // A small RRSP that fits under the tax-free amounts, and cash. Any strategy that empties the RRSP
+    // before the final return pays no tax, so the first of them wins every goal.
+    let p = plan(accounts: [account("RRSP", .rrsp, 30_000), account("Cash", .nonRegistered, 200_000)],
+                 spending: 20_000, endAge: 74)
     let optimization = optimize(p, rules: .rules2026)
     let winner = optimization.best(for: .largestEstate)
 

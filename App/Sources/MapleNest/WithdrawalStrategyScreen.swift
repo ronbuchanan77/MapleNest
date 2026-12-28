@@ -202,12 +202,12 @@ private struct CandidateTable: View {
             // One placeholder row per candidate, each as tall as a real row (about 36 points).
             VStack(spacing: 0) {
                 SkeletonBar(width: nil, height: 14).padding(.bottom, 8)
-                ForEach(0..<WithdrawalStrategy.family.count, id: \.self) { _ in
+                ForEach(0...WithdrawalStrategy.family.count, id: \.self) { _ in
                     Divider()
                     SkeletonBar(width: nil, height: 14).padding(.vertical, 11)
                 }
             }
-            .accessibilityLabel("Comparing \(WithdrawalStrategy.family.count) strategies")
+            .accessibilityLabel("Comparing strategies")
         }
     }
 

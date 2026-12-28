@@ -113,7 +113,7 @@ The order in which the Allocation fills Account Types: FHSA, RRSP, Spousal RRSP,
 _Avoid_: Priority, waterfall
 
 **Withdrawal Strategy**:
-Which Accounts are drawn on, in what order and how much, in each retirement year. MapleNest tries a family of them (non-registered first, RRSP and RRIF first, evening out the Spouses' taxable income, and an early RRSP meltdown to the top of the first or second federal bracket) and uses the one that best meets the Optimization Goal.
+Which Accounts are drawn on, in what order and how much, in each retirement year. MapleNest tries a family of them (non-registered first, RRSP and RRIF first, evening out the Spouses' taxable income, an early RRSP meltdown to the top of the first or second federal bracket, and a steady taxable income) and uses the one that best meets the Optimization Goal. For a steady income it searches for the level that suits the goal; TFSAs then fill the gap before any more is drawn from RRSPs, so no year has a tax spike it could avoid.
 _Avoid_: Drawdown plan, decumulation
 
 **Shortfall**:

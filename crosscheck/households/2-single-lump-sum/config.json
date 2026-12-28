@@ -1153,5 +1153,5 @@
   "scenario" : "2-single-lump-sum",
   "startYear" : 2026,
   "taxRulesYear" : 2026,
-  "withdrawalStrategy" : "Non-registered first"
+  "withdrawalStrategy" : "Steady taxable income, $28,000"
 }

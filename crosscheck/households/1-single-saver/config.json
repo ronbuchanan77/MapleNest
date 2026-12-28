@@ -1112,5 +1112,5 @@
   "scenario" : "1-single-saver",
   "startYear" : 2026,
   "taxRulesYear" : 2026,
-  "withdrawalStrategy" : "Non-registered first"
+  "withdrawalStrategy" : "Steady taxable income, $60,000"
 }
