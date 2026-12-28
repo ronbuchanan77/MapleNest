@@ -85,6 +85,8 @@ struct BalanceChart: View {
     let owner: String?
     /// The phases shaded behind the bars.
     var phases: [ChartPhase] = []
+    /// Each year's Estate Value, drawn as a dashed line; empty for none.
+    var estate: [YearlyEstate] = []
     /// The year open in the Year Detail panel, highlighted.
     var selectedYear: Int?
     /// Called with the Projection year clicked.
@@ -150,20 +152,15 @@ struct BalanceChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 14) {
-                Legend(items: presentSeries.map { ($0.id, $0.color) })
-                if hasProperty {
-                    HStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 1).fill(Theme.ink).frame(width: 14, height: 2)
-                        Text("Net worth")
-                    }
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(Theme.ink2)
-                }
-            }
+            Legend(items: presentSeries.map { ($0.id, $0.color) },
+                   lines: (hasProperty ? [("Net worth", [])] : [])
+                       + (estate.isEmpty ? [] : [(Self.estateLabel, Self.estateDash)]))
             chart
         }
     }
+
+    static let estateLabel = "Estate value, after tax"
+    private static let estateDash: [CGFloat] = [5, 4]
 
     private var chart: some View {
         let axis = self.axis
@@ -173,13 +170,14 @@ struct BalanceChart: View {
             hoverBand
             bars
             if hasProperty { netWorthLine }
+            estateLine
             hoverTooltip
         }
         .chartXScale(domain: axis.domain)
         .chartXAxis { YearChartAxes.ages }
         .chartYAxis { YearChartAxes.money }
         .chartYScale(domain: ChartHeadroom.domain(
-            low: segments.map(\.start).min() ?? 0,
+            low: min(segments.map(\.start).min() ?? 0, estate.map(\.amount).min() ?? 0),
             high: max(segments.map(\.end).max() ?? 0,
                       hasProperty ? (projection.years.map { $0.netWorth(owner: owner) }.max() ?? 0) : 0)))
         .chartOverlay { proxy in PhaseLabels(phases: phases, axis: axis, proxy: proxy).allowsHitTesting(false) }
@@ -212,6 +210,7 @@ struct BalanceChart: View {
            let bar = extents.first(where: { $0.age == hoveredAge }) {
             BarTooltipMark(bar: bar, axis: axis) {
                 YearTooltip(year: year, series: series, owner: owner, spouseNames: spouseNames,
+                            estate: estate.first { $0.year == year.year }?.amount,
                             hovered: hoveredSegment)
             }
         }
@@ -231,9 +230,19 @@ struct BalanceChart: View {
 
     @ChartContentBuilder private var netWorthLine: some ChartContent {
         ForEach(projection.years) { year in
-            LineMark(x: .value("Age", Double(year.ages[0])), y: .value("Net worth", year.netWorth(owner: owner)))
+            LineMark(x: .value("Age", Double(year.ages[0])), y: .value("Net worth", year.netWorth(owner: owner)),
+                     series: .value("Line", "Net worth"))
                 .foregroundStyle(Theme.ink)
                 .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
+        }
+    }
+
+    @ChartContentBuilder private var estateLine: some ChartContent {
+        ForEach(estate) { year in
+            LineMark(x: .value("Age", Double(axis.age(year.year))), y: .value("Estate value", year.amount),
+                     series: .value("Line", "Estate value"))
+                .foregroundStyle(Theme.ink)
+                .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round, dash: Self.estateDash))
         }
     }
 }
@@ -245,6 +254,7 @@ private struct YearTooltip: View {
     /// The Spouse shown, or nil for both.
     let owner: String?
     let spouseNames: [String]
+    let estate: Double?
     let hovered: ChartSegment?
 
     var body: some View {
@@ -256,12 +266,17 @@ private struct YearTooltip: View {
                                  highlighted: hovered?.series == s.id && hovered?.isBelow == s.below)
             }
             Divider()
-            HStack(spacing: 14) {
-                Text("Net worth")
-                Spacer()
-                Text(Money.full(year.netWorth(owner: owner))).fontWeight(.semibold)
-            }
+            total("Net worth", year.netWorth(owner: owner))
+            if let estate { total(BalanceChart.estateLabel, estate) }
         }
         .tooltipCard()
+    }
+
+    private func total(_ label: String, _ amount: Double) -> some View {
+        HStack(spacing: 14) {
+            Text(label)
+            Spacer()
+            Text(Money.full(amount)).fontWeight(.semibold)
+        }
     }
 }

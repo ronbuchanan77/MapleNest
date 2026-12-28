@@ -334,17 +334,7 @@ struct StackedYearChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 14) {
-                Legend(items: presentSeries.map { ($0.name, $0.color) })
-                if let lineLabel {
-                    HStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 1).fill(Theme.ink).frame(width: 14, height: 2)
-                        Text(lineLabel)
-                    }
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(Theme.ink2)
-                }
-            }
+            Legend(items: presentSeries.map { ($0.name, $0.color) }, lines: lineLabel.map { [($0, [])] } ?? [])
             chart
             Text("Click a bar to see that year")
                 .font(.system(size: 12))

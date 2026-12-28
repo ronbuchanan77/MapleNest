@@ -357,6 +357,12 @@ final class Workspace {
     }
     @ObservationIgnored private var projectionCache: [(plan: Plan, projection: Projection)] = []
 
+    /// Each year's Estate Value in the selected dollars, or none in one Spouse's view: the first to die
+    /// leaves everything to the other, so an estate belongs to the Household.
+    var estateValues: [YearlyEstate] {
+        owner == nil ? nominalProjection(of: plan).estateValues(of: plan, rules: .rules2026, in: dollars) : []
+    }
+
     /// Any plan's Stress Test with the Withdrawal Strategy of its Projection, valued in the selected
     /// dollars, or nil while it is still running in the background. Each plan runs once.
     func stressTest(of plan: Plan) -> StressTest? {

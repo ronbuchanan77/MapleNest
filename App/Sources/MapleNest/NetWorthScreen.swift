@@ -16,7 +16,7 @@ struct NetWorthScreen: View {
             }
             Card {
                 BalanceChart(projection: projection, spouses: plan.spouses, grouping: .account, owner: workspace.owner,
-                             phases: workspace.phases, selectedYear: workspace.selectedYear,
+                             phases: workspace.phases, estate: workspace.estateValues, selectedYear: workspace.selectedYear,
                              onSelect: { workspace.selectedYear = $0 })
                     .containerRelativeFrame(.vertical) { height, _ in max(380, height - 330) }
             }

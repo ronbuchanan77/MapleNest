@@ -56,6 +56,10 @@ _Avoid_: Expense, wish
 The after-tax estate the Household wants to leave at the end of the plan, in today's dollars, shown as met or missed. The after-tax estate is the net worth in the last year less the tax on the final return, where registered money left counts as income.
 _Avoid_: Inheritance goal, bequest
 
+**Estate Value**:
+What heirs would receive if both Spouses died at the end of a given year: that year's net worth less the tax on the final return. In the last year it is the after-tax estate. A Household figure, so it is not shown for one Spouse.
+_Avoid_: Inheritance (that is money coming in), estate balance
+
 **Home**:
 The Household's residence: its value, growth, and any planned downsizing. Counts in net worth and estate, never as spendable until sold.
 _Avoid_: Property, real estate

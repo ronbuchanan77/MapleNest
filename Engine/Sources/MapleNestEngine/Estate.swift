@@ -13,6 +13,31 @@ extension Projection {
     }
 }
 
+/// What heirs would receive if the plan ended in `year`.
+public struct YearlyEstate: Sendable, Equatable, Identifiable {
+    public var year: Int
+    public var amount: Double
+
+    public var id: Int { year }
+}
+
+extension Projection {
+    /// Each year's Estate Value: net worth at the end of the year less the tax on the final return if both
+    /// Spouses died then. The last year's is `afterTaxEstate`. Call it on a Projection in future dollars, because
+    /// tax brackets are in the dollars of each year; `dollars` is what the result is shown in.
+    ///
+    /// Before the First Spending Year there is no income to stack the final return on, since MapleNest never
+    /// models work income (ADR 0003), so the tax in those years is a little low.
+    public func estateValues(of plan: Plan, rules: Rules, in dollars: Dollars) -> [YearlyEstate] {
+        years.map { year in
+            let indexed = rules.indexed(to: year.year, inflationRate: inflationRate)
+            let amount = year.netWorth - Estate.finalTax(year, plan: plan, rules: indexed)
+            let factor = dollars == .today ? pow(1 + inflationRate, Double(year.year - plan.startYear)) : 1
+            return YearlyEstate(year: year.year, amount: amount / factor)
+        }
+    }
+}
+
 /// The tax on the final return. Internal to the engine.
 ///
 /// Registered money rolls over to the surviving Spouse tax-free, so everything left in RRSPs,
@@ -23,7 +48,12 @@ extension Projection {
 /// TFSAs pass on tax-free, and so does the Home (the principal residence exemption), net of any Mortgage.
 enum Estate {
     static func finalTax(_ years: [ProjectionYear], plan: Plan, rules: Rules) -> Double {
-        guard let last = years.last, !plan.spouses.isEmpty else { return 0 }
+        years.last.map { finalTax($0, plan: plan, rules: rules) } ?? 0
+    }
+
+    /// The tax on the final return if both Spouses died at the end of `last`, with `rules` indexed to that year.
+    static func finalTax(_ last: ProjectionYear, plan: Plan, rules: Rules) -> Double {
+        guard !plan.spouses.isEmpty else { return 0 }
         let registered: Set<AccountType> = [.rrsp, .spousalRRSP, .rrif, .fhsa, .lira, .lif]
         let gains = last.balances.filter { $0.type == .nonRegistered }
             .reduce(0) { $0 + max(0, $1.amount - ($1.costBase ?? $1.amount)) }
