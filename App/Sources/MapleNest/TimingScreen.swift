@@ -33,7 +33,7 @@ struct TimingScreen: View {
                 HStack(alignment: .top, spacing: 14) {
                     Card {
                         CardTitle(title: "\(names[spouse])'s start ages",
-                                  subtitle: "Change from today's start ages. ★ is best for your goal.")
+                                  subtitle: "Change from your current start ages. ★ is best for your goal.")
                         gridTable(grid)
                         colourKey.padding(.top, 12)
                     }
@@ -66,8 +66,8 @@ struct TimingScreen: View {
     /// What the cell colours mean.
     private var colourKey: some View {
         HStack(spacing: 16) {
-            keyItem("Better than today", TimingFormat.background(.favourable), TimingFormat.color(.favourable))
-            keyItem("Worse than today", TimingFormat.background(.unfavourable), TimingFormat.color(.unfavourable))
+            keyItem("Better than current", TimingFormat.background(.favourable), TimingFormat.color(.favourable))
+            keyItem("Worse than current", TimingFormat.background(.unfavourable), TimingFormat.color(.unfavourable))
             keyItem("About the same", TimingFormat.background(.same), Theme.ink2)
         }
         .font(.system(size: 12))
@@ -113,7 +113,7 @@ struct TimingScreen: View {
         } label: {
             HStack(spacing: 2) {
                 if ages == grid.best?.startAges { Text("★").font(.system(size: 10)) }
-                Text(isCurrent ? "today" : TimingFormat.change(change))
+                Text(isCurrent ? "Current" : TimingFormat.change(change))
             }
             .font(.system(size: 12, weight: isPicked ? .semibold : .regular))
             .foregroundStyle(TimingFormat.color(change.verdict))
@@ -126,7 +126,7 @@ struct TimingScreen: View {
         }
         .buttonStyle(.plain)
         .help("CPP at \(ages.cpp), OAS at \(ages.oas)")
-        .accessibilityLabel("CPP at \(ages.cpp), OAS at \(ages.oas): \(isCurrent ? "today's start ages" : TimingFormat.change(change))")
+        .accessibilityLabel("CPP at \(ages.cpp), OAS at \(ages.oas): \(isCurrent ? "current start ages" : TimingFormat.change(change))")
     }
 
     private func detail(_ cell: TimingCell, grid: TimingGrid) -> some View {
