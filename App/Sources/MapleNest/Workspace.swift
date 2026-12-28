@@ -372,6 +372,17 @@ final class Workspace {
         MapleNestEngine.stressTest($0.plan, rules: .rules2026, strategy: $0.strategy, spendingScale: $0.spendingScale)
     }
 
+    /// The plan on screen run through each Bad Market with its Projection's Withdrawal Strategy, valued in the
+    /// selected dollars, or nil while they run.
+    var badMarkets: [BadMarketResult]? {
+        let projection = nominalProjection(of: plan)
+        return badMarketRuns.result(for: StressTestInput(plan: plan, strategy: projection.strategy,
+                                                         spendingScale: projection.spendingScale))?.map { $0.valued(in: dollars) }
+    }
+    @ObservationIgnored private let badMarketRuns = BackgroundResults<StressTestInput, [BadMarketResult]> {
+        MapleNestEngine.badMarkets($0.plan, rules: .rules2026, strategy: $0.strategy, spendingScale: $0.spendingScale)
+    }
+
     /// Every candidate Withdrawal Strategy projected on the plan on screen, in future dollars, or nil
     /// while the optimizer runs in the background. For the side-by-side of the Optimization Goals.
     var optimization: Optimization? { optimizations.result(for: plan) }

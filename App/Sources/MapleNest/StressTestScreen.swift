@@ -15,8 +15,8 @@ struct StressTestScreen: View {
                     lead: "The plan is run \(StressTest.defaultRuns.formatted()) times with returns that vary each year. Success means all spending is funded."
                 )
                 Spacer()
-                // UX review B3: volatility is an assumption, so it lives on the Assumptions page.
-                Button("Change volatility") { workspace.screen = .assumptions }
+                // UX review B3: volatility and the stock share are assumptions, so they live on the Assumptions page.
+                Button("Change assumptions") { workspace.screen = .assumptions }
                     .buttonStyle(OutlineButtonStyle())
             }
             if let stress {
@@ -36,8 +36,10 @@ struct StressTestScreen: View {
 }
 
 private struct StressResults: View {
+    @Environment(Workspace.self) private var workspace
     let stress: StressTest
     let hasSpending: Bool
+    @State private var selectedMarket: BadMarket?
 
     var body: some View {
         let last = stress.years.last
@@ -63,9 +65,11 @@ private struct StressResults: View {
         .monospacedDigit()
         Card {
             CardTitle(title: "Range of net worth")
-            FanChart(stress: stress)
-                .containerRelativeFrame(.vertical) { height, _ in max(380, height - 360) }
+            FanChart(stress: stress, badMarket: workspace.badMarkets?.first { $0.market == selectedMarket })
+                // Leaves room for the Bad Markets, so a row and the line it draws are on screen together.
+                .containerRelativeFrame(.vertical) { height, _ in max(300, height - 660) }
         }
+        BadMarketsCard(results: workspace.badMarkets, hasSpending: hasSpending, selection: $selectedMarket)
     }
 
     private func stat(_ label: String, _ amount: Double?) -> some View {
@@ -97,11 +101,14 @@ private struct StrengthPill: View {
 /// Net worth percentiles by the Reference Spouse's age: the 10th to 90th and 25th to 75th bands and the median.
 struct FanChart: View {
     let stress: StressTest
+    /// The Bad Market drawn over the bands, if one is picked.
+    var badMarket: BadMarketResult?
     @State private var hoveredAge: Int?
 
     static let outer = Color(hex: 0xCCE3FD)
     static let inner = Color(hex: 0x84B9F3)
     static let typical = Color(hex: 0x0E3D7E)
+    static let badMarket = Theme.series[1]
     static let warn = Color(hex: 0x9A6200)
     static let warnBackground = Color(hex: 0xFFF3D6)
 
@@ -109,7 +116,8 @@ struct FanChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Legend(items: [("80% of outcomes", Self.outer), ("50% of outcomes", Self.inner), ("Typical", Self.typical)])
+            Legend(items: [("80% of outcomes", Self.outer), ("50% of outcomes", Self.inner), ("Typical", Self.typical)]
+                   + (badMarket.map { [($0.market.title, Self.badMarket)] } ?? []))
             chart
         }
     }
@@ -128,9 +136,18 @@ struct FanChart: View {
                     .foregroundStyle(Self.inner)
             }
             ForEach(stress.years) { year in
-                LineMark(x: .value("Age", Double(year.ages[0])), y: .value("Typical", year.median))
+                LineMark(x: .value("Age", Double(year.ages[0])), y: .value("Typical", year.median),
+                         series: .value("Line", "Typical"))
                     .foregroundStyle(Self.typical)
                     .lineStyle(StrokeStyle(lineWidth: 2))
+            }
+            if let badMarket {
+                ForEach(badMarket.years) { year in
+                    LineMark(x: .value("Age", Double(year.age)), y: .value("Bad market", year.netWorth),
+                             series: .value("Line", "Bad market"))
+                        .foregroundStyle(Self.badMarket)
+                        .lineStyle(StrokeStyle(lineWidth: 2))
+                }
             }
             hover
         }
@@ -154,6 +171,9 @@ struct FanChart: View {
                         row("Best 10%", year.p90)
                         row("Typical", year.median)
                         row("Worst 10%", year.p10)
+                        if let badMarket, let bad = badMarket.years.first(where: { $0.age == hoveredAge }) {
+                            row(badMarket.market.title, bad.netWorth)
+                        }
                     }
                     .tooltipCard()
                 }

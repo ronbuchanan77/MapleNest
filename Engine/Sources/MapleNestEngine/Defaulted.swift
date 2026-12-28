@@ -38,5 +38,7 @@ public enum DefaultReturn: DefaultValue { public static let defaultValue = 0.05 
 /// The Stress Test's plan-wide volatility for plans saved before it existed: 10% a year, roughly a
 /// balanced portfolio of stocks and bonds.
 public enum DefaultVolatility: DefaultValue { public static let defaultValue = 0.10 }
+/// The Stock Share for plans saved before it existed: 60%, a balanced portfolio.
+public enum DefaultStockShare: DefaultValue { public static let defaultValue = 0.60 }
 /// The Optimization Goal for plans saved before it could be chosen: the largest after-tax estate.
 public enum DefaultOptimizationGoal: DefaultValue { public static let defaultValue = OptimizationGoal.largestEstate }

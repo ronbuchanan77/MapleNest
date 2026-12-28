@@ -13,6 +13,7 @@ private let documentedExample = """
     "inflationRate": 0.021,
     "defaultReturn": 0.055,
     "volatility": 0.1,
+    "stockShare": 0.6,
     "optimizationGoal": "leastLifetimeTax",
     "spouses": [
       { "name": "Alex", "birthYear": 1970, "birthDate": "1970-05-10", "retirementDate": "2032-07-01", "planEndAge": 95,
@@ -113,6 +114,7 @@ private let fileFromBeforeTheSavingYears = """
     #expect(plan.spouses[1].planEndAge == 97)
     #expect(plan.defaultReturn == 0.05)
     #expect(plan.volatility == 0.10)
+    #expect(plan.stockShare == 0.60)
     #expect(plan.accounts[0].expectedReturn == 0.055)
     #expect(plan.accounts[0].usesDefaultReturn == false)
     #expect(plan.recurringContributions.isEmpty)

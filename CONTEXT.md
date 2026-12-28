@@ -80,6 +80,10 @@ The yearly nominal growth rate assumed for one Account. An Account can follow th
 How far a year's return can swing around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, one rate for the whole plan. Every Account but Cash swings together each year. Defaults to 10%.
 _Avoid_: Risk, standard deviation (in the UI)
 
+**Stock Share**:
+The share of the Household's investments in stocks, the rest in bonds. One rate for the whole plan, used only by the Bad Markets. Defaults to 60%.
+_Avoid_: Asset allocation, equity mix
+
 **Inflation Rate**:
 The single yearly rate that turns today's dollars into future dollars across the whole plan.
 
@@ -148,6 +152,10 @@ _Avoid_: Coverage, score
 **Stress Test**:
 Many runs of the Projection (1,000 in the app) with yearly returns varied around each Account's Expected Return by the Volatility, from a fixed seed so results repeat. The Withdrawal Strategy stays the same. Shown as the Success Rate and a fan chart of net worth percentiles (10th, 25th, median, 75th, 90th).
 _Avoid_: Monte Carlo (in the UI), simulation
+
+**Bad Market**:
+A bad stretch of returns that starts in the First Spending Year: US markets replayed from 1929, 1966, 1973, 2000 or 2008, an early crash (stocks lose 40%, then normal returns), or a lost decade (ten years of no growth). The plan runs once through each. Every Account but Cash earns the market's return for the Stock Share, then its Expected Return once the stretch or the history ends. Replays keep the return after inflation and use the plan's Inflation Rate.
+_Avoid_: Scenario, historical simulation
 
 **Success Rate**:
 The share of Stress Test runs in which every Spending Phase and Spending Goal is funded to the Plan End Age.

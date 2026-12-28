@@ -23,6 +23,12 @@ struct AssumptionsScreen: View {
                     row("Volatility", "How much returns swing in the stress test. About 10% for a balanced portfolio, 15% to 16% for all stocks.") {
                         PercentField(label: "Volatility", value: $workspace.plan.volatility)
                     }
+                    row("Stocks", "The rest is bonds. Used for bad markets in the stress test.") {
+                        PercentField(label: "Stocks", value: Binding(
+                            get: { workspace.plan.stockShare },
+                            set: { workspace.plan.stockShare = min(1, max(0, $0)) }
+                        ))
+                    }
                 }
             }
         }

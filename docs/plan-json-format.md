@@ -13,6 +13,7 @@ MapleNest exports the plan as JSON (File > Export Plan as JSON…, ⇧⌘E) so t
     "inflationRate": 0.021,
     "defaultReturn": 0.055,
     "volatility": 0.1,
+    "stockShare": 0.6,
     "optimizationGoal": "leastLifetimeTax",
     "spouses": [
       { "name": "Alex", "birthYear": 1970, "birthDate": "1970-05-10", "retirementDate": "2032-07-01", "planEndAge": 95,
@@ -72,6 +73,7 @@ MapleNest writes keys in alphabetical order with two-space indents. Readers shou
 | `plan.inflationRate` | number | The Inflation Rate, as a fraction per year (`0.021` is 2.1%). |
 | `plan.defaultReturn` | number | The plan-wide Expected Return, as a fraction per year. Accounts with `usesDefaultReturn` follow it. Optional; `0.05` if missing. |
 | `plan.volatility` | number | How far a year's return swings around each Account's Expected Return in the Stress Test: the standard deviation of yearly returns, as a fraction (`0.1` is 10%). Plan-wide. Optional; `0.1` if missing. |
+| `plan.stockShare` | number | The share of investments in stocks, the rest in bonds, as a fraction (`0.6` is 60%). Used only by the Bad Markets. Plan-wide. Optional; `0.6` if missing. |
 | `plan.spouses` | array | One or two Spouses (one for a single person). The first is the Reference Spouse. |
 | `plan.spouses[].name` | string | The Spouse's name. Accounts and Recurring Contributions refer to a Spouse by this name. |
 | `plan.spouses[].birthDate` | string | Date of birth, `YYYY-MM-DD`. Optional; if missing, 1 January of `birthYear`. |

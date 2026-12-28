@@ -28,6 +28,8 @@ public struct Plan: Sendable, Equatable, Codable {
     /// How far a year's return can swing around each Account's Expected Return in the Stress Test:
     /// the standard deviation of yearly returns, e.g. 0.10 for 10%. Plan-wide.
     @Defaulted<DefaultVolatility> public var volatility: Double = DefaultVolatility.defaultValue
+    /// The share of investments in stocks, the rest in bonds, e.g. 0.60 for 60%. Only for Bad Markets. Plan-wide.
+    @Defaulted<DefaultStockShare> public var stockShare: Double = DefaultStockShare.defaultValue
     @Defaulted<Empty<RecurringContribution>> public var recurringContributions: [RecurringContribution] {
         didSet { applyRetirementLinks() }
     }
