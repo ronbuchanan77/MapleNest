@@ -46,12 +46,15 @@ private struct StressResults: View {
         HStack(spacing: 14) {
             Card {
                 Text("Success rate").foregroundStyle(Theme.ink3)
-                if let rate = stress.successRate {
-                    Text(Headline.percent(rate)).font(.system(size: 30, weight: .semibold))
-                    StrengthPill(rate: rate)
-                } else {
-                    Text("—").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.line2)
-                    Text(hasSpending ? "" : "Add a Spending Phase to see it").foregroundStyle(Theme.ink3)
+                // Beside the number, so this card stays the same height as the other two.
+                HStack(spacing: 10) {
+                    if let rate = stress.successRate {
+                        Text(Headline.percent(rate)).font(.system(size: 30, weight: .semibold))
+                        StrengthPill(rate: rate)
+                    } else {
+                        Text("—").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.line2)
+                        if !hasSpending { Text("Add a Spending Phase to see it").foregroundStyle(Theme.ink3) }
+                    }
                 }
             }
             stat("Typical net worth, \(end)", last?.median)
