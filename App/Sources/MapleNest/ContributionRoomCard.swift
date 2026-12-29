@@ -86,7 +86,7 @@ private struct MarginalRatePicker: View {
     }
 }
 
-/// The Allocation Order, with each Account Type movable up or down.
+/// The Allocation Order, reordered by dragging; Move Up and Move Down are on right-click, VoiceOver and Option-arrow.
 struct AllocationOrderCard: View {
     @Environment(Workspace.self) private var workspace
 
@@ -102,17 +102,13 @@ struct AllocationOrderCard: View {
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Theme.ink3)
                             .frame(width: 16, height: 18)
-                            .help("Drag to reorder")
+                            .help("Drag to reorder, or right-click for Move Up and Move Down")
                         Text("\(i + 1)")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Theme.ink3)
                             .frame(width: 16, alignment: .trailing)
                         Text(type.rawValue).fontWeight(.semibold)
                         Spacer(minLength: 8)
-                        moveButton("chevron.up", "Move \(type.rawValue) up", disabled: i == 0) { move(i, by: -1) }
-                        moveButton("chevron.down", "Move \(type.rawValue) down", disabled: i == order.count - 1) {
-                            move(i, by: 1)
-                        }
                     }
                     .padding(.vertical, 8)
                     .contentShape(Rectangle())
@@ -122,6 +118,15 @@ struct AllocationOrderCard: View {
                         moveType(moved, to: i)
                         return true
                     }
+                    .contextMenu { moveActions(i, count: order.count) }
+                    .focusable()
+                    .onKeyPress(keys: [.upArrow, .downArrow]) { press in
+                        guard press.modifiers.contains(.option) else { return .ignored }
+                        move(i, by: press.key == .upArrow ? -1 : 1)
+                        return .handled
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityActions { moveActions(i, count: order.count) }
                     if i < order.count - 1 { Rectangle().fill(Theme.line).frame(height: 1) }
                 }
             }
@@ -150,23 +155,10 @@ struct AllocationOrderCard: View {
         workspace.plan.allocationOrder = order
     }
 
-    /// An arrow that moves a type one place; where it can't move, an empty space keeps the rows aligned.
     @ViewBuilder
-    private func moveButton(_ symbol: String, _ label: String, disabled: Bool, action: @escaping () -> Void) -> some View {
-        if disabled {
-            Color.clear.frame(width: 26, height: 26)
-        } else {
-            Button(action: action) {
-                Image(systemName: symbol)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(Theme.ink2)
-                    .frame(width: 26, height: 26)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .help(label)
-            .accessibilityLabel(label)
-        }
+    private func moveActions(_ i: Int, count: Int) -> some View {
+        if i > 0 { Button("Move Up") { move(i, by: -1) } }
+        if i < count - 1 { Button("Move Down") { move(i, by: 1) } }
     }
 }
 
