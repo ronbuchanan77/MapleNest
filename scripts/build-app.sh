@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds MapleNest.app into build/ with an ad-hoc signature (no paid developer account needed).
+# Builds MapleNest.app into build/ with an ad-hoc signature, for this Mac only. scripts/release.sh signs it again for release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

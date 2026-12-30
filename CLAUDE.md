@@ -17,9 +17,10 @@ This repo is public. Everything committed or written on an issue uses invented p
 ## Release facts
 For the `release-mac-app` skill:
 - Version: `CFBundleShortVersionString` in `scripts/build-app.sh`.
-- DMG: `scripts/make-dmg.sh` builds the app and writes `build/MapleNest.dmg`. It is for Apple silicon only.
-- Publish: create the GitHub Release by hand with that DMG.
-- The version is typed into `site/index.html`, in the title and the heading. Update both.
+- Publish: `scripts/release.sh publish X.Y.Z <notes file>`. It sets the version, signs, notarises, tags and publishes. Don't tag or create the release by hand.
+- Test DMG: `scripts/release.sh build` writes a signed, notarised `build/dist/MapleNest.dmg` and publishes nothing. It is for Apple silicon only.
+- The version is typed into `site/index.html`, in the title and the heading. Before publishing, change both to the full version, such as 1.1.1: the script looks for it on the page.
+- 1.1.0 isn't notarised. In the same commit as the next version, remove the "not notarized" and Open Anyway text from `site/index.html`, then delete this line.
 
 ## Rules
 - The engine has no UI. Keep views and view state in `App/`.
