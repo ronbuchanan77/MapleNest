@@ -155,7 +155,7 @@ struct YearDetailPanel: View {
             }
             section("Tax detail", taxLines.reduce(0) { $0 + $1.amount })
             ForEach(taxLines, id: \.kind) { taxLine in
-                line(taxLine.label, taxLine.amount, color: nil)
+                line(taxLine.kind.label(in: workspace.plan.province), taxLine.amount, color: nil)
             }
         }
         .font(.system(size: 13))

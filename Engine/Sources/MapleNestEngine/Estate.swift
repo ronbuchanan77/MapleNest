@@ -30,7 +30,8 @@ extension Projection {
     /// models work income (ADR 0003), so the tax in those years is low and the Estate Value high: by
     /// $25,000 to $40,000 for a $200,000 to $550,000 RRSP and a salary of $80,000 to $150,000.
     public func estateValues(of plan: Plan, rules: Rules, in dollars: Dollars) -> [YearlyEstate] {
-        years.map { year in
+        let rules = rules.applying(plan.province)
+        return years.map { year in
             let indexed = rules.indexed(to: year.year, inflationRate: inflationRate)
             let amount = year.netWorth - Estate.finalTax(year, plan: plan, rules: indexed)
             let factor = dollars == .today ? pow(1 + inflationRate, Double(year.year - plan.startYear)) : 1

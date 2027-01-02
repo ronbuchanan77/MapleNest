@@ -326,7 +326,7 @@ private func phasesPlan(_ phases: [SpendingPhase]) -> Plan {
 
 @Test func theProjectionExportsToCSV() {
     let projection = project(tfsaPlan(target: 40_000), rules: .rules2026, goal: .largestEstate)
-    let lines = projection.csv(spouseNames: ["Alex", "Spouse"]).split(separator: "\n").map(String.init)
+    let lines = projection.csv(spouseNames: ["Alex", "Spouse"], province: .ontario).split(separator: "\n").map(String.init)
 
     #expect(lines.count == 1 + projection.years.count)
     #expect(lines[0] == "Year,Alex age,Spouse age,Alex TFSA balance,Saved,One-time events,Alex CPP,Alex OAS,Alex workplace pension,"

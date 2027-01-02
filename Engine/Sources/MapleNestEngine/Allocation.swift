@@ -13,7 +13,7 @@ public struct ContributionRoom: Sendable, Equatable, Codable {
     @Defaulted<Zero> public var newRRSPRoomPerYear: Double
     /// This year's FHSA participation room, or nil if this Spouse has no FHSA room.
     public var fhsaRoom: Double?
-    /// This Spouse's combined federal and Ontario marginal rate while working, or nil if not set.
+    /// This Spouse's combined federal and provincial marginal rate while working, or nil if not set.
     /// When set, the tax refund on each RRSP or FHSA contribution is reinvested the next year.
     public var marginalRate: Double?
 

@@ -173,7 +173,7 @@ private let ontarioOn60k = 2_910.43975
     let year = run(pensionPlan()).years.first { $0.year == 2027 }!
 
     let lines = year.taxLines(for: nil)
-    #expect(lines.map(\.kind) == [.federal, .ontario, .capitalGains, .oasRecovery])
+    #expect(lines.map(\.kind) == [.federal, .provincial, .capitalGains, .oasRecovery])
     expectCents(lines[0].amount, 2 * federalOn60k)
     expectCents(lines[1].amount, 2 * ontarioOn60k)
     #expect(lines[2].amount == 0)

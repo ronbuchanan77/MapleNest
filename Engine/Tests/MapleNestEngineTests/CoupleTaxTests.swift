@@ -30,7 +30,7 @@ private func tax(_ amount: Double, eligible: Double = 0, oas: Double = 0, age: I
 
     let onReducedIncome = tax(107_798.45, age: 70)
     expectCents(withOAS.federal, onReducedIncome.federal)
-    expectCents(withOAS.ontario, onReducedIncome.ontario)
+    expectCents(withOAS.provincial, onReducedIncome.provincial)
     expectCents(withOAS.total, onReducedIncome.total + 2_201.55)
     // Federal on 107,798.45: 8,193.22 + 20.5% × 49,275.45 = 18,294.69 less credits
     // (16,452 + age 9,208 − 15% × 61,366.45 = 3.03) × 14% = 2,303.70.

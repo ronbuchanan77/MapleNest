@@ -103,6 +103,7 @@
       }
     ],
     "optimizationGoal" : "highestSpending",
+    "province" : "ON",
     "recurringContributions" : [
       {
         "amount" : 15000,

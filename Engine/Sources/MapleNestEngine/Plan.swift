@@ -15,6 +15,8 @@ public struct Plan: Sendable, Equatable, Codable {
     public var accounts: [Account]
     /// InvestmentTracker account IDs Alex removed from the plan, so a later read does not offer them as new.
     @Defaulted<Empty<String>> public var removedTrackerIDs: [String] = []
+    /// The province both Spouses live in, which sets their provincial tax and LIF rules (Province.swift).
+    @Defaulted<DefaultProvince> public var province: Province = .ontario
     /// The single yearly rate that turns today's dollars into future dollars.
     public var inflationRate: Double
     /// The plan-wide Expected Return. Accounts that use the default follow it when it changes.
@@ -406,7 +408,7 @@ public enum AccountType: String, Sendable, CaseIterable, Codable {
     /// A locked-in retirement account: RRSP-like, takes no new money and cannot be drawn on until it
     /// becomes a LIF.
     case lira = "LIRA"
-    /// An Ontario life income fund: a converted LIRA, with the RRIF minimum and a yearly maximum.
+    /// A life income fund: a converted LIRA, with the RRIF minimum and a yearly maximum.
     case lif = "LIF"
     /// Money in a bank account: no limit, no Cost Base, and never taxed going in, growing or coming out.
     case cash = "Cash"

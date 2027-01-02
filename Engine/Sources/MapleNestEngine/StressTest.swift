@@ -57,6 +57,7 @@ public func stressTest(_ plan: Plan, rules: Rules, strategy: WithdrawalStrategy 
                        spendingScale: Double = 1,
                        runs: Int = StressTest.defaultRuns, seed: UInt64 = StressTest.defaultSeed) -> StressTest {
     let endYear = plan.spouses.map(\.planEndYear).max() ?? plan.startYear
+    let rules = rules.applying(plan.province)
     let yearRules = (plan.startYear...endYear).map { rules.indexed(to: $0, inflationRate: plan.inflationRate) }
     let results = UnsafeResults(count: runs)
     DispatchQueue.concurrentPerform(iterations: runs) { run in

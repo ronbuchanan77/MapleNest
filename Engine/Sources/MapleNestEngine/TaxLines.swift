@@ -6,17 +6,18 @@ public struct TaxLine: Sendable, Equatable {
     /// `TaxBreakdown.lines`.
     public enum Kind: String, Sendable, CaseIterable {
         case federal
-        case ontario
-        /// Federal and Ontario tax caused by capital gains on Non-registered withdrawals, taken out of
-        /// the federal and Ontario lines in proportion.
+        case provincial
+        /// Federal and provincial tax caused by capital gains on Non-registered withdrawals, taken out of
+        /// the federal and provincial lines in proportion.
         case capitalGains
         /// The OAS recovery tax (clawback).
         case oasRecovery
 
-        public var label: String {
+        /// The line's name for a Household in `province`.
+        public func label(in province: Province) -> String {
             switch self {
             case .federal: "Federal tax"
-            case .ontario: "Ontario tax"
+            case .provincial: province.taxLabel
             case .capitalGains: "Tax on capital gains"
             case .oasRecovery: "OAS recovery"
             }
@@ -30,19 +31,17 @@ public struct TaxLine: Sendable, Equatable {
         self.kind = kind
         self.amount = amount
     }
-
-    public var label: String { kind.label }
 }
 
 extension TaxBreakdown {
-    /// This tax split into the lines that add up to `total`. Ontario includes its surtax and Health
-    /// Premium, less the Ontario tax reduction. Tax on capital gains comes out of federal and Ontario
+    /// This tax split into the lines that add up to `total`. Provincial includes Ontario's surtax and Health
+    /// Premium, less the provincial tax reduction. Tax on capital gains comes out of federal and provincial
     /// in proportion to each.
     public var lines: [TaxLine] {
-        let income = federal + ontario
+        let income = federal + provincial
         let gainsShare = income > 0 ? min(1, max(0, capitalGains / income)) : 0
         return [TaxLine(kind: .federal, amount: federal * (1 - gainsShare)),
-                TaxLine(kind: .ontario, amount: ontario * (1 - gainsShare)),
+                TaxLine(kind: .provincial, amount: provincial * (1 - gainsShare)),
                 TaxLine(kind: .capitalGains, amount: income * gainsShare),
                 TaxLine(kind: .oasRecovery, amount: oasRecovery)]
     }

@@ -59,7 +59,7 @@ private struct RoomRow: View {
     }
 }
 
-/// "Not set" or one of this year's combined federal and Ontario marginal rates.
+/// "Not set" or one of this year's combined federal and provincial marginal rates.
 private struct MarginalRatePicker: View {
     @Environment(Workspace.self) private var workspace
     let spouse: String
@@ -67,7 +67,7 @@ private struct MarginalRatePicker: View {
 
     var body: some View {
         let plan = workspace.plan
-        let rates = marginalRates(in: plan.startYear, rules: .rules2026, inflationRate: plan.inflationRate)
+        let rates = marginalRates(in: plan.startYear, rules: .rules2026.applying(plan.province), inflationRate: plan.inflationRate)
         var options: [(Double?, String)] = [(nil, "Not set")]
         options += rates.map { (Double?.some($0.rate), label($0)) }
         if let rate, !rates.contains(where: { $0.rate == rate }) {

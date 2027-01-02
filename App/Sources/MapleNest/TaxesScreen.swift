@@ -3,25 +3,27 @@ import SwiftUI
 
 /// Colours for the Taxes chart's lines, in `TaxLine.Kind` order. A new kind of tax gets a colour here.
 enum TaxSeries {
-    static func series(_ kind: TaxLine.Kind) -> ChartSeries {
-        switch kind {
-        case .federal: ChartSeries(name: kind.label, color: Theme.series[0])
-        case .ontario: ChartSeries(name: kind.label, color: Theme.series[1])
-        case .capitalGains: ChartSeries(name: kind.label, color: Theme.series[4])
-        case .oasRecovery: ChartSeries(name: kind.label, color: Theme.series[7])
+    static func series(_ kind: TaxLine.Kind, in province: Province) -> ChartSeries {
+        let name = kind.label(in: province)
+        return switch kind {
+        case .federal: ChartSeries(name: name, color: Theme.series[0])
+        case .provincial: ChartSeries(name: name, color: Theme.series[1])
+        case .capitalGains: ChartSeries(name: name, color: Theme.series[4])
+        case .oasRecovery: ChartSeries(name: name, color: Theme.series[7])
         }
     }
 
-    static let all = TaxLine.Kind.allCases.map(series)
+    static func all(in province: Province) -> [ChartSeries] { TaxLine.Kind.allCases.map { series($0, in: province) } }
 }
 
-/// Results > Taxes: federal, Ontario and OAS recovery each year, and lifetime totals.
+/// Results > Taxes: federal, provincial and OAS recovery each year, and lifetime totals.
 struct TaxesScreen: View {
     @Environment(Workspace.self) private var workspace
 
     var body: some View {
         let projection = workspace.projection
         let owner = workspace.owner
+        let province = workspace.plan.province
         let shown = Self.yearsShown(projection)
         let totals = projection.lifetimeTotals(for: owner)
         let clawback = projection.years.reduce(0) { sum, year in
@@ -43,9 +45,9 @@ struct TaxesScreen: View {
             Card {
                 StackedYearChart(
                     stacks: shown.map { year in
-                        YearStack(year: year, up: year.taxLines(for: owner).map { (TaxSeries.series($0.kind), $0.amount) })
+                        YearStack(year: year, up: year.taxLines(for: owner).map { (TaxSeries.series($0.kind, in: province), $0.amount) })
                     },
-                    series: TaxSeries.all, phases: workspace.phases, spouseNames: workspace.plan.spouses.map(\.name),
+                    series: TaxSeries.all(in: province), phases: workspace.phases, spouseNames: workspace.plan.spouses.map(\.name),
                     selectedYear: workspace.selectedYear, onSelect: { workspace.selectedYear = $0 },
                     accessibilityLabel: "Tax by year"
                 )

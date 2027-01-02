@@ -262,13 +262,13 @@ enum RetirementIncome {
 
         let shortfall = need > tolerance ? need : 0
         let surplus = max(0, afterTax - target - mortgage)
-        // The tax on capital gains: what federal and Ontario tax would fall by without the taxable gains.
+        // The tax on capital gains: what federal and provincial tax would fall by without the taxable gains.
         let withoutGains = taxableGains.contains { $0 > 0 }
             ? household(spouses.indices.map { taxable[$0] - taxableGains[$0] }, eligible) : current
         let taxes = spouses.indices.map { i in
             var tax = current.taxes[i]
-            let incomeTax = tax.federal + tax.ontario
-            let without = withoutGains.taxes[i].federal + withoutGains.taxes[i].ontario
+            let incomeTax = tax.federal + tax.provincial
+            let without = withoutGains.taxes[i].federal + withoutGains.taxes[i].provincial
             tax.capitalGains = min(max(0, incomeTax), max(0, incomeTax - without))
             return SpouseTax(spouseName: spouses[i].name, taxableIncome: current.incomes[i].amount, tax: tax,
                              pensionSplit: current.pensionSplit[i], attributedIncome: attributed[i])
@@ -284,7 +284,7 @@ enum RetirementIncome {
 
     /// Converts Accounts at the start of `year`, before anything else happens in it. An RRSP or Spousal
     /// RRSP is a RRIF from the year after its owner reaches the conversion age (71). A LIRA becomes a
-    /// LIF in the first year its owner has reached their Retirement Date and the earliest LIF age (55),
+    /// LIF in the first year its owner has reached their Retirement Date and the province's earliest LIF age,
     /// and at the latest in the year after the conversion age. Returns the LIRAs that became LIFs this year:
     /// a LIF has no minimum in the year it opens.
     static func convert(_ balances: inout [AccountBalance], in year: Int, plan: Plan, rules: Rules) -> Set<Int> {
@@ -308,7 +308,7 @@ enum RetirementIncome {
         return opened
     }
 
-    /// The most a LIF can pay this year: the greater of Ontario's table share of the 1 January balance
+    /// The most a LIF can pay this year: the greater of the province's table share of the 1 January balance
     /// and last year's investment returns, taken as last year's return rate on that balance.
     private static func lifMaximum(_ i: Int, owner o: Int, ages: [Int], rules: Rules, opening: [Double],
                                    lastReturn: Double) -> Double {

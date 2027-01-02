@@ -455,7 +455,7 @@ final class Workspace {
         panel.allowedContentTypes = [.commaSeparatedText]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            try Data(projection.csv(spouseNames: plan.spouses.map(\.name)).utf8).write(to: url, options: .atomic)
+            try Data(projection.csv(spouseNames: plan.spouses.map(\.name), province: plan.province).utf8).write(to: url, options: .atomic)
         } catch {
             let alert = NSAlert(error: error)
             alert.messageText = "The Projection could not be exported."

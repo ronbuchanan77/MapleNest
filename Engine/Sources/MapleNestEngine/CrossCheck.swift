@@ -36,7 +36,7 @@ public func crossCheckFiles(_ plan: Plan, rules: Rules, goal: OptimizationGoal, 
     let projection = project(plan, rules: rules, goal: goal)
     return CrossCheckFiles(
         config: CrossCheck.config(plan, rules: rules, goal: goal, scenario: scenario, projection: projection),
-        transactions: CrossCheck.transactions(projection),
+        transactions: CrossCheck.transactions(projection, province: plan.province),
         balances: CrossCheck.balances(projection)
     )
 }
@@ -57,6 +57,8 @@ enum CrossCheck {
         "balance_today_dollars = balance / (1 + inflationRate)^(year - startYear).",
     ]
 
+    static let britishColumbiaConvention = "British Columbia's indexed tax values stay at their taxRulesYear amounts through indexingPausedThrough, then grow by inflationRate each year after it."
+
     struct Config: Encodable {
         var format = "MapleNest cross-check"
         var formatVersion = CrossCheck.formatVersion
@@ -74,7 +76,30 @@ enum CrossCheck {
         /// Every plan input, as in MapleNest's plan JSON (docs/plan-json-format.md).
         var plan: Plan
         /// The tax and benefit rules for `taxRulesYear`, before indexing.
+        var rules: RulesInForce
+    }
+
+    /// The rules as the Projection used them: the plan's own province only, so a reader can't pick up the other's.
+    struct RulesInForce: Encodable {
         var rules: Rules
+
+        private enum CodingKeys: String, CodingKey {
+            case taxYear, federal, ontario, britishColumbia, benefits, contributionLimits, withdrawals, couple
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: CodingKeys.self)
+            try c.encode(rules.taxYear, forKey: .taxYear)
+            try c.encode(rules.federal, forKey: .federal)
+            switch rules.province {
+            case .ontario: try c.encode(rules.ontario, forKey: .ontario)
+            case .britishColumbia: try c.encode(rules.britishColumbia, forKey: .britishColumbia)
+            }
+            try c.encode(rules.benefits, forKey: .benefits)
+            try c.encode(rules.contributionLimits, forKey: .contributionLimits)
+            try c.encode(rules.withdrawals, forKey: .withdrawals)
+            try c.encode(rules.couple, forKey: .couple)
+        }
     }
 
     struct AccountAssumption: Encodable {
@@ -102,9 +127,9 @@ enum CrossCheck {
             withdrawalStrategy: projection.strategy.name,
             spendingScale: projection.spendingScale == 1 ? nil : projection.spendingScale,
             taxRulesYear: rules.taxYear,
-            conventions: conventions,
+            conventions: conventions + (plan.province == .britishColumbia ? [britishColumbiaConvention] : []),
             plan: plan,
-            rules: rules
+            rules: RulesInForce(rules: rules.applying(plan.province))
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
@@ -112,7 +137,7 @@ enum CrossCheck {
         return String(decoding: try! encoder.encode(config), as: UTF8.self) + "\n"
     }
 
-    static func transactions(_ projection: Projection) -> String {
+    static func transactions(_ projection: Projection, province: Province) -> String {
         var lines = [["year", "date", "account", "owner", "account_type", "type", "amount", "affects_balance", "label"]
             .joined(separator: ",")]
         func line(_ year: Int, _ date: CalendarDate, account: String, owner: String, type: String, kind: String,
@@ -139,7 +164,7 @@ enum CrossCheck {
             }
             for t in year.taxes {
                 household("federal_tax", owner: t.spouseName, -t.tax.federal, "Federal tax")
-                household("ontario_tax", owner: t.spouseName, -t.tax.ontario, "Ontario tax")
+                household(province.taxCSVName, owner: t.spouseName, -t.tax.provincial, province.taxLabel)
                 household("oas_recovery", owner: t.spouseName, -t.tax.oasRecovery, "OAS recovery tax")
             }
             for item in year.cashFlow.moneyOut {
@@ -167,6 +192,16 @@ enum CrossCheck {
                           Projection.money(real.accountsTotal)].joined(separator: ","))
         }
         return lines.joined(separator: "\n") + "\n"
+    }
+}
+
+extension Province {
+    /// The `type` of its tax in transactions.csv.
+    var taxCSVName: String {
+        switch self {
+        case .ontario: "ontario_tax"
+        case .britishColumbia: "british_columbia_tax"
+        }
     }
 }
 

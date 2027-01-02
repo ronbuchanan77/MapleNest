@@ -98,6 +98,7 @@ public struct BadMarketYear: Sendable, Equatable, Identifiable {
 public func badMarkets(_ plan: Plan, rules: Rules, strategy: WithdrawalStrategy = .nonRegisteredFirst,
                        spendingScale: Double = 1) -> [BadMarketResult] {
     let endYear = plan.spouses.map(\.planEndYear).max() ?? plan.startYear
+    let rules = rules.applying(plan.province)
     let yearRules = (plan.startYear...endYear).map { rules.indexed(to: $0, inflationRate: plan.inflationRate) }
     // The Snapshot year has already happened, so the earliest a market can turn bad is the year after.
     let firstBadYear = max(plan.firstSpendingYear, plan.startYear + 1)

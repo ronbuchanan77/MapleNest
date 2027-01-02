@@ -195,7 +195,7 @@ private func mortgageItems(_ year: ProjectionYear) -> [CashFlowItem] {
     var p = plan()
     p.home = Home(value: 500_000, growthRate: 0)
     p.mortgage = Mortgage(balance: 60_000, rate: 0, monthlyPayment: 1_000)
-    let lines = project(p, rules: .rules2026, goal: .largestEstate).csv(spouseNames: ["Alex", "Spouse"])
+    let lines = project(p, rules: .rules2026, goal: .largestEstate).csv(spouseNames: ["Alex", "Spouse"], province: .ontario)
         .split(separator: "\n").map(String.init)
 
     #expect(lines[0].hasSuffix(",Surplus,Home,Mortgage,Mortgage payments,Net worth"))
