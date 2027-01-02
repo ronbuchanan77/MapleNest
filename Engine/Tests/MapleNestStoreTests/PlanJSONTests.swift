@@ -10,6 +10,7 @@ private let documentedExample = """
   "formatVersion": 1,
   "plan": {
     "startYear": 2026,
+    "province": "ON",
     "inflationRate": 0.021,
     "defaultReturn": 0.055,
     "volatility": 0.1,
@@ -139,6 +140,16 @@ private let fileFromBeforeTheSavingYears = """
     #expect(plan.mortgage == nil)
     // The default Optimization Goal (ticket #14).
     #expect(plan.optimizationGoal == .largestEstate)
+    // Ontario, the only province before there was a choice.
+    #expect(plan.province == .ontario)
+}
+
+@Test func theProvinceIsSavedByItsCode() throws {
+    var plan = samplePlan()
+    plan.province = .britishColumbia
+    let exported = try PlanJSON.encode(plan)
+    #expect(String(decoding: exported, as: UTF8.self).contains("\"province\" : \"BC\""))
+    #expect(try PlanJSON.decode(exported) == plan)
 }
 
 @Test func aBadDateIsRefused() {

@@ -28,30 +28,32 @@ public struct TaxableIncome: Sendable, Equatable {
 public struct TaxBreakdown: Sendable, Equatable {
     /// Net federal tax (Schedule 1).
     public var federal: Double
-    /// Basic Ontario tax after non-refundable credits, before surtax.
-    public var ontarioBasic: Double
-    public var ontarioSurtax: Double
-    public var ontarioTaxReduction: Double
+    /// Basic provincial tax after non-refundable credits, before surtax.
+    public var provincialBasic: Double
+    /// Ontario only.
+    public var provincialSurtax: Double
+    public var provincialTaxReduction: Double
+    /// Ontario only.
     public var healthPremium: Double
     /// The OAS recovery tax (clawback): OAS repaid because net income is above the threshold.
     public var oasRecovery: Double = 0
-    /// The part of federal and Ontario tax caused by taxable capital gains on Non-registered withdrawals.
-    /// Already inside `federal` and `ontario`; shown as its own tax line.
+    /// The part of federal and provincial tax caused by taxable capital gains on Non-registered withdrawals.
+    /// Already inside `federal` and `provincial`; shown as its own tax line.
     public var capitalGains: Double = 0
 
-    /// Ontario tax including surtax and Health Premium, less the Ontario tax reduction.
-    public var ontario: Double { ontarioBasic + ontarioSurtax - ontarioTaxReduction + healthPremium }
-    /// Federal and Ontario tax plus the OAS recovery tax.
-    public var total: Double { federal + ontario + oasRecovery }
+    /// Provincial tax including Ontario's surtax and Health Premium, less the provincial tax reduction.
+    public var provincial: Double { provincialBasic + provincialSurtax - provincialTaxReduction + healthPremium }
+    /// Federal and provincial tax plus the OAS recovery tax.
+    public var total: Double { federal + provincial + oasRecovery }
 
-    public static let zero = TaxBreakdown(federal: 0, ontarioBasic: 0, ontarioSurtax: 0, ontarioTaxReduction: 0, healthPremium: 0)
+    public static let zero = TaxBreakdown(federal: 0, provincialBasic: 0, provincialSurtax: 0, provincialTaxReduction: 0, healthPremium: 0)
 
     func scaled(by factor: Double) -> TaxBreakdown {
         TaxBreakdown(
             federal: federal * factor,
-            ontarioBasic: ontarioBasic * factor,
-            ontarioSurtax: ontarioSurtax * factor,
-            ontarioTaxReduction: ontarioTaxReduction * factor,
+            provincialBasic: provincialBasic * factor,
+            provincialSurtax: provincialSurtax * factor,
+            provincialTaxReduction: provincialTaxReduction * factor,
             healthPremium: healthPremium * factor,
             oasRecovery: oasRecovery * factor,
             capitalGains: capitalGains * factor
@@ -59,8 +61,8 @@ public struct TaxBreakdown: Sendable, Equatable {
     }
 }
 
-/// Federal and Ontario tax for one Spouse in one year. Years after the rules file's tax year use its
-/// values indexed by the Inflation Rate.
+/// Federal and provincial tax for one Spouse in one year, in the province of `rules`. Years after the
+/// rules file's tax year use its values indexed by the Inflation Rate.
 public func incomeTax(on income: TaxableIncome, in year: Int, rules: Rules, inflationRate: Double) -> TaxBreakdown {
     incomeTax(on: income, indexedRules: rules.indexed(to: year, inflationRate: inflationRate))
 }
@@ -74,16 +76,21 @@ func incomeTax(on gross: TaxableIncome, indexedRules rules: Rules) -> TaxBreakdo
     let oasRecovery = min(max(0, gross.oas), b.oasRecoveryRate.value * max(0, gross.amount - b.oasRecoveryThreshold.value))
     var income = gross
     income.amount -= oasRecovery
-    let ontarioBasic = ontarioBasicTax(income, rules.ontario)
-    let ontarioSurtax = surtax(ontarioBasic, rules.ontario.surtax)
-    return TaxBreakdown(
-        federal: federalTax(income, rules.federal),
-        ontarioBasic: ontarioBasic,
-        ontarioSurtax: ontarioSurtax,
-        ontarioTaxReduction: ontarioTaxReduction(ontarioBasic + ontarioSurtax, rules.ontario.taxReductionBasicAmount),
-        healthPremium: healthPremium(income.amount, rules.ontario.healthPremium),
-        oasRecovery: oasRecovery
-    )
+    var tax = TaxBreakdown.zero
+    tax.federal = federalTax(income, rules.federal)
+    tax.oasRecovery = oasRecovery
+    switch rules.province {
+    case .ontario:
+        let o = rules.ontario
+        tax.provincialBasic = ontarioBasicTax(income, o)
+        tax.provincialSurtax = surtax(tax.provincialBasic, o.surtax)
+        tax.provincialTaxReduction = ontarioTaxReduction(tax.provincialBasic + tax.provincialSurtax, o.taxReductionBasicAmount)
+        tax.healthPremium = healthPremium(income.amount, o.healthPremium)
+    case .britishColumbia:
+        tax.provincialBasic = britishColumbiaBasicTax(income, rules.britishColumbia)
+        tax.provincialTaxReduction = britishColumbiaTaxReduction(tax.provincialBasic, netIncome: income.amount, rules.britishColumbia)
+    }
+    return tax
 }
 
 private func federalTax(_ income: TaxableIncome, _ f: FederalRules) -> Double {
@@ -102,6 +109,19 @@ private func ontarioBasicTax(_ income: TaxableIncome, _ o: OntarioRules) -> Doub
     let pension = min(o.pensionIncomeAmount.value, income.eligiblePensionIncome)
     let credits = (o.basicPersonalAmount.value + age + pension) * o.creditRate.value
     return max(0, bracketTax(income.amount, o.brackets) - credits)
+}
+
+private func britishColumbiaBasicTax(_ income: TaxableIncome, _ b: BritishColumbiaRules) -> Double {
+    let age = ageAmount(income, b.ageAmount, b.ageAmountThreshold, b.ageAmountReductionRate)
+    let pension = min(b.pensionIncomeAmount.value, income.eligiblePensionIncome)
+    let credits = (b.basicPersonalAmount.value + age + pension) * b.creditRate.value
+    return max(0, bracketTax(income.amount, b.brackets) - credits)
+}
+
+/// The BC tax reduction (Form BC428): it shrinks as net income rises, and is never more than the tax.
+private func britishColumbiaTaxReduction(_ tax: Double, netIncome: Double, _ b: BritishColumbiaRules) -> Double {
+    let clawback = b.taxReductionRate.value * max(0, netIncome - b.taxReductionThreshold.value)
+    return min(tax, max(0, b.taxReductionAmount.value - clawback))
 }
 
 private func ageAmount(_ income: TaxableIncome, _ amount: RuleValue, _ threshold: RuleValue, _ reduction: RuleValue) -> Double {

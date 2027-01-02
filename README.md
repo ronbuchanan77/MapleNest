@@ -1,13 +1,13 @@
 # MapleNest
 
-A free, local-first retirement planner for one Ontario couple, as a native macOS app. See the v1 spec (issue #1), the glossary in [CONTEXT.md](CONTEXT.md) and the decisions in [docs/adr](docs/adr).
+A free, local-first retirement planner for one couple in Ontario or British Columbia, as a native macOS app. See the v1 spec (issue #1), the glossary in [CONTEXT.md](CONTEXT.md) and the decisions in [docs/adr](docs/adr).
 
 ![The planning workspace, shown with made-up data](site/images/overview.jpg)
 
 ## Layout
 
 - `Engine/`: the `MapleNestEngine` Swift package. No UI. Its one seam is `project(plan, rules:, goal:) -> Projection`. Tests live in `Engine/Tests`.
-- `Engine/Sources/MapleNestEngine/Rules/`: one rules file per tax year (`rules-2026.json`), federal and Ontario brackets, credits, surtax and Health Premium. Every value has a source link and says whether it is indexed; years after the latest file grow the indexed values by the plan's Inflation Rate. A new tax year is a new file, not a code change.
+- `Engine/Sources/MapleNestEngine/Rules/`: one rules file per tax year (`rules-2026.json`), federal, Ontario and British Columbia brackets, credits and LIF rules, with Ontario's surtax and Health Premium and BC's tax reduction. Every value has a source link and says whether it is indexed; years after the latest file grow the indexed values by the plan's Inflation Rate. A new tax year is a new file, not a code change.
 - `Engine/Sources/MapleNestStore/`: the plan file (one local SQLite file, reopened on launch, saved after every change), Backups and the JSON export. Both are described in [docs/plan-json-format.md](docs/plan-json-format.md). Its tests live in `Engine/Tests/MapleNestStoreTests`.
 - `App/`: the SwiftUI app (macOS 26). It depends on `Engine` by path and holds only views and view state.
 - `scripts/build-app.sh`: wraps the app in `build/MapleNest.app`, and renders its icon from `App/Sources/MapleNest/IconArt.swift` (also the sidebar mark) with `scripts/make-icon`.

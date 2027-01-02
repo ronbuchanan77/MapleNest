@@ -162,13 +162,13 @@ public struct AccountFlow: Sendable, Equatable {
     public var amount: Double
 }
 
-/// One Spouse's taxable income and the federal and Ontario tax on it, for one year.
+/// One Spouse's taxable income and the federal and provincial tax on it, for one year.
 public struct SpouseTax: Sendable, Equatable {
     public var spouseName: String
     /// Income taxed to this Spouse after pension splitting and Spousal RRSP attribution, before the
     /// OAS recovery tax is deducted.
     public var taxableIncome: Double
-    /// Federal and Ontario tax and the OAS recovery tax.
+    /// Federal and provincial tax and the OAS recovery tax.
     public var tax: TaxBreakdown
     /// Eligible pension income received from the other Spouse (positive) or allocated to them (negative).
     public var pensionSplit: Double = 0

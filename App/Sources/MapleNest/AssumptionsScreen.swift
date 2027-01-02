@@ -17,8 +17,9 @@ struct AssumptionsScreen: View {
                     row("Default return", "Before subtracting inflation. Used by accounts set to Default.") {
                         PercentField(label: "Default return", value: $workspace.plan.defaultReturn)
                     }
-                    row("Province", "Only Ontario is supported.") {
-                        Text("Ontario").foregroundStyle(Theme.ink2)
+                    row("Province", workspace.plan.hasMarginalRateFromAnotherProvince(rules: .rules2026) ? "Pick your marginal rates on Saving again for this province." : nil) {
+                        QuietMenu(label: "Province", options: Province.allCases.map { ($0, $0.name) },
+                                  selection: $workspace.plan.province)
                     }
                     row("Stocks", "The rest is bonds. Used for the stress test's bad markets.") {
                         PercentField(label: "Stocks", value: Binding(

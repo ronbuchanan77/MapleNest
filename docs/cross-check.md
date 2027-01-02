@@ -7,8 +7,8 @@ and the rules they state.
 
 | File | What it holds |
 | --- | --- |
-| `config.json` | Every assumption the Projection used: `inflationRate`; each Account's `startingBalance`, `expectedReturn`, type, owner and Cost Base; the tax rules year and the Withdrawal Strategy the optimizer chose; `spendingScale`, only when the highest-spending goal raised spending, which multiplies every Spending Phase and Goal; `conventions` (how the engine moves money); `plan` (every plan input: birth and Retirement Dates, Plan End Ages, Spending Phases and Goals, CPP and OAS inputs, Workplace Pensions, Recurring Contributions, One-time Events, Contribution Room, Home and Mortgage, as in [plan-json-format.md](plan-json-format.md)); and `rules` (the full tax and benefit rules file). |
-| `transactions.csv` | Every dollar in and out, by year. **Account rows** (`affects_balance` = `yes`) move one Account's balance, signed for the Account: `contribution`, `tax_refund`, `one_time_event_in`, `one_time_event_out`, `minimum_withdrawal`, `withdrawal`, `surplus_saved`. **Household rows** (`affects_balance` = `no`) are signed for the Household and never move a balance: `cpp`, `oas`, `workplace_pension` (in), `federal_tax`, `ontario_tax`, `oas_recovery`, `spending`, `spending_goal`, `mortgage` (out) and `unplaced` (saved, but no Account had room). Columns: `year, date, account, owner, account_type, type, amount, affects_balance, label`. |
+| `config.json` | Every assumption the Projection used: `inflationRate`; each Account's `startingBalance`, `expectedReturn`, type, owner and Cost Base; the tax rules year and the Withdrawal Strategy the optimizer chose; `spendingScale`, only when the highest-spending goal raised spending, which multiplies every Spending Phase and Goal; `conventions` (how the engine moves money); `plan` (every plan input: birth and Retirement Dates, Plan End Ages, Spending Phases and Goals, CPP and OAS inputs, Workplace Pensions, Recurring Contributions, One-time Events, Contribution Room, Home and Mortgage, as in [plan-json-format.md](plan-json-format.md)); and `rules` (the tax and benefit rules, with the plan's own province only). |
+| `transactions.csv` | Every dollar in and out, by year. **Account rows** (`affects_balance` = `yes`) move one Account's balance, signed for the Account: `contribution`, `tax_refund`, `one_time_event_in`, `one_time_event_out`, `minimum_withdrawal`, `withdrawal`, `surplus_saved`. **Household rows** (`affects_balance` = `no`) are signed for the Household and never move a balance: `cpp`, `oas`, `workplace_pension` (in), `federal_tax`, `ontario_tax` or `british_columbia_tax`, `oas_recovery`, `spending`, `spending_goal`, `mortgage` (out) and `unplaced` (saved, but no Account had room). Columns: `year, date, account, owner, account_type, type, amount, affects_balance, label`. |
 | `balances.csv` | Each Account's balance on 31 December of every year, and a `TOTAL` row per year, in nominal dollars (`balance`) and today's dollars (`balance_today_dollars`). Columns: `year, account, owner, account_type, balance, balance_today_dollars`. **This is the file the outside tool checks.** |
 
 The Projection is yearly, not monthly, and all amounts are rounded to the cent.
@@ -21,7 +21,7 @@ These are the rules `config.json` repeats under `conventions`:
 2. Every later year: balance = last year's balance × (1 + `expectedReturn`) + the sum of that year's account rows for the Account.
 3. Money lands after the year's growth, so it earns nothing in the year it lands, whatever its `date`.
 4. An RRSP becomes a RRIF (and a LIRA a LIF) at the start of the year `account_type` changes in `balances.csv`. The conversion moves no money.
-5. Spending targets, CPP, OAS and indexed pensions are in today's dollars in the plan and grow by `inflationRate` each year after `startYear`; tax rules grow the same way from `taxRulesYear`.
+5. Spending targets, CPP, OAS and indexed pensions are in today's dollars in the plan and grow by `inflationRate` each year after `startYear`; tax rules grow the same way from `taxRulesYear`, except that British Columbia's stay put through `indexingPausedThrough` and grow from the year after.
 6. `balance_today_dollars` = `balance` / (1 + `inflationRate`)^(`year` − `startYear`).
 
 Rebuilding the balances from rules 1 to 3 is the first check: the engine's own test does exactly that
@@ -39,7 +39,7 @@ below asks for as Part B.
   swift run --package-path Engine maplenest-crosscheck "My plan.json" "out/My plan" "My plan"
   ```
 
-- **Test households:** [`crosscheck/households/`](../crosscheck/households) holds six made-up
+- **Test households:** [`crosscheck/households/`](../crosscheck/households) holds seven made-up
   households, each a folder with `plan.json` and its three files:
 
   | Folder | Household |
@@ -50,6 +50,7 @@ below asks for as Part B.
   | `4-couple-lump-sum-lira` | Couple near retirement: RRSP, Spousal RRSP, LIRA, TFSAs, non-registered; inheritance, renovation, home downsizing, a Workplace Pension |
   | `5-couple-retired-rrif` | Retired couple in their 70s: RRIFs, a LIF, TFSAs, non-registered, a fixed pension, a car every 8 years |
   | `6-couple-early-mortgage` | Couple retiring at 56 and 59 with a Mortgage and a Withdrawal Override for one phase |
+  | `7-couple-british-columbia` | British Columbia couple retiring at 60 and 52: RRSPs, a LIRA that becomes a LIF before 55, TFSAs, non-registered |
 
   A test (`CrossCheckTests`) fails when the checked-in files no longer match the engine. After an
   engine change that moves the numbers, regenerate them and review the diff:
@@ -86,12 +87,14 @@ Engine/ or App/ (the planner's Swift code), and do not copy logic from it: the p
 independent check.
 
 Inputs, for each folder in crosscheck/households/ (1-single-saver, 2-single-lump-sum,
-3-couple-saving, 4-couple-lump-sum-lira, 5-couple-retired-rrif, 6-couple-early-mortgage):
+3-couple-saving, 4-couple-lump-sum-lira, 5-couple-retired-rrif, 6-couple-early-mortgage,
+7-couple-british-columbia):
 - config.json: the assumptions. Read "conventions" first: it states exactly how balances are built
   (yearly; first year has no growth; later years grow last year's balance by the account's
   expectedReturn, then add that year's account rows; money earns nothing in the year it lands).
   "accounts" has each account's startingBalance and expectedReturn; "plan" has every input;
-  "rules" has the 2026 federal and Ontario tax and benefit rules.
+  "rules" has the 2026 federal and provincial tax and benefit rules, for the province in
+  "plan" only.
 - transactions.csv: every flow by year. Rows with affects_balance=yes move an account's balance
   (signed for the account). Rows with affects_balance=no are household income and spending
   (signed for the household) and never move a balance.
@@ -135,7 +138,7 @@ your figure differs from transactions.csv by more than $1 or 0.5%, with both fig
 - Cash: for each year after startYear, check that the money drawn (withdrawal and
   minimum_withdrawal rows, as positive amounts) + cpp + oas + workplace_pension - all tax rows -
   spending - spending_goal - mortgage equals the surplus_saved rows plus any unplaced row (within $1).
-- Tax (best effort): recompute each Spouse's federal and Ontario tax from the rules for their
+- Tax (best effort): recompute each Spouse's federal and provincial tax from the rules for their
   taxable income (withdrawals from RRSP, RRIF, LIF and LIRA, the taxable share of non-registered
   gains, CPP, OAS, pensions), and say which differences could come from pension splitting, the
   OAS recovery tax or Spousal RRSP attribution, which the planner applies.

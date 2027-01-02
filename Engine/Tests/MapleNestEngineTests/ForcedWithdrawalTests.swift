@@ -330,7 +330,7 @@ private let all10k = [SpendingPhase(name: "All", fromAge: 60, toAge: 100, yearly
 
     let y = year(projection, 2027)
     let lines = y.taxLines(for: nil)
-    #expect(lines.map(\.kind) == [.federal, .ontario, .capitalGains, .oasRecovery])
+    #expect(lines.map(\.kind) == [.federal, .provincial, .capitalGains, .oasRecovery])
     let total = y.taxes.reduce(0) { $0 + $1.tax.total }
     #expect(total > 0)
     expectCents(lines[2].amount, total)

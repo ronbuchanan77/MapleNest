@@ -173,6 +173,7 @@
       }
     ],
     "optimizationGoal" : "leastLifetimeTax",
+    "province" : "ON",
     "recurringContributions" : [
       {
         "amount" : 2000,

@@ -3,7 +3,7 @@ import Foundation
 /// The Projection as CSV, one row per year, so the numbers outlive the app. Amounts are in whichever
 /// dollars the Projection is valued in, to the cent.
 extension Projection {
-    public func csv(spouseNames: [String]) -> String {
+    public func csv(spouseNames: [String], province: Province) -> String {
         let accounts = years.first?.balances.map(\.accountName) ?? []
         var header = ["Year"]
         header += spouseNames.map { "\($0) age" }
@@ -11,7 +11,7 @@ extension Projection {
         header += ["Saved", "One-time events"]
         for name in spouseNames { header += ["\(name) CPP", "\(name) OAS", "\(name) workplace pension"] }
         header += accounts.map { "\($0) withdrawal" }
-        for name in spouseNames { header += ["\(name) taxable income", "\(name) federal tax", "\(name) Ontario tax", "\(name) OAS recovery"] }
+        for name in spouseNames { header += ["\(name) taxable income", "\(name) federal tax", "\(name) \(province.taxLabel)", "\(name) OAS recovery"] }
         header += ["Spending phase", "Target", "After-tax income", "Shortfall", "Surplus", "Home", "Mortgage", "Mortgage payments",
                    "Net worth"]
 
@@ -30,7 +30,7 @@ extension Projection {
             }
             for name in spouseNames {
                 let t = year.taxes.first { $0.spouseName == name }
-                row += [Self.money(t?.taxableIncome ?? 0), Self.money(t?.tax.federal ?? 0), Self.money(t?.tax.ontario ?? 0),
+                row += [Self.money(t?.taxableIncome ?? 0), Self.money(t?.tax.federal ?? 0), Self.money(t?.tax.provincial ?? 0),
                         Self.money(t?.tax.oasRecovery ?? 0)]
             }
             row += [year.spendingPhase ?? "", Self.money(year.target), Self.money(year.afterTaxIncome),

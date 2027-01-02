@@ -89,6 +89,7 @@ enum Optimizer {
         let endYear: Int
 
         init(_ plan: Plan, rules: Rules) {
+            let rules = rules.applying(plan.province)
             self.plan = plan
             self.rules = rules
             endYear = plan.spouses.map(\.planEndYear).max() ?? plan.startYear

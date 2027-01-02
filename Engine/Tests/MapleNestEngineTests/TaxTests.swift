@@ -26,10 +26,10 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //            = 19,208.50 × 5.05% = 970.02925
     //   basic Ontario tax 2,310.43975, below the 5,818 surtax threshold, above the tax reduction
     //   Health Premium for income over 48,600 up to 72,000: 600
-    expectCents(tax.ontarioSurtax, 0)
-    expectCents(tax.ontarioTaxReduction, 0)
+    expectCents(tax.provincialSurtax, 0)
+    expectCents(tax.provincialTaxReduction, 0)
     expectCents(tax.healthPremium, 600)
-    expectCents(tax.ontario, 2_910.44)
+    expectCents(tax.provincial, 2_910.44)
     expectCents(tax.total, 7_818.97)
 }
 
@@ -51,10 +51,10 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //   surtax 20% × (11,617.348 − 5,818) = 1,159.8696 + 36% × (11,617.348 − 7,446) = 1,501.68528
     //          = 2,661.55488
     //   Health Premium over 72,600 up to 200,000: 750
-    expectCents(tax.ontarioBasic, 11_617.35)
-    expectCents(tax.ontarioSurtax, 2_661.55)
+    expectCents(tax.provincialBasic, 11_617.35)
+    expectCents(tax.provincialSurtax, 2_661.55)
     expectCents(tax.healthPremium, 750)
-    expectCents(tax.ontario, 15_028.90)
+    expectCents(tax.provincial, 15_028.90)
     expectCents(tax.total, 41_204.15)
 }
 
@@ -71,10 +71,10 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //   5.05% × 24,000 = 1,212; credits BPA 12,989 × 5.05% = 655.9445; basic Ontario tax 556.0555
     //   no surtax; tax reduction: 2 × 300 = 600 − 556.0555 = 43.9445
     //   Health Premium 6% × (24,000 − 20,000) = 240
-    expectCents(tax.ontarioBasic, 556.06)
-    expectCents(tax.ontarioTaxReduction, 43.94)
+    expectCents(tax.provincialBasic, 556.06)
+    expectCents(tax.provincialTaxReduction, 43.94)
     expectCents(tax.healthPremium, 240)
-    expectCents(tax.ontario, 752.11)
+    expectCents(tax.provincial, 752.11)
     expectCents(tax.total, 1_808.83)
 }
 
@@ -88,7 +88,7 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //   fully removed by the tax reduction (600 − 44.09 is more than 44.09)
     // Health Premium 6% × 2,000 = 120
     expectCents(tax.federal, 0)
-    expectCents(tax.ontarioTaxReduction, tax.ontarioBasic)
+    expectCents(tax.provincialTaxReduction, tax.provincialBasic)
     expectCents(tax.healthPremium, 120)
     expectCents(tax.total, 120)
 }
@@ -109,9 +109,9 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //   credits 655.9445; basic Ontario tax 30,748.046
     //   surtax 20% × 24,930.046 = 4,986.0092 + 36% × 23,302.046 = 8,388.73656 = 13,374.74576
     //   Health Premium maximum 900
-    expectCents(tax.ontarioSurtax, 13_374.75)
+    expectCents(tax.provincialSurtax, 13_374.75)
     expectCents(tax.healthPremium, 900)
-    expectCents(tax.ontario, 45_022.79)
+    expectCents(tax.provincial, 45_022.79)
     expectCents(tax.total, 115_922.78)
 }
 
@@ -137,7 +137,7 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
     //   5.05% × 54,968.82 = 2,775.92541 + 9.15% × 54,971.88 = 5,029.92702
     //   + 11.16% × 40,059.30 = 4,470.61788 + 12.16% × 10,000 = 1,216; tax on income 13,492.47031
     //   credits 12,989 × 1.02 = 13,248.78 × 5.05% = 669.06339; basic Ontario tax 12,823.40692
-    expectCents(tax.ontarioBasic, 12_823.41)
+    expectCents(tax.provincialBasic, 12_823.41)
 
     // The Health Premium on $60,000 is still $600 in 2040.
     let later = incomeTax(on: TaxableIncome(amount: 60_000, age: 60), in: 2040, rules: .rules2026, inflationRate: 0.02)
@@ -157,10 +157,11 @@ private func expectCents(_ actual: Double, _ expected: Double, sourceLocation: S
            r.ontario.ageAmountReductionRate, r.ontario.pensionIncomeAmount, r.ontario.taxReductionBasicAmount]
         + r.ontario.surtax.flatMap { [$0.threshold, $0.rate] }
         + r.ontario.healthPremium.flatMap { [$0.from, $0.rate, $0.maximum] }
+        + r.britishColumbia.allValues
         + r.benefits.allValues
         + r.couple.allValues
     #expect(r.taxYear == 2026)
-    #expect(values.count == 71)
+    #expect(values.count == 136)
     for value in values {
         #expect(value.source.hasPrefix("https://"), "\(value.value) has no source link")
     }

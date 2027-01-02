@@ -40,5 +40,7 @@ public enum DefaultReturn: DefaultValue { public static let defaultValue = 0.05 
 public enum DefaultVolatility: DefaultValue { public static let defaultValue = 0.10 }
 /// The Stock Share for plans saved before it existed: 60%, a balanced portfolio.
 public enum DefaultStockShare: DefaultValue { public static let defaultValue = 0.60 }
+/// The province for plans saved before it could be chosen: Ontario, the only one there was.
+public enum DefaultProvince: DefaultValue { public static let defaultValue = Province.ontario }
 /// The Optimization Goal for plans saved before it could be chosen: the largest after-tax estate.
 public enum DefaultOptimizationGoal: DefaultValue { public static let defaultValue = OptimizationGoal.largestEstate }

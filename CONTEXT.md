@@ -1,12 +1,16 @@
 # MapleNest
 
-A personal retirement planner for one Ontario couple. It projects whether their savings fund the after-tax income they want in retirement, and tracks actual balances against that plan each month.
+A personal retirement planner for one couple in Ontario or British Columbia. It projects whether their savings fund the after-tax income they want in retirement, and tracks actual balances against that plan each month.
 
 ## People
 
 **Household**:
 The couple the plan is for. Every plan has exactly two Spouses.
 _Avoid_: Family, user, client
+
+**Province**:
+Where both Spouses live: Ontario (the default) or British Columbia. One for the whole plan. Sets the provincial income tax and the LIF rules, for a LIRA from another province too.
+_Avoid_: Region, jurisdiction
 
 **Spouse**:
 One of the two people in the Household. Owns Accounts, and has a birth date, a Retirement Date, a Plan End Age, a CPP Estimate and CPP start age, an OAS Start Age and years of Canadian residence, and optionally a Workplace Pension.
@@ -23,7 +27,7 @@ A single investment account owned by one Spouse, with one Account Type.
 _Avoid_: Holding, position
 
 **Account Type**:
-The tax treatment of an Account: RRSP, Spousal RRSP, TFSA, FHSA, RRIF, Non-registered, LIRA, LIF or Cash. Cash has no Contribution Room limit, no Cost Base and is never taxed, not even on its growth. A LIRA is a locked-in RRSP-like Account that takes no new money and cannot be drawn on until it becomes a LIF, which pays between the RRIF minimum and Ontario's LIF maximum each year. RRSPs become RRIFs by the end of the year their owner turns 71.
+The tax treatment of an Account: RRSP, Spousal RRSP, TFSA, FHSA, RRIF, Non-registered, LIRA, LIF or Cash. Cash has no Contribution Room limit, no Cost Base and is never taxed, not even on its growth. A LIRA is a locked-in RRSP-like Account that takes no new money and cannot be drawn on until it becomes a LIF, which pays between the RRIF minimum and the Province's LIF maximum each year. RRSPs become RRIFs by the end of the year their owner turns 71.
 _Avoid_: Tax bucket (InvestmentTracker's term), wrapper
 
 **Recurring Contribution**:
@@ -39,7 +43,7 @@ How much a Spouse can still put into an Account Type this year, as reported by C
 _Avoid_: Limit, headroom
 
 **Marginal Rate**:
-A Spouse's optional combined federal and Ontario tax rate on their last dollar of income while working. Used only to reinvest RRSP and FHSA refunds.
+A Spouse's optional combined federal and provincial tax rate on their last dollar of income while working. Used only to reinvest RRSP and FHSA refunds.
 
 **Retirement Date**:
 The date a Spouse stops contributing. Recurring Contributions tied to them stop in the month it falls in. The plan draws on a Spouse's Accounts only once they have reached their Retirement Date and spending has started (the First Spending Year). Entered as an age in years and months, from which the date is derived.

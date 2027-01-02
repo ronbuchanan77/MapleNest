@@ -7,6 +7,7 @@ public struct Rules: Sendable, Equatable, Codable {
     public var taxYear: Int
     public var federal: FederalRules
     public var ontario: OntarioRules
+    public var britishColumbia: BritishColumbiaRules
     /// CPP and OAS amounts and adjustment rates.
     public var benefits: BenefitRules
     /// RRSP, TFSA and FHSA limits used to project Contribution Room.
@@ -15,6 +16,12 @@ public struct Rules: Sendable, Equatable, Codable {
     public var withdrawals: WithdrawalRules
     /// Pension income splitting and Spousal RRSP attribution.
     public var couple: CoupleRules
+    /// The province whose tax these rules charge. Not in the file: `applying(_:)` sets it from the plan.
+    public internal(set) var province: Province = .ontario
+
+    private enum CodingKeys: String, CodingKey {
+        case taxYear, federal, ontario, britishColumbia, benefits, contributionLimits, withdrawals, couple
+    }
 
     /// The 2026 rules file shipped with the engine.
     public static let rules2026: Rules = load(taxYear: 2026)
@@ -37,13 +44,17 @@ public struct Rules: Sendable, Equatable, Codable {
 
     /// The rules for a later year: every value marked indexed grows by the Inflation Rate for each
     /// year after the file's tax year. Values the law fixes (rates, the Health Premium, Ontario's
-    /// $150,000 and $220,000 thresholds, the federal pension amount) stay as published.
+    /// $150,000 and $220,000 thresholds, the federal pension amount) stay as published. British
+    /// Columbia's indexed values also stay as published until its indexing pause ends.
     public func indexed(to year: Int, inflationRate: Double) -> Rules {
         let factor = pow(1 + inflationRate, Double(max(0, year - taxYear)))
         guard factor != 1 else { return self }
         var copy = self
         copy.federal = federal.mapValues { $0.indexed(by: factor) }
         copy.ontario = ontario.mapValues { $0.indexed(by: factor) }
+        let bcStart = max(taxYear, Int(britishColumbia.indexingPausedThrough.value))
+        let bcFactor = pow(1 + inflationRate, Double(max(0, year - bcStart)))
+        copy.britishColumbia = britishColumbia.mapValues { $0.indexed(by: bcFactor) }
         copy.benefits = benefits.mapValues { $0.indexed(by: factor) }
         copy.contributionLimits = contributionLimits.mapValues { $0.indexed(by: factor) }
         copy.withdrawals = withdrawals.mapValues { $0.indexed(by: factor) }
@@ -256,9 +267,9 @@ public struct WithdrawalRules: Sendable, Equatable, Codable {
     /// CRA's prescribed RRIF factors by age at the start of the year; the last applies to every older age.
     /// LIFs use the same minimums.
     public var rrifMinimumFactors: [AgeFactor]
-    /// An Ontario LIRA can become a LIF from this age.
+    /// A LIRA can become a LIF from this age. Ontario's in the file; see `Rules.applying(_:)`.
     public var lifEarliestAge: RuleValue
-    /// Ontario's LIF maximum by age at the start of the year; the last applies to every older age.
+    /// The LIF maximum by age at the start of the year; the last applies to every older age. Ontario's in the file.
     public var lifMaximumFactors: [AgeFactor]
     /// The share of a capital gain that is taxable income.
     public var capitalGainsInclusionRate: RuleValue
@@ -277,7 +288,7 @@ public struct WithdrawalRules: Sendable, Equatable, Codable {
         return rrifMinimumFactors.last { $0.age <= age }?.factor.value ?? 0
     }
 
-    /// The Ontario LIF maximum table share for the owner's age on 1 January.
+    /// The LIF maximum table share for the owner's age on 1 January.
     func lifMaximumFactor(age: Int) -> Double {
         (lifMaximumFactors.last { $0.age <= age } ?? lifMaximumFactors.first)?.factor.value ?? 1
     }

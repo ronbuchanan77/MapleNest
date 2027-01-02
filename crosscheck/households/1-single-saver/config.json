@@ -74,6 +74,7 @@
 
     ],
     "optimizationGoal" : "largestEstate",
+    "province" : "ON",
     "recurringContributions" : [
       {
         "amount" : 1200,
